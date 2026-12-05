@@ -1,0 +1,19 @@
+# llvm-mc -triple mipsel-unknown-linux-gnu -mcpu mips32r5 -mattr +virt
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00286440 ok 4 MFGC0 r:A0,r:COP05,i:0	mfgc0\t$4, $5, 0	mfgc0\t$4, $5, 0
+002a6440 ok 4 MTGC0 r:COP05,r:A0,i:0	mtgc0\t$4, $5, 0	mtgc0\t$4, $5, 0
+002c6440 ok 4 MFHGC0 r:A0,r:COP05,i:0	mfhgc0\t$4, $5, 0	mfhgc0\t$4, $5, 0
+002e6440 ok 4 MTHGC0 r:COP05,r:A0,i:0	mthgc0\t$4, $5, 0	mthgc0\t$4, $5, 0
+02226540 ok 4 MTGC0 r:COP04,r:A1,i:2	mtgc0\t$5, $4, 2	mtgc0\t$5, $4, 2
+02286440 ok 4 MFGC0 r:A0,r:COP05,i:2	mfgc0\t$4, $5, 2	mfgc0\t$4, $5, 2
+042c6440 ok 4 MFHGC0 r:A0,r:COP05,i:4	mfhgc0\t$4, $5, 4	mfhgc0\t$4, $5, 4
+042e6440 ok 4 MTHGC0 r:COP05,r:A0,i:4	mthgc0\t$4, $5, 4	mthgc0\t$4, $5, 4
+09000042 ok 4 TLBGR 	tlbgr	tlbgr
+0a000042 ok 4 TLBGWI 	tlbgwi	tlbgwi
+0b000042 ok 4 TLBGINV 	tlbginv	tlbginv
+0c000042 ok 4 TLBGINVF 	tlbginvf	tlbginvf
+0e000042 ok 4 TLBGWR 	tlbgwr	tlbgwr
+10000042 ok 4 TLBGP 	tlbgp	tlbgp
+28000042 ok 4 HYPCALL i:0	hypcall	hypcall\t0
+28500042 ok 4 HYPCALL i:10	hypcall\t10	hypcall\t10

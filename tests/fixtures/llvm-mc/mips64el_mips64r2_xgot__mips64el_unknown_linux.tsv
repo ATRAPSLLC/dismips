@@ -1,0 +1,37 @@
+# llvm-mc -triple mips64el-unknown-linux -mcpu mips64r2 -mattr +xgot
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00000000 ok 4 SLL r:ZERO,r:ZERO,i:0	nop	sll\t$zero, $zero, 0
+000020d4 ok 4 LDC164 r:D0_64,r:AT,i:0	ldc1\t$f0, 0($1)	ldc1\t$f0, 0($1)
+000020f4 ok 4 SDC164 r:D0_64,r:AT,i:0	sdc1\t$f0, 0($1)	sdc1\t$f0, 0($1)
+00002190 ok 4 LBu r:AT,r:AT,i:0	lbu\t$1, 0($1)	lbu\t$1, 0($1)
+00002898 ok 4 LWR r:T0,r:AT,i:0	lwr\t$8, 0($1)	lwr\t$8, 0($1)
+00002aac ok 4 SW r:T2,r:AT,i:0	sw\t$10, 0($1)	sw\t$10, 0($1)
+00004a8d ok 4 LW r:T2,r:T2,i:0	lw\t$10, 0($10)	lw\t$10, 0($10)
+00420800 ok 4 SLL r:T0,r:T0,i:8	sll\t$8, $8, 8	sll\t$8, $8, 8
+01000124 ok 4 ADDiu r:AT,r:ZERO,i:1	addiu\t$1, $zero, 1	addiu\t$1, $zero, 1
+0100013c ok 4 LUi r:AT,i:1	lui\t$1, 1	lui\t$1, 1
+01002134 ok 4 ORi r:AT,r:AT,i:1	ori\t$1, $1, 1	ori\t$1, $1, 1
+01002890 ok 4 LBu r:T0,r:AT,i:1	lbu\t$8, 1($1)	lbu\t$8, 1($1)
+0200013c ok 4 LUi r:AT,i:2	lui\t$1, 2	lui\t$1, 2
+03002888 ok 4 LWL r:T0,r:AT,i:3	lwl\t$8, 3($1)	lwl\t$8, 3($1)
+0800088d ok 4 LW r:T0,r:T0,i:8	lw\t$8, 8($8)	lw\t$8, 8($8)
+080028ac ok 4 SW r:T0,r:AT,i:8	sw\t$8, 8($1)	sw\t$8, 8($1)
+0a000a3c ok 4 LUi r:T2,i:10	lui\t$10, 10	lui\t$10, 10
+25400101 ok 4 OR r:T0,r:T0,r:AT	or\t$8, $8, $1	or\t$8, $8, $1
+2d082900 ok 4 DADDu r:AT_64,r:AT_64,r:T1_64	daddu\t$1, $1, $9	daddu\t$1, $1, $9
+2d083c00 ok 4 DADDu r:AT_64,r:AT_64,r:GP_64	daddu\t$1, $1, $gp	daddu\t$1, $1, $gp
+2d401c01 ok 4 DADDu r:T0_64,r:T0_64,r:GP_64	daddu\t$8, $8, $gp	daddu\t$8, $8, $gp
+2d504401 ok 4 DADDu r:T2_64,r:T2_64,r:A0_64	daddu\t$10, $10, $4	daddu\t$10, $10, $4
+2d505c01 ok 4 DADDu r:T2_64,r:T2_64,r:GP_64	daddu\t$10, $10, $gp	daddu\t$10, $10, $gp
+380c0100 ok 4 DSLL r:AT_64,r:AT_64,i:16	dsll\t$1, $1, 16	dsll\t$1, $1, 16
+40e22aac ok 4 SW r:T2,r:AT,i:-7616	sw\t$10, -7616($1)	sw\t$10, -7616($1)
+4d014110 ok 4 BEQ r:V0,r:AT,i:1336	beq\t$2, $1, 1336	beq\t$2, $1, 1336
+4d014114 ok 4 BNE r:V0,r:AT,i:1336	bne\t$2, $1, 1336	bne\t$2, $1, 1336
+7b004a8d ok 4 LW r:T2,r:T2,i:123	lw\t$10, 123($10)	lw\t$10, 123($10)
+efef4a35 ok 4 ORi r:T2,r:T2,i:61423	ori\t$10, $10, 61423	ori\t$10, $10, 61423
+efff0a3c ok 4 LUi r:T2,i:65519	lui\t$10, 65519	lui\t$10, 65519
+feff0124 ok 4 ADDiu r:AT,r:ZERO,i:-2	addiu\t$1, $zero, -2	addiu\t$1, $zero, -2
+feff013c ok 4 LUi r:AT,i:65534	lui\t$1, 65534	lui\t$1, 65534
+feff2134 ok 4 ORi r:AT,r:AT,i:65534	ori\t$1, $1, 65534	ori\t$1, $1, 65534
+ffff2134 ok 4 ORi r:AT,r:AT,i:65535	ori\t$1, $1, 65535	ori\t$1, $1, 65535

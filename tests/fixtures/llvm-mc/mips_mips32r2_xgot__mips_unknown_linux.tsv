@@ -1,0 +1,13 @@
+# llvm-mc -triple mips-unknown-linux -mcpu mips32r2 -mattr +xgot
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00263021 ok 4 ADDu r:A2,r:AT,r:A2	addu\t$6, $1, $6	addu\t$6, $1, $6
+0039c821 ok 4 ADDu r:T9,r:AT,r:T9	addu\t$25, $1, $25	addu\t$25, $1, $25
+003c0821 ok 4 ADDu r:AT,r:AT,r:GP	addu\t$1, $1, $gp	addu\t$1, $1, $gp
+00a62821 ok 4 ADDu r:A1,r:A1,r:A2	addu\t$5, $5, $6	addu\t$5, $5, $6
+00bc2821 ok 4 ADDu r:A1,r:A1,r:GP	addu\t$5, $5, $gp	addu\t$5, $5, $gp
+0326c821 ok 4 ADDu r:T9,r:T9,r:A2	addu\t$25, $25, $6	addu\t$25, $25, $6
+033cc821 ok 4 ADDu r:T9,r:T9,r:GP	addu\t$25, $25, $gp	addu\t$25, $25, $gp
+24210008 ok 4 ADDiu r:AT,r:AT,i:8	addiu\t$1, $1, 8	addiu\t$1, $1, 8
+24a50008 ok 4 ADDiu r:A1,r:A1,i:8	addiu\t$5, $5, 8	addiu\t$5, $5, 8
+27390008 ok 4 ADDiu r:T9,r:T9,i:8	addiu\t$25, $25, 8	addiu\t$25, $25, 8

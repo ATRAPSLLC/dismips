@@ -1,0 +1,14 @@
+/target
+
+# The fuzz package is its own workspace; its lockfile is not part of the crate.
+/fuzz/target/
+/fuzz/corpus/
+/fuzz/artifacts/
+/fuzz/Cargo.lock
+
+# Upstream sources fetched by research/fetch.sh and TableGen output written by
+# scripts/regen.sh (both scripts are tracked).
+/research/
+
+# The oracle is built locally against the system's libLLVM.
+/tools/oracle/build/

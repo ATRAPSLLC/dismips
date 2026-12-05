@@ -1,0 +1,10 @@
+# llvm-mc -triple mips64 -mcpu mips64r2 -mattr +msa
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+012a4015 ok 4 DLSA r:T0_64,r:T1_64,r:T2_64,i:1	dlsa\t$8, $9, $10, 1	dlsa\t$8, $9, $10, 1
+012a4055 ok 4 DLSA r:T0_64,r:T1_64,r:T2_64,i:2	dlsa\t$8, $9, $10, 2	dlsa\t$8, $9, $10, 2
+012a4095 ok 4 DLSA r:T0_64,r:T1_64,r:T2_64,i:3	dlsa\t$8, $9, $10, 3	dlsa\t$8, $9, $10, 3
+012a40d5 ok 4 DLSA r:T0_64,r:T1_64,r:T2_64,i:4	dlsa\t$8, $9, $10, 4	dlsa\t$8, $9, $10, 4
+78b8fcd9 ok 4 COPY_S_D r:S3_64,r:W31,i:0	copy_s.d\t$19, $w31[0]	copy_s.d\t$19, $w31[0]
+7939e859 ok 4 INSERT_D r:W1,r:W1,r:SP_64,i:1	insert.d\t$w1[1], $sp	insert.d\t$w1[1], $sp
+7b034ede ok 4 FILL_D r:W27,r:T1_64	fill.d\t$w27, $9	fill.d\t$w27, $9

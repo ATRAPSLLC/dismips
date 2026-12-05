@@ -1,0 +1,27 @@
+# llvm-mc -triple mipsel -mcpu mips32r3 -mattr +micromips,+fp64
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+02543b49 ok 4 CVT_W_D64_MM r:F0,r:D2_64	cvt.w.d\t$f0, $f2	cvt.w.d\t$f0, $f2
+02547b13 ok 4 CVT_D64_S_MM r:D0_64,r:F2	cvt.d.s\t$f0, $f2	cvt.d.s\t$f0, $f2
+02547b1b ok 4 CVT_S_D64_MM r:F0,r:D2_64	cvt.s.d\t$f0, $f2	cvt.s.d\t$f0, $f2
+02547b20 ok 4 FMOV_D64_MM r:D0_64,r:D2_64	mov.d\t$f0, $f2	mov.d\t$f0, $f2
+02547b2b ok 4 FNEG_D64_MM r:D0_64,r:D2_64	neg.d\t$f0, $f2	neg.d\t$f0, $f2
+02547b33 ok 4 CVT_D64_W_MM r:D0_64,r:F2	cvt.d.w\t$f0, $f2	cvt.d.w\t$f0, $f2
+0c543b0a ok 4 FSQRT_S_MM r:F0,r:F12	sqrt.s\t$f0, $f12	sqrt.s\t$f0, $f12
+0c543b4a ok 4 FSQRT_D64_MM r:D0_64,r:D12_64	sqrt.d\t$f0, $f12	sqrt.d\t$f0, $f12
+0c547b03 ok 4 FABS_S_MM r:F0,r:F12	abs.s\t$f0, $f12	abs.s\t$f0, $f12
+0c547b23 ok 4 FABS_D64_MM r:D0_64,r:D12_64	abs.d\t$f0, $f12	abs.d\t$f0, $f12
+80543b30 ok 4 MFHC1_D64_MM r:A0,r:D0_64	mfhc1\t$4, $f0	mfhc1\t$4, $f0
+80543b38 ok 4 MTHC1_D64_MM r:D0_64,r:D0_64,r:A0	mthc1\t$4, $f0	mthc1\t$4, $f0
+82543001 ok 4 FADD_D64_MM r:D0_64,r:D2_64,r:D4_64	add.d\t$f0, $f2, $f4	add.d\t$f0, $f2, $f4
+82543b01 ok 4 CVT_L_S_MM r:D4_64,r:F2	cvt.l.s\t$f4, $f2	cvt.l.s\t$f4, $f2
+82543b41 ok 4 CVT_L_D64_MM r:D4_64,r:D2_64	cvt.l.d\t$f4, $f2	cvt.l.d\t$f4, $f2
+82547001 ok 4 FSUB_D64_MM r:D0_64,r:D2_64,r:D4_64	sub.d\t$f0, $f2, $f4	sub.d\t$f0, $f2, $f4
+8254b001 ok 4 FMUL_D64_MM r:D0_64,r:D2_64,r:D4_64	mul.d\t$f0, $f2, $f4	mul.d\t$f0, $f2, $f4
+8254f001 ok 4 FDIV_D64_MM r:D0_64,r:D2_64,r:D4_64	div.d\t$f0, $f2, $f4	div.d\t$f0, $f2, $f4
+85544821 ok 4 LUXC1_MM r:D4_64,r:A1,r:A0	luxc1\t$f4, $4($5)	luxc1\t$f4, $4($5)
+85548821 ok 4 SUXC1_MM r:D4_64,r:A1,r:A0	suxc1\t$f4, $4($5)	suxc1\t$f4, $4($5)
+86543b20 ok 4 MFC1_MM r:A0,r:F6	mfc1\t$4, $f6	mfc1\t$4, $f6
+86543b28 ok 4 MTC1_MM r:F6,r:A0	mtc1\t$4, $f6	mtc1\t$4, $f6
+86543b30 ok 4 MFHC1_D64_MM r:A0,r:D6_64	mfhc1\t$4, $f6	mfhc1\t$4, $f6
+86543b38 ok 4 MTHC1_D64_MM r:D6_64,r:D6_64,r:A0	mthc1\t$4, $f6	mthc1\t$4, $f6

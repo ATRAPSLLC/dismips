@@ -1,0 +1,30 @@
+[package]
+name = "dismips-sweep"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Compares dismips with LLVM's MIPS disassembler over word ranges and test corpora"
+license = "Apache-2.0"
+publish = false
+
+# A host-side test tool fed by the crate and by LLVM: it keeps the crate's
+# documentation and panic lints (errors travel as `Result`), but not
+# `arithmetic_side_effects` and `indexing_slicing`, which guard the library's
+# adversarial input.
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "deny"
+unused_qualifications = "deny"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+missing_docs_in_private_items = "deny"
+unreachable = "deny"
+todo = "deny"
+unimplemented = "deny"
+wildcard_imports = "deny"
+
+[dependencies]
+dismips = { path = "../.." }

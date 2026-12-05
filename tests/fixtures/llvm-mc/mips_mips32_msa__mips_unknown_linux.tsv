@@ -1,0 +1,91 @@
+# llvm-mc -triple mips-unknown-linux -mcpu mips32 -mattr +msa
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+78001060 ok 4 LD_B r:W1,r:V0,i:0	ld.b\t$w1, 0($2)	ld.b\t$w1, 0($2)
+78003161 ok 4 LD_H r:W5,r:A2,i:0	ld.h\t$w5, 0($6)	ld.h\t$w5, 0($6)
+78009ca3 ok 4 LD_D r:W18,r:S3,i:0	ld.d\t$w18, 0($19)	ld.d\t$w18, 0($19)
+7818ae07 ok 4 CEQI_B r:W24,r:W21,i:24	ceqi.b\t$w24, $w21, 24	ceqi.b\t$w24, $w21, 24
+781ba65e ok 4 AND_V r:W25,r:W20,r:W27	and.v\t$w25, $w20, $w27	and.v\t$w25, $w20, $w27
+781ef8c6 ok 4 ADDVI_B r:W3,r:W31,i:30	addvi.b\t$w3, $w31, 30	addvi.b\t$w3, $w31, 30
+78227fc7 ok 4 CEQI_H r:W31,r:W15,i:2	ceqi.h\t$w31, $w15, 2	ceqi.h\t$w31, $w15, 2
+7830e880 ok 4 ANDI_B r:W2,r:W29,i:48	andi.b\t$w2, $w29, 48	andi.b\t$w2, $w29, 48
+783a6e06 ok 4 ADDVI_H r:W24,r:W13,i:26	addvi.h\t$w24, $w13, 26	addvi.h\t$w24, $w13, 26
+783ed61e ok 4 OR_V r:W24,r:W26,r:W30	or.v\t$w24, $w26, $w30	or.v\t$w24, $w26, $w30
+7840a4e3 ok 4 LD_D r:W19,r:S4,i:512	ld.d\t$w19, 512($20)	ld.d\t$w19, 512($20)
+7840f9de ok 4 NOR_V r:W7,r:W31,r:W0	nor.v\t$w7, $w31, $w0	nor.v\t$w7, $w31, $w0
+785aa686 ok 4 ADDVI_W r:W26,r:W20,i:26	addvi.w\t$w26, $w20, 26	addvi.w\t$w26, $w20, 26
+785f0b07 ok 4 CEQI_W r:W12,r:W1,i:31	ceqi.w\t$w12, $w1, 31	ceqi.w\t$w12, $w1, 31
+7867b607 ok 4 CEQI_D r:W24,r:W22,i:7	ceqi.d\t$w24, $w22, 7	ceqi.d\t$w24, $w22, 7
+7869f4c2 ok 4 SHF_B r:W19,r:W30,i:105	shf.b\t$w19, $w30, 105	shf.b\t$w19, $w30, 105
+786fd9de ok 4 XOR_V r:W7,r:W27,r:W15	xor.v\t$w7, $w27, $w15	xor.v\t$w7, $w27, $w15
+78750c06 ok 4 ADDVI_D r:W16,r:W1,i:21	addvi.d\t$w16, $w1, 21	addvi.d\t$w16, $w1, 21
+787eb181 ok 4 BMNZI_B r:W6,r:W6,r:W22,i:126	bmnzi.b\t$w6, $w22, 126	bmnzi.b\t$w6, $w22, 126
+788062e2 ok 4 LD_W r:W11,r:T4,i:512	ld.w\t$w11, 512($12)	ld.w\t$w11, 512($12)
+7880ad23 ok 4 LD_D r:W20,r:S5,i:1024	ld.d\t$w20, 1024($21)	ld.d\t$w20, 1024($21)
+7887345e ok 4 BMNZ_V r:W17,r:W17,r:W6,r:W7	bmnz.v\t$w17, $w6, $w7	bmnz.v\t$w17, $w6, $w7
+7893a606 ok 4 SUBVI_B r:W24,r:W20,i:19	subvi.b\t$w24, $w20, 19	subvi.b\t$w24, $w20, 19
+78a49ac6 ok 4 SUBVI_H r:W11,r:W19,i:4	subvi.h\t$w11, $w19, 4	subvi.h\t$w11, $w19, 4
+78a988de ok 4 BMZ_V r:W3,r:W3,r:W17,r:W9	bmz.v\t$w3, $w17, $w9	bmz.v\t$w3, $w17, $w9
+78cb5306 ok 4 SUBVI_W r:W12,r:W10,i:11	subvi.w\t$w12, $w10, 11	subvi.w\t$w12, $w10, 11
+78ce021e ok 4 BSEL_V r:W8,r:W8,r:W0,r:W14	bsel.v\t$w8, $w0, $w14	bsel.v\t$w8, $w0, $w14
+78e784c6 ok 4 SUBVI_D r:W19,r:W16,i:7	subvi.d\t$w19, $w16, 7	subvi.d\t$w19, $w16, 7
+790039a1 ok 4 LD_H r:W6,r:A3,i:512	ld.h\t$w6, 512($7)	ld.h\t$w6, 512($7)
+79006b22 ok 4 LD_W r:W12,r:T5,i:1024	ld.w\t$w12, 1024($13)	ld.w\t$w12, 1024($13)
+7900b563 ok 4 LD_D r:W21,r:S6,i:2048	ld.d\t$w21, 2048($22)	ld.d\t$w21, 2048($22)
+7901ad86 ok 4 MAXI_S_B r:W22,r:W21,i:1	maxi_s.b\t$w22, $w21, 1	maxi_s.b\t$w22, $w21, 1
+79196cc7 ok 4 CLTI_S_B r:W19,r:W13,i:25	clti_s.b\t$w19, $w13, 25	clti_s.b\t$w19, $w13, 25
+793453c7 ok 4 CLTI_S_H r:W15,r:W10,i:20	clti_s.h\t$w15, $w10, 20	clti_s.h\t$w15, $w10, 20
+79382f46 ok 4 MAXI_S_H r:W29,r:W5,i:24	maxi_s.h\t$w29, $w5, 24	maxi_s.h\t$w29, $w5, 24
+794b6307 ok 4 CLTI_S_W r:W12,r:W12,i:11	clti_s.w\t$w12, $w12, 11	clti_s.w\t$w12, $w12, 11
+794c4442 ok 4 SHF_H r:W17,r:W8,i:76	shf.h\t$w17, $w8, 76	shf.h\t$w17, $w8, 76
+79545046 ok 4 MAXI_S_W r:W1,r:W10,i:20	maxi_s.w\t$w1, $w10, 20	maxi_s.w\t$w1, $w10, 20
+79580ec1 ok 4 BMZI_B r:W27,r:W27,r:W1,i:88	bmzi.b\t$w27, $w1, 88	bmzi.b\t$w27, $w1, 88
+7970eb46 ok 4 MAXI_S_D r:W13,r:W29,i:16	maxi_s.d\t$w13, $w29, 16	maxi_s.d\t$w13, $w29, 16
+7971a747 ok 4 CLTI_S_D r:W29,r:W20,i:17	clti_s.d\t$w29, $w20, 17	clti_s.d\t$w29, $w20, 17
+7987a680 ok 4 ORI_B r:W26,r:W20,i:135	ori.b\t$w26, $w20, 135	ori.b\t$w26, $w20, 135
+798c0506 ok 4 MAXI_U_B r:W20,r:W0,i:12	maxi_u.b\t$w20, $w0, 12	maxi_u.b\t$w20, $w0, 12
+799d4b87 ok 4 CLTI_U_B r:W14,r:W9,i:29	clti_u.b\t$w14, $w9, 29	clti_u.b\t$w14, $w9, 29
+79a37046 ok 4 MAXI_U_H r:W1,r:W14,i:3	maxi_u.h\t$w1, $w14, 3	maxi_u.h\t$w1, $w14, 3
+79b9ce07 ok 4 CLTI_U_H r:W24,r:W25,i:25	clti_u.h\t$w24, $w25, 25	clti_u.h\t$w24, $w25, 25
+79cbb6c6 ok 4 MAXI_U_W r:W27,r:W22,i:11	maxi_u.w\t$w27, $w22, 11	maxi_u.w\t$w27, $w22, 11
+79d60847 ok 4 CLTI_U_W r:W1,r:W1,i:22	clti_u.w\t$w1, $w1, 22	clti_u.w\t$w1, $w1, 22
+79e1cd47 ok 4 CLTI_U_D r:W21,r:W25,i:1	clti_u.d\t$w21, $w25, 1	clti_u.d\t$w21, $w25, 1
+79e43686 ok 4 MAXI_U_D r:W26,r:W6,i:4	maxi_u.d\t$w26, $w6, 4	maxi_u.d\t$w26, $w6, 4
+79ff18a0 ok 4 LD_B r:W2,r:V1,i:511	ld.b\t$w2, 511($3)	ld.b\t$w2, 511($3)
+79ff41e1 ok 4 LD_H r:W7,r:T0,i:1022	ld.h\t$w7, 1022($8)	ld.h\t$w7, 1022($8)
+79ff7362 ok 4 LD_W r:W13,r:T6,i:2044	ld.w\t$w13, 2044($14)	ld.w\t$w13, 2044($14)
+79ffbda3 ok 4 LD_D r:W22,r:S7,i:4088	ld.d\t$w22, 4088($23)	ld.d\t$w22, 4088($23)
+7a000820 ok 4 LD_B r:W0,r:AT,i:-512	ld.b\t$w0, -512($1)	ld.b\t$w0, -512($1)
+7a0020e1 ok 4 LD_H r:W3,r:A0,i:-1024	ld.h\t$w3, -1024($4)	ld.h\t$w3, -1024($4)
+7a004a22 ok 4 LD_W r:W8,r:T1,i:-2048	ld.w\t$w8, -2048($9)	ld.w\t$w8, -2048($9)
+7a007ba3 ok 4 LD_D r:W14,r:T7,i:-4096	ld.d\t$w14, -4096($15)	ld.d\t$w14, -4096($15)
+7a010906 ok 4 MINI_S_B r:W4,r:W1,i:1	mini_s.b\t$w4, $w1, 1	mini_s.b\t$w4, $w1, 1
+7a018307 ok 4 CLEI_S_B r:W12,r:W16,i:1	clei_s.b\t$w12, $w16, 1	clei_s.b\t$w12, $w16, 1
+7a375087 ok 4 CLEI_S_H r:W2,r:W10,i:23	clei_s.h\t$w2, $w10, 23	clei_s.h\t$w2, $w10, 23
+7a37dec6 ok 4 MINI_S_H r:W27,r:W27,i:23	mini_s.h\t$w27, $w27, 23	mini_s.h\t$w27, $w27, 23
+7a388840 ok 4 NORI_B r:W1,r:W17,i:56	nori.b\t$w1, $w17, 56	nori.b\t$w1, $w17, 56
+7a495f06 ok 4 MINI_S_W r:W28,r:W11,i:9	mini_s.w\t$w28, $w11, 9	mini_s.w\t$w28, $w11, 9
+7a565907 ok 4 CLEI_S_W r:W4,r:W11,i:22	clei_s.w\t$w4, $w11, 22	clei_s.w\t$w4, $w11, 22
+7a5d1b82 ok 4 SHF_W r:W14,r:W3,i:93	shf.w\t$w14, $w3, 93	shf.w\t$w14, $w3, 93
+7a6a52c6 ok 4 MINI_S_D r:W11,r:W10,i:10	mini_s.d\t$w11, $w10, 10	mini_s.d\t$w11, $w10, 10
+7a76e807 ok 4 CLEI_S_D r:W0,r:W29,i:22	clei_s.d\t$w0, $w29, 22	clei_s.d\t$w0, $w29, 22
+7a838d47 ok 4 CLEI_U_B r:W21,r:W17,i:3	clei_u.b\t$w21, $w17, 3	clei_u.b\t$w21, $w17, 3
+7a9bbc86 ok 4 MINI_U_B r:W18,r:W23,i:27	mini_u.b\t$w18, $w23, 27	mini_u.b\t$w18, $w23, 27
+7ab13f47 ok 4 CLEI_U_H r:W29,r:W7,i:17	clei_u.h\t$w29, $w7, 17	clei_u.h\t$w29, $w7, 17
+7ab2d1c6 ok 4 MINI_U_H r:W7,r:W26,i:18	mini_u.h\t$w7, $w26, 18	mini_u.h\t$w7, $w26, 18
+7abd1f41 ok 4 BSELI_B r:W29,r:W29,r:W3,i:189	bseli.b\t$w29, $w3, 189	bseli.b\t$w29, $w3, 189
+7ac20847 ok 4 CLEI_U_W r:W1,r:W1,i:2	clei_u.w\t$w1, $w1, 2	clei_u.w\t$w1, $w1, 2
+7ada62c6 ok 4 MINI_U_W r:W11,r:W12,i:26	mini_u.w\t$w11, $w12, 26	mini_u.w\t$w11, $w12, 26
+7ae27ac6 ok 4 MINI_U_D r:W11,r:W15,i:2	mini_u.d\t$w11, $w15, 2	mini_u.d\t$w11, $w15, 2
+7afddec7 ok 4 CLEI_U_D r:W27,r:W27,i:29	clei_u.d\t$w27, $w27, 29	clei_u.d\t$w27, $w27, 29
+7b002921 ok 4 LD_H r:W4,r:A1,i:-512	ld.h\t$w4, -512($5)	ld.h\t$w4, -512($5)
+7b005262 ok 4 LD_W r:W9,r:T2,i:-1024	ld.w\t$w9, -1024($10)	ld.w\t$w9, -1024($10)
+7b0083e3 ok 4 LD_D r:W15,r:S0,i:-2048	ld.d\t$w15, -2048($16)	ld.d\t$w15, -2048($16)
+7b063207 ok 4 LDI_B r:W8,i:198	ldi.b\t$w8, 198	ldi.b\t$w8, 198
+7b145400 ok 4 XORI_B r:W16,r:W10,i:20	xori.b\t$w16, $w10, 20	xori.b\t$w16, $w10, 20
+7b29cd07 ok 4 LDI_H r:W20,i:313	ldi.h\t$w20, 313	ldi.h\t$w20, 313
+7b4f6607 ok 4 LDI_W r:W24,i:492	ldi.w\t$w24, 492	ldi.w\t$w24, 492
+7b7a66c7 ok 4 LDI_D r:W27,i:844	ldi.d\t$w27, 844	ldi.d\t$w27, 844
+7b805aa2 ok 4 LD_W r:W10,r:T3,i:-512	ld.w\t$w10, -512($11)	ld.w\t$w10, -512($11)
+7b808c23 ok 4 LD_D r:W16,r:S1,i:-1024	ld.d\t$w16, -1024($17)	ld.d\t$w16, -1024($17)
+7bc09463 ok 4 LD_D r:W17,r:S2,i:-512	ld.d\t$w17, -512($18)	ld.d\t$w17, -512($18)

@@ -1,0 +1,12 @@
+# llvm-mc -triple mips-unknown-linux -mcpu - -mattr +micromips
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+21e25c71 fail 2 -	-
+60850010 ok 4 LWL_MM r:A0,r:A1,i:16	lwl\t$4, 16($5)	lwl\t$4, 16($5)
+60851010 ok 4 LWR_MM r:A0,r:A1,i:16	lwr\t$4, 16($5)	lwr\t$4, 16($5)
+60858010 ok 4 SWL_MM r:A0,r:A1,i:16	swl\t$4, 16($5)	swl\t$4, 16($5)
+60859010 ok 4 SWR_MM r:A0,r:A1,i:16	swr\t$4, 16($5)	swr\t$4, 16($5)
+85601000 ok 2 MOVEP_MM r:A2,r:A3,r:ZERO,r:S3	movep\t$6, $7, $zero, $19	movep\t$6, $7, $zero, $19
+85601010 ok 2 MOVEP_MM r:A2,r:A3,r:ZERO,r:S3	movep\t$6, $7, $zero, $19	movep\t$6, $7, $zero, $19
+85601080 ok 2 MOVEP_MM r:A2,r:A3,r:ZERO,r:S3	movep\t$6, $7, $zero, $19	movep\t$6, $7, $zero, $19
+85601090 ok 2 MOVEP_MM r:A2,r:A3,r:ZERO,r:S3	movep\t$6, $7, $zero, $19	movep\t$6, $7, $zero, $19

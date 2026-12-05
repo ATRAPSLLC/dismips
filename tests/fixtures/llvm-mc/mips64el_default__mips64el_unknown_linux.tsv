@@ -1,0 +1,340 @@
+# llvm-mc -triple mips64el-unknown-linux -mcpu - -mattr -
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00000000 ok 4 SLL r:ZERO,r:ZERO,i:0	nop	sll\t$zero, $zero, 0
+00000124 ok 4 ADDiu r:AT,r:ZERO,i:0	addiu\t$1, $zero, 0	addiu\t$1, $zero, 0
+00000424 ok 4 ADDiu r:A0,r:ZERO,i:0	addiu\t$4, $zero, 0	addiu\t$4, $zero, 0
+00008420 ok 4 ADDi r:A0,r:A0,i:0	addi\t$4, $4, 0	addi\t$4, $4, 0
+00008424 ok 4 ADDiu r:A0,r:A0,i:0	addiu\t$4, $4, 0	addiu\t$4, $4, 0
+00008428 ok 4 SLTi r:A0,r:A0,i:0	slti\t$4, $4, 0	slti\t$4, $4, 0
+0000842c ok 4 SLTiu r:A0,r:A0,i:0	sltiu\t$4, $4, 0	sltiu\t$4, $4, 0
+00008430 ok 4 ANDi r:A0,r:A0,i:0	andi\t$4, $4, 0	andi\t$4, $4, 0
+00008434 ok 4 ORi r:A0,r:A0,i:0	ori\t$4, $4, 0	ori\t$4, $4, 0
+00008438 ok 4 XORi r:A0,r:A0,i:0	xori\t$4, $4, 0	xori\t$4, $4, 0
+0000a420 ok 4 ADDi r:A0,r:A1,i:0	addi\t$4, $5, 0	addi\t$4, $5, 0
+0000a424 ok 4 ADDiu r:A0,r:A1,i:0	addiu\t$4, $5, 0	addiu\t$4, $5, 0
+0000a428 ok 4 SLTi r:A0,r:A1,i:0	slti\t$4, $5, 0	slti\t$4, $5, 0
+0000a42c ok 4 SLTiu r:A0,r:A1,i:0	sltiu\t$4, $5, 0	sltiu\t$4, $5, 0
+0000a430 ok 4 ANDi r:A0,r:A1,i:0	andi\t$4, $5, 0	andi\t$4, $5, 0
+0000a434 ok 4 ORi r:A0,r:A1,i:0	ori\t$4, $5, 0	ori\t$4, $5, 0
+0000a438 ok 4 XORi r:A0,r:A1,i:0	xori\t$4, $5, 0	xori\t$4, $5, 0
+0000c770 ok 4 MADD r:A2,r:A3	madd\t$6, $7	madd\t$6, $7
+0003d14f ok 4 LWXC1 r:F12,r:FP_64,r:S1_64	lwxc1\t$f12, $17($fp)	lwxc1\t$f12, $17($fp)
+0005cc4d ok 4 LWXC1 r:F20,r:T6_64,r:T4_64	lwxc1\t$f20, $12($14)	lwxc1\t$f20, $12($14)
+0028b744 ok 4 DMTC1 r:D5_64,r:S7_64	dmtc1\t$23, $f5	dmtc1\t$23, $f5
+00380644 ok 4 MFC1_D64 r:A2,r:D7_64	mfc1\t$6, $f7	mfc1\t$6, $f7
+00384644 ok 4 CFC1 r:A2,r:FCR7	cfc1\t$6, $7	cfc1\t$6, $7
+00388644 ok 4 MTC1_D64 r:D7_64,r:A2	mtc1\t$6, $f7	mtc1\t$6, $f7
+0038c644 ok 4 CTC1 r:FCR7,r:A2	ctc1\t$6, $7	ctc1\t$6, $7
+00503840 ok 4 DMFC0 r:T8_64,r:COP010,i:0	dmfc0\t$24, $10, 0	dmfc0\t$24, $10, 0
+0050a440 ok 4 DMTC0 r:COP010,r:A0_64,i:0	dmtc0\t$4, $10, 0	dmtc0\t$4, $10, 0
+00622e46 ok 4 FADD_D64 r:D8_64,r:D12_64,r:D14_64	add.d\t$f8, $f12, $f14	add.d\t$f8, $f12, $f14
+00682c44 ok 4 DMFC1 r:T4_64,r:D13_64	dmfc1\t$12, $f13	dmfc1\t$12, $f13
+00702244 ok 4 DMFC1 r:V0_64,r:D14_64	dmfc1\t$2, $f14	dmfc1\t$2, $f14
+0070b044 ok 4 DMTC1 r:D14_64,r:S0_64	dmtc1\t$16, $f14	dmtc1\t$16, $f14
+00800124 ok 4 ADDiu r:AT,r:ZERO,i:-32768	addiu\t$1, $zero, -32768	addiu\t$1, $zero, -32768
+00800134 ok 4 ORi r:AT,r:ZERO,i:32768	ori\t$1, $zero, 32768	ori\t$1, $zero, 32768
+0080013c ok 4 LUi r:AT,i:32768	lui\t$1, 32768	lui\t$1, 32768
+00800424 ok 4 ADDiu r:A0,r:ZERO,i:-32768	addiu\t$4, $zero, -32768	addiu\t$4, $zero, -32768
+00800434 ok 4 ORi r:A0,r:ZERO,i:32768	ori\t$4, $zero, 32768	ori\t$4, $zero, 32768
+0080043c ok 4 LUi r:A0,i:32768	lui\t$4, 32768	lui\t$4, 32768
+00808420 ok 4 ADDi r:A0,r:A0,i:-32768	addi\t$4, $4, -32768	addi\t$4, $4, -32768
+00808424 ok 4 ADDiu r:A0,r:A0,i:-32768	addiu\t$4, $4, -32768	addiu\t$4, $4, -32768
+00808428 ok 4 SLTi r:A0,r:A0,i:-32768	slti\t$4, $4, -32768	slti\t$4, $4, -32768
+0080842c ok 4 SLTiu r:A0,r:A0,i:-32768	sltiu\t$4, $4, -32768	sltiu\t$4, $4, -32768
+0080a420 ok 4 ADDi r:A0,r:A1,i:-32768	addi\t$4, $5, -32768	addi\t$4, $5, -32768
+0080a424 ok 4 ADDiu r:A0,r:A1,i:-32768	addiu\t$4, $5, -32768	addiu\t$4, $5, -32768
+0080a428 ok 4 SLTi r:A0,r:A1,i:-32768	slti\t$4, $5, -32768	slti\t$4, $5, -32768
+0080a42c ok 4 SLTiu r:A0,r:A1,i:-32768	sltiu\t$4, $5, -32768	sltiu\t$4, $5, -32768
+00f00134 ok 4 ORi r:AT,r:ZERO,i:61440	ori\t$1, $zero, 61440	ori\t$1, $zero, 61440
+00f00434 ok 4 ORi r:A0,r:ZERO,i:61440	ori\t$4, $zero, 61440	ori\t$4, $zero, 61440
+00ff0134 ok 4 ORi r:AT,r:ZERO,i:65280	ori\t$1, $zero, 65280	ori\t$1, $zero, 65280
+00ff0434 ok 4 ORi r:A0,r:ZERO,i:65280	ori\t$4, $zero, 65280	ori\t$4, $zero, 65280
+00ff2134 ok 4 ORi r:AT,r:AT,i:65280	ori\t$1, $1, 65280	ori\t$1, $1, 65280
+00ff8434 ok 4 ORi r:A0,r:A0,i:65280	ori\t$4, $4, 65280	ori\t$4, $4, 65280
+01000124 ok 4 ADDiu r:AT,r:ZERO,i:1	addiu\t$1, $zero, 1	addiu\t$1, $zero, 1
+0100013c ok 4 LUi r:AT,i:1	lui\t$1, 1	lui\t$1, 1
+01000424 ok 4 ADDiu r:A0,r:ZERO,i:1	addiu\t$4, $zero, 1	addiu\t$4, $zero, 1
+0100043c ok 4 LUi r:A0,i:1	lui\t$4, 1	lui\t$4, 1
+01001f3c ok 4 LUi r:RA,i:1	lui\t$ra, 1	lui\t$ra, 1
+0100c770 ok 4 MADDU r:A2,r:A3	maddu\t$6, $7	maddu\t$6, $7
+0102f74d ok 4 LDXC164 r:D8_64,r:T7_64,r:S7_64	ldxc1\t$f8, $23($15)	ldxc1\t$f8, $23($15)
+01622e46 ok 4 FSUB_D64 r:D8_64,r:D12_64,r:D14_64	sub.d\t$f8, $f12, $f14	sub.d\t$f8, $f12, $f14
+01780840 ok 4 MFC0 r:T0,r:COP015,i:1	mfc0\t$8, $15, 1	mfc0\t$8, $15, 1
+01788940 ok 4 MTC0 r:COP015,r:T1,i:1	mtc0\t$9, $15, 1	mtc0\t$9, $15, 1
+020061bc ok 4 CACHE r:V1,i:2,i:1	cache\t1, 2($3)	cache\t1, 2($3)
+0248c770 ok 4 MUL r:T1,r:A2,r:A3	mul\t$9, $6, $7	mul\t$9, $6, $7
+02622e46 ok 4 FMUL_D64 r:D8_64,r:D12_64,r:D14_64	mul.d\t$f8, $f12, $f14	mul.d\t$f8, $f12, $f14
+03008288 ok 4 LWL r:V0,r:A0,i:3	lwl\t$2, 3($4)	lwl\t$2, 3($4)
+040043cc ok 4 PREF r:V0,i:4,i:3	pref\t3, 4($2)	pref\t3, 4($2)
+0400c770 ok 4 MSUB r:A2,r:A3	msub\t$6, $7	msub\t$6, $7
+0410a300 ok 4 SLLV r:V0,r:V1,r:A1	sllv\t$2, $3, $5	sllv\t$2, $3, $5
+04732046 ok 4 FSQRT_D64 r:D12_64,r:D14_64	sqrt.d\t$f12, $f14	sqrt.d\t$f12, $f14
+0500a64c ok 4 LUXC164 r:D0_64,r:A1_64,r:A2_64	luxc1\t$f0, $6($5)	luxc1\t$f0, $6($5)
+0500c770 ok 4 MSUBU r:A2,r:A3	msubu\t$6, $7	msubu\t$6, $7
+05732046 ok 4 FABS_D64 r:D12_64,r:D14_64	abs.d\t$f12, $f14	abs.d\t$f12, $f14
+0600a490 ok 4 LBu r:A0,r:A1,i:6	lbu\t$4, 6($5)	lbu\t$4, 6($5)
+0600a4a0 ok 4 SB r:A0,r:A1,i:6	sb\t$4, 6($5)	sb\t$4, 6($5)
+0610a300 ok 4 SRLV r:V0,r:V1,r:A1	srlv\t$2, $3, $5	srlv\t$2, $3, $5
+0710a300 ok 4 SRAV r:V0,r:V1,r:A1	srav\t$2, $3, $5	srav\t$2, $3, $5
+07732046 ok 4 FNEG_D64 r:D12_64,r:D14_64	neg.d\t$f12, $f14	neg.d\t$f12, $f14
+0800e000 ok 4 JR r:A3	jr\t$7	jr\t$7
+080b2046 ok 4 ROUND_L_D64 r:D12_64,r:D1_64	round.l.d\t$f12, $f1	round.l.d\t$f12, $f1
+08984c4f ok 4 SWXC1 r:F19,r:K0_64,r:T4_64	swxc1\t$f19, $12($26)	swxc1\t$f19, $12($26)
+08d0d24e ok 4 SWXC1 r:F26,r:S6_64,r:S2_64	swxc1\t$f26, $18($22)	swxc1\t$f26, $18($22)
+0924a000 ok 4 JALR_HB r:A0,r:A1	jalr.hb\t$4, $5	jalr.hb\t$4, $5
+0940244f ok 4 SDXC164 r:D8_64,r:T9_64,r:A0_64	sdxc1\t$f8, $4($25)	sdxc1\t$f8, $4($25)
+0958ca4d ok 4 SDXC164 r:D11_64,r:T6_64,r:T2_64	sdxc1\t$f11, $10($14)	sdxc1\t$f11, $10($14)
+09f8e000 ok 4 JALR r:RA,r:A3	jalr\t$7	jalr\t$ra, $7
+09fc8000 ok 4 JALR_HB r:RA,r:A0	jalr.hb\t$4	jalr.hb\t$ra, $4
+09ff0046 ok 4 TRUNC_L_S r:D28_64,r:F31	trunc.l.s\t$f28, $f31	trunc.l.s\t$f28, $f31
+0b2b0046 ok 4 FLOOR_L_S r:D12_64,r:F5	floor.l.s\t$f12, $f5	floor.l.s\t$f12, $f5
+0c00a484 ok 4 LH r:A0,r:A1,i:12	lh\t$4, 12($5)	lh\t$4, 12($5)
+0c732046 ok 4 ROUND_W_D64 r:F12,r:D14_64	round.w.d\t$f12, $f14	round.w.d\t$f12, $f14
+0d20b84c ok 4 SUXC164 r:D4_64,r:A1_64,r:T8_64	suxc1\t$f4, $24($5)	suxc1\t$f4, $24($5)
+0d60bb4d ok 4 SUXC164 r:D12_64,r:T5_64,r:K1_64	suxc1\t$f12, $27($13)	suxc1\t$f12, $27($13)
+0d732046 ok 4 TRUNC_W_D64 r:F12,r:D14_64	trunc.w.d\t$f12, $f14	trunc.w.d\t$f12, $f14
+0e732046 ok 4 CEIL_W_D64 r:F12,r:D14_64	ceil.w.d\t$f12, $f14	ceil.w.d\t$f12, $f14
+0f732046 ok 4 FLOOR_W_D64 r:F12,r:D14_64	floor.w.d\t$f12, $f14	floor.w.d\t$f12, $f14
+0fff2134 ok 4 ORi r:AT,r:AT,i:65295	ori\t$1, $1, 65295	ori\t$1, $1, 65295
+0fff8434 ok 4 ORi r:A0,r:A0,i:65295	ori\t$4, $4, 65295	ori\t$4, $4, 65295
+1000a398 ok 4 LWR r:V1,r:A1,i:16	lwr\t$3, 16($5)	lwr\t$3, 16($5)
+1000a4a8 ok 4 SWL r:A0,r:A1,i:16	swl\t$4, 16($5)	swl\t$4, 16($5)
+1000e6b8 ok 4 SWR r:A2,r:A3,i:16	swr\t$6, 16($7)	swr\t$6, 16($7)
+10280000 ok 4 MFHI r:A1	mfhi\t$5	mfhi\t$5
+1100e000 ok 4 MTHI r:A3	mthi\t$7	mthi\t$7
+12280000 ok 4 MFLO r:A1	mflo\t$5	mflo\t$5
+1300e000 ok 4 MTLO r:A3	mtlo\t$7	mtlo\t$7
+14009401 ok 4 DSLLV r:ZERO_64,r:S4_64,r:T4	dsllv\t$zero, $20, $12	dsllv\t$zero, $20, $12
+14e01b03 ok 4 DSLLV r:GP_64,r:K1_64,r:T8	dsllv\t$gp, $27, $24	dsllv\t$gp, $27, $24
+16410046 ok 4 RSQRT_S r:F4,r:F8	rsqrt.s\t$f4, $f8	rsqrt.s\t$f4, $f8
+16988602 ok 4 DSRLV r:S3_64,r:A2_64,r:S4	dsrlv\t$19, $6, $20	dsrlv\t$19, $6, $20
+16e0ea02 ok 4 DSRLV r:GP_64,r:T2_64,r:S7	dsrlv\t$gp, $10, $23	dsrlv\t$gp, $10, $23
+16eeda66 ok 4 DADDiu r:K0_64,r:S6_64,i:-4586	daddiu\t$26, $22, -4586	daddiu\t$26, $22, -4586
+1708c103 ok 4 DSRAV r:AT_64,r:AT_64,r:FP	dsrav\t$1, $1, $fp	dsrav\t$1, $1, $fp
+17e07202 ok 4 DSRAV r:GP_64,r:S2_64,r:S3	dsrav\t$gp, $18, $19	dsrav\t$gp, $18, $19
+18006500 ok 4 MULT r:V1,r:A1	mult\t$3, $5	mult\t$3, $5
+1800a48c ok 4 LW r:A0,r:A1,i:24	lw\t$4, 24($5)	lw\t$4, 24($5)
+1800a4ac ok 4 SW r:A0,r:A1,i:24	sw\t$4, 24($5)	sw\t$4, 24($5)
+19006500 ok 4 MULTu r:V1,r:A1	multu\t$3, $5	multu\t$3, $5
+1b903dde ok 4 LD r:SP,r:S1,i:-28645	ld\t$sp, -28645($17)	ld\t$sp, -28645($17)
+1c007a01 ok 4 DMULT r:T3_64,r:K0_64	dmult\t$11, $26	dmult\t$11, $26
+1c00e902 ok 4 DMULT r:S7_64,r:T1_64	dmult\t$23, $9	dmult\t$23, $9
+1d00a600 ok 4 DMULTu r:A1_64,r:A2_64	dmultu\t$5, $6	dmultu\t$5, $6
+1d00ed02 ok 4 DMULTu r:S7_64,r:T5_64	dmultu\t$23, $13	dmultu\t$23, $13
+1e005303 ok 4 DSDIV r:K0_64,r:S3_64	ddiv\t$zero, $26, $19	ddiv\t$zero, $26, $19
+1e005603 ok 4 DSDIV r:K0_64,r:S6_64	ddiv\t$zero, $26, $22	ddiv\t$zero, $26, $22
+1f001102 ok 4 DUDIV r:S0_64,r:S1_64	ddivu\t$zero, $16, $17	ddivu\t$zero, $16, $17
+1f003801 ok 4 DUDIV r:T1_64,r:T8_64	ddivu\t$zero, $9, $24	ddivu\t$zero, $9, $24
+1faec7b3 ok 4 SDL r:A3,r:FP,i:-20961	sdl\t$7, -20961($fp)	sdl\t$7, -20961($fp)
+20208100 ok 4 ADD r:A0,r:A0,r:AT	add\t$4, $4, $1	add\t$4, $4, $1
+20208500 ok 4 ADD r:A0,r:A0,r:A1	add\t$4, $4, $5	add\t$4, $4, $5
+2030e670 ok 4 CLZ r:A2,r:A3	clz\t$6, $7	clz\t$6, $7
+2048c700 ok 4 ADD r:T1,r:A2,r:A3	add\t$9, $6, $7	add\t$9, $6, $7
+20732046 ok 4 CVT_S_D64 r:F12,r:D14_64	cvt.s.d\t$f12, $f14	cvt.s.d\t$f12, $f14
+21208100 ok 4 ADDu r:A0,r:A0,r:AT	addu\t$4, $4, $1	addu\t$4, $4, $1
+21208500 ok 4 ADDu r:A0,r:A0,r:A1	addu\t$4, $4, $5	addu\t$4, $4, $5
+2130e670 ok 4 CLO r:A2,r:A3	clo\t$6, $7	clo\t$6, $7
+2148c700 ok 4 ADDu r:T1,r:A2,r:A3	addu\t$9, $6, $7	addu\t$9, $6, $7
+21738046 ok 4 CVT_D64_W r:D12_64,r:F14	cvt.d.w\t$f12, $f14	cvt.d.w\t$f12, $f14
+2181a046 ok 4 CVT_D64_L r:D4_64,r:D16_64	cvt.d.l\t$f4, $f16	cvt.d.l\t$f4, $f16
+2248c700 ok 4 SUB r:T1,r:A2,r:A3	sub\t$9, $6, $7	sub\t$9, $6, $7
+23206500 ok 4 SUBu r:A0,r:V1,r:A1	subu\t$4, $3, $5	subu\t$4, $3, $5
+24208100 ok 4 AND r:A0,r:A0,r:AT	and\t$4, $4, $1	and\t$4, $4, $1
+24208500 ok 4 AND r:A0,r:A0,r:A1	and\t$4, $4, $5	and\t$4, $4, $5
+2448c700 ok 4 AND r:T1,r:A2,r:A3	and\t$9, $6, $7	and\t$9, $6, $7
+24732046 ok 4 CVT_W_D64 r:F12,r:D14_64	cvt.w.d\t$f12, $f14	cvt.w.d\t$f12, $f14
+24803073 ok 4 DCLZ r:S0_64,r:T9_64	dclz\t$16, $25	dclz\t$16, $25
+25186500 ok 4 OR r:V1,r:V1,r:A1	or\t$3, $3, $5	or\t$3, $3, $5
+25208100 ok 4 OR r:A0,r:A0,r:AT	or\t$4, $4, $1	or\t$4, $4, $1
+25208500 ok 4 OR r:A0,r:A0,r:A1	or\t$4, $4, $5	or\t$4, $4, $5
+2578e003 ok 4 OR r:T7,r:RA,r:ZERO	move\t$15, $ra	or\t$15, $ra, $zero
+2590d270 ok 4 DCLO r:S2_64,r:A2_64	dclo\t$18, $6	dclo\t$18, $6
+26186500 ok 4 XOR r:V1,r:V1,r:A1	xor\t$3, $3, $5	xor\t$3, $3, $5
+26208100 ok 4 XOR r:A0,r:A0,r:AT	xor\t$4, $4, $1	xor\t$4, $4, $1
+26208500 ok 4 XOR r:A0,r:A0,r:A1	xor\t$4, $4, $5	xor\t$4, $4, $5
+27208100 ok 4 NOR r:A0,r:A0,r:AT	nor\t$4, $4, $1	nor\t$4, $4, $1
+27208500 ok 4 NOR r:A0,r:A0,r:A1	nor\t$4, $4, $5	nor\t$4, $4, $5
+2748c700 ok 4 NOR r:T1,r:A2,r:A3	nor\t$9, $6, $7	nor\t$9, $6, $7
+2a186500 ok 4 SLT r:V1,r:V1,r:A1	slt\t$3, $3, $5	slt\t$3, $3, $5
+2a208100 ok 4 SLT r:A0,r:A0,r:AT	slt\t$4, $4, $1	slt\t$4, $4, $1
+2a208500 ok 4 SLT r:A0,r:A0,r:A1	slt\t$4, $4, $5	slt\t$4, $4, $5
+2b186500 ok 4 SLTu r:V1,r:V1,r:A1	sltu\t$3, $3, $5	sltu\t$3, $3, $5
+2b208100 ok 4 SLTu r:A0,r:A0,r:AT	sltu\t$4, $4, $1	sltu\t$4, $4, $1
+2b208500 ok 4 SLTu r:A0,r:A0,r:A1	sltu\t$4, $4, $5	sltu\t$4, $4, $5
+2c983f00 ok 4 DADD r:S3_64,r:AT_64,r:RA_64	dadd\t$19, $1, $ra	dadd\t$19, $1, $ra
+2d78e003 ok 4 DADDu r:T7_64,r:RA_64,r:ZERO_64	move\t$15, $ra	daddu\t$15, $ra, $zero
+2d983f00 ok 4 DADDu r:S3_64,r:AT_64,r:RA_64	daddu\t$19, $1, $ra	daddu\t$19, $1, $ra
+2dd02b00 ok 4 DADDu r:K0_64,r:AT_64,r:T3_64	daddu\t$26, $1, $11	daddu\t$26, $1, $11
+2e38c802 ok 4 DSUB r:A3_64,r:S6_64,r:T0_64	dsub\t$7, $22, $8	dsub\t$7, $22, $8
+2ef9639c ok 4 LWu r:V1,r:V1,i:-1746	lwu\t$3, -1746($3)	lwu\t$3, -1746($3)
+2f28ba00 ok 4 DSUBu r:A1_64,r:A1_64,r:K0_64	dsubu\t$5, $5, $26	dsubu\t$5, $5, $26
+2fe07803 ok 4 DSUBu r:GP_64,r:K1_64,r:T8_64	dsubu\t$gp, $27, $24	dsubu\t$gp, $27, $24
+30300746 ok 4 C_F_S r:FCC0,r:F6,r:F7	c.f.s\t$f6, $f7	c.f.s\t$fcc0, $f6, $f7
+30602e46 ok 4 C_F_D64 r:FCC0,r:D12_64,r:D14_64	c.f.d\t$f12, $f14	c.f.d\t$fcc0, $f12, $f14
+31300746 ok 4 C_UN_S r:FCC0,r:F6,r:F7	c.un.s\t$f6, $f7	c.un.s\t$fcc0, $f6, $f7
+31602e46 ok 4 C_UN_D64 r:FCC0,r:D12_64,r:D14_64	c.un.d\t$f12, $f14	c.un.d\t$fcc0, $f12, $f14
+32300746 ok 4 C_EQ_S r:FCC0,r:F6,r:F7	c.eq.s\t$f6, $f7	c.eq.s\t$fcc0, $f6, $f7
+32602e46 ok 4 C_EQ_D64 r:FCC0,r:D12_64,r:D14_64	c.eq.d\t$f12, $f14	c.eq.d\t$fcc0, $f12, $f14
+33602e46 ok 4 C_UEQ_D64 r:FCC0,r:D12_64,r:D14_64	c.ueq.d\t$f12, $f14	c.ueq.d\t$fcc0, $f12, $f14
+33e01246 ok 4 C_UEQ_S r:FCC0,r:F28,r:F18	c.ueq.s\t$f28, $f18	c.ueq.s\t$fcc0, $f28, $f18
+34300746 ok 4 C_OLT_S r:FCC0,r:F6,r:F7	c.olt.s\t$f6, $f7	c.olt.s\t$fcc0, $f6, $f7
+34602e46 ok 4 C_OLT_D64 r:FCC0,r:D12_64,r:D14_64	c.olt.d\t$f12, $f14	c.olt.d\t$fcc0, $f12, $f14
+35300746 ok 4 C_ULT_S r:FCC0,r:F6,r:F7	c.ult.s\t$f6, $f7	c.ult.s\t$fcc0, $f6, $f7
+35602e46 ok 4 C_ULT_D64 r:FCC0,r:D12_64,r:D14_64	c.ult.d\t$f12, $f14	c.ult.d\t$fcc0, $f12, $f14
+36300746 ok 4 C_OLE_S r:FCC0,r:F6,r:F7	c.ole.s\t$f6, $f7	c.ole.s\t$fcc0, $f6, $f7
+36602e46 ok 4 C_OLE_D64 r:FCC0,r:D12_64,r:D14_64	c.ole.d\t$f12, $f14	c.ole.d\t$fcc0, $f12, $f14
+37300746 ok 4 C_ULE_S r:FCC0,r:F6,r:F7	c.ule.s\t$f6, $f7	c.ule.s\t$fcc0, $f6, $f7
+37602e46 ok 4 C_ULE_D64 r:FCC0,r:D12_64,r:D14_64	c.ule.d\t$f12, $f14	c.ule.d\t$fcc0, $f12, $f14
+380c0100 ok 4 DSLL r:AT_64,r:AT_64,i:16	dsll\t$1, $1, 16	dsll\t$1, $1, 16
+38240400 ok 4 DSLL r:A0_64,r:A0_64,i:16	dsll\t$4, $4, 16	dsll\t$4, $4, 16
+38300746 ok 4 C_SF_S r:FCC0,r:F6,r:F7	c.sf.s\t$f6, $f7	c.sf.s\t$fcc0, $f6, $f7
+38602e46 ok 4 C_SF_D64 r:FCC0,r:D12_64,r:D14_64	c.sf.d\t$f12, $f14	c.sf.d\t$fcc0, $f12, $f14
+39300746 ok 4 C_NGLE_S r:FCC0,r:F6,r:F7	c.ngle.s\t$f6, $f7	c.ngle.s\t$fcc0, $f6, $f7
+39602e46 ok 4 C_NGLE_D64 r:FCC0,r:D12_64,r:D14_64	c.ngle.d\t$f12, $f14	c.ngle.d\t$fcc0, $f12, $f14
+396c9d62 ok 4 DADDi r:SP_64,r:S4_64,i:27705	daddi\t$sp, $20, 27705	daddi\t$sp, $20, 27705
+396cbd63 ok 4 DADDi r:SP_64,r:SP_64,i:27705	daddi\t$sp, $sp, 27705	daddi\t$sp, $sp, 27705
+39b08bb5 ok 4 SDR r:T3,r:T4,i:-20423	sdr\t$11, -20423($12)	sdr\t$11, -20423($12)
+3a300746 ok 4 C_SEQ_S r:FCC0,r:F6,r:F7	c.seq.s\t$f6, $f7	c.seq.s\t$fcc0, $f6, $f7
+3a561c00 ok 4 DSRL r:T2_64,r:GP_64,i:24	dsrl\t$10, $gp, 24	dsrl\t$10, $gp, 24
+3a602e46 ok 4 C_SEQ_D64 r:FCC0,r:D12_64,r:D14_64	c.seq.d\t$f12, $f14	c.seq.d\t$fcc0, $f12, $f14
+3b300746 ok 4 C_NGL_S r:FCC0,r:F6,r:F7	c.ngl.s\t$f6, $f7	c.ngl.s\t$fcc0, $f6, $f7
+3b602e46 ok 4 C_NGL_D64 r:FCC0,r:D12_64,r:D14_64	c.ngl.d\t$f12, $f14	c.ngl.d\t$fcc0, $f12, $f14
+3be8057c ok 4 RDHWR r:A1,r:HWR29,i:0	rdhwr\t$5, $29	rdhwr\t$5, $29, 0
+3c0c0100 ok 4 DSLL32 r:AT_64,r:AT_64,i:16	dsll32\t$1, $1, 16	dsll32\t$1, $1, 16
+3c240400 ok 4 DSLL32 r:A0_64,r:A0_64,i:16	dsll32\t$4, $4, 16	dsll32\t$4, $4, 16
+3c300746 ok 4 C_LT_S r:FCC0,r:F6,r:F7	c.lt.s\t$f6, $f7	c.lt.s\t$fcc0, $f6, $f7
+3c602e46 ok 4 C_LT_D64 r:FCC0,r:D12_64,r:D14_64	c.lt.d\t$f12, $f14	c.lt.d\t$fcc0, $f12, $f14
+3d300746 ok 4 C_NGE_S r:FCC0,r:F6,r:F7	c.nge.s\t$f6, $f7	c.nge.s\t$fcc0, $f6, $f7
+3d602e46 ok 4 C_NGE_D64 r:FCC0,r:D12_64,r:D14_64	c.nge.d\t$f12, $f14	c.nge.d\t$fcc0, $f12, $f14
+3e080100 ok 4 DSRL32 r:AT_64,r:AT_64,i:0	dsrl32\t$1, $1, 0	dsrl32\t$1, $1, 0
+3e200400 ok 4 DSRL32 r:A0_64,r:A0_64,i:0	dsrl32\t$4, $4, 0	dsrl32\t$4, $4, 0
+3e300746 ok 4 C_LE_S r:FCC0,r:F6,r:F7	c.le.s\t$f6, $f7	c.le.s\t$fcc0, $f6, $f7
+3e602e46 ok 4 C_LE_D64 r:FCC0,r:D12_64,r:D14_64	c.le.d\t$f12, $f14	c.le.d\t$fcc0, $f12, $f14
+3f300746 ok 4 C_NGT_S r:FCC0,r:F6,r:F7	c.ngt.s\t$f6, $f7	c.ngt.s\t$fcc0, $f6, $f7
+3f602e46 ok 4 C_NGT_D64 r:FCC0,r:D12_64,r:D14_64	c.ngt.d\t$f12, $f14	c.ngt.d\t$fcc0, $f12, $f14
+3f697366 ok 4 DADDiu r:S3_64,r:S3_64,i:26943	daddiu\t$19, $19, 26943	daddiu\t$19, $19, 26943
+40320746 ok 4 FADD_S r:F9,r:F6,r:F7	add.s\t$f9, $f6, $f7	add.s\t$f9, $f6, $f7
+41320746 ok 4 FSUB_S r:F9,r:F6,r:F7	sub.s\t$f9, $f6, $f7	sub.s\t$f9, $f6, $f7
+42320746 ok 4 FMUL_S r:F9,r:F6,r:F7	mul.s\t$f9, $f6, $f7	mul.s\t$f9, $f6, $f7
+482e0046 ok 4 ROUND_L_S r:D25_64,r:F5	round.l.s\t$f25, $f5	round.l.s\t$f25, $f5
+4a182046 ok 4 CEIL_L_D64 r:D1_64,r:D3_64	ceil.l.d\t$f1, $f3	ceil.l.d\t$f1, $f3
+4c010008 ok 4 J i:1328	j\t1328	j\t1328
+4c01000c ok 4 JAL i:1328	jal\t1328	jal\t1328
+4c010010 ok 4 BEQ r:ZERO,r:ZERO,i:1332	b\t1332	beq\t$zero, $zero, 1332
+4c010045 ok 4 BC1F r:FCC0,i:1332	bc1f\t1332	bc1f\t$fcc0, 1332
+4c010074 ok 4 JALX i:1328	jalx\t1328	jalx\t1328
+4c010145 ok 4 BC1T r:FCC0,i:1332	bc1t\t1332	bc1t\t$fcc0, 1332
+4c011c45 ok 4 BC1F r:FCC7,i:1332	bc1f\t$fcc7, 1332	bc1f\t$fcc7, 1332
+4c011d45 ok 4 BC1T r:FCC7,i:1332	bc1t\t$fcc7, 1332	bc1t\t$fcc7, 1332
+4c012611 ok 4 BEQ r:T1,r:A2,i:1332	beq\t$9, $6, 1332	beq\t$9, $6, 1332
+4c012615 ok 4 BNE r:T1,r:A2,i:1332	bne\t$9, $6, 1332	bne\t$9, $6, 1332
+4c01c018 ok 4 BLEZ r:A2,i:1332	blez\t$6, 1332	blez\t$6, 1332
+4c01c01c ok 4 BGTZ r:A2,i:1332	bgtz\t$6, 1332	bgtz\t$6, 1332
+4c01c104 ok 4 BGEZ r:A2,i:1332	bgez\t$6, 1332	bgez\t$6, 1332
+4c01d104 ok 4 BGEZAL r:A2,i:1332	bgezal\t$6, 1332	bgezal\t$6, 1332
+5fec6f65 ok 4 DADDiu r:T7_64,r:T3_64,i:-5025	daddiu\t$15, $11, -5025	daddiu\t$15, $11, -5025
+67006328 ok 4 SLTi r:V1,r:V1,i:103	slti\t$3, $3, 103	slti\t$3, $3, 103
+6700632c ok 4 SLTiu r:V1,r:V1,i:103	sltiu\t$3, $3, 103	sltiu\t$3, $3, 103
+6745063c ok 4 LUi r:A2,i:17767	lui\t$6, 17767	lui\t$6, 17767
+674506fc ok 4 SD r:A2,r:ZERO,i:17767	sd\t$6, 17767($zero)	sd\t$6, 17767($zero)
+6745c920 ok 4 ADDi r:T1,r:A2,i:17767	addi\t$9, $6, 17767	addi\t$9, $6, 17767
+6745c930 ok 4 ANDi r:T1,r:A2,i:17767	andi\t$9, $6, 17767	andi\t$9, $6, 17767
+6745c934 ok 4 ORi r:T1,r:A2,i:17767	ori\t$9, $6, 17767	ori\t$9, $6, 17767
+6745c938 ok 4 XORi r:T1,r:A2,i:17767	xori\t$9, $6, 17767	xori\t$9, $6, 17767
+67c5c924 ok 4 ADDiu r:T1,r:A2,i:-15001	addiu\t$9, $6, -15001	addiu\t$9, $6, -15001
+6a898e6e ok 4 LDR r:T6,r:S4,i:-30358	ldr\t$14, -30358($20)	ldr\t$14, -30358($20)
+70c6e0d3 ok 4 LLD r:ZERO,r:RA,i:-14736	lld\t$zero, -14736($ra)	lld\t$zero, -14736($ra)
+760f1adc ok 4 LD r:K0,r:ZERO,i:3958	ld\t$26, 3958($zero)	ld\t$26, 3958($zero)
+781c1800 ok 4 DSLL r:V1_64,r:T8_64,i:17	dsll\t$3, $24, 17	dsll\t$3, $24, 17
+8100424d ok 4 LDXC164 r:D2_64,r:T2_64,r:V0_64	ldxc1\t$f2, $2($10)	ldxc1\t$f2, $2($10)
+84390046 ok 4 FSQRT_S r:F6,r:F7	sqrt.s\t$f6, $f7	sqrt.s\t$f6, $f7
+85390046 ok 4 FABS_S r:F6,r:F7	abs.s\t$f6, $f7	abs.s\t$f6, $f7
+86390046 ok 4 FMOV_S r:F6,r:F7	mov.s\t$f6, $f7	mov.s\t$f6, $f7
+86412046 ok 4 FMOV_D64 r:D6_64,r:D8_64	mov.d\t$f6, $f8	mov.d\t$f6, $f8
+87390046 ok 4 FNEG_S r:F6,r:F7	neg.s\t$f6, $f7	neg.s\t$f6, $f7
+8a6c0046 ok 4 CEIL_L_S r:D18_64,r:F13	ceil.l.s\t$f18, $f13	ceil.l.s\t$f18, $f13
+8b3e2046 ok 4 FLOOR_L_D64 r:D26_64,r:D7_64	floor.l.d\t$f26, $f7	floor.l.d\t$f26, $f7
+8c390046 ok 4 ROUND_W_S r:F6,r:F7	round.w.s\t$f6, $f7	round.w.s\t$f6, $f7
+8d390046 ok 4 TRUNC_W_S r:F6,r:F7	trunc.w.s\t$f6, $f7	trunc.w.s\t$f6, $f7
+8e390046 ok 4 CEIL_W_S r:F6,r:F7	ceil.w.s\t$f6, $f7	ceil.w.s\t$f6, $f7
+8f390046 ok 4 FLOOR_W_S r:F6,r:F7	floor.w.s\t$f6, $f7	floor.w.s\t$f6, $f7
+95342046 ok 4 RECIP_D64 r:D18_64,r:D6_64	recip.d\t$f18, $f6	recip.d\t$f18, $f6
+96e02046 ok 4 RSQRT_D64 r:D2_64,r:D28_64	rsqrt.d\t$f2, $f28	rsqrt.d\t$f2, $f28
+9f465864 ok 4 DADDiu r:T8_64,r:V0_64,i:18079	daddiu\t$24, $2, 18079	daddiu\t$24, $2, 18079
+a0398046 ok 4 CVT_S_W r:F6,r:F7	cvt.s.w\t$f6, $f7	cvt.s.w\t$f6, $f7
+a1390046 ok 4 CVT_D64_S r:D6_64,r:F7	cvt.d.s\t$f6, $f7	cvt.d.s\t$f6, $f7
+a4390046 ok 4 CVT_W_S r:F6,r:F7	cvt.w.s\t$f6, $f7	cvt.w.s\t$f6, $f7
+a5a52134 ok 4 ORi r:AT,r:AT,i:42405	ori\t$1, $1, 42405	ori\t$1, $1, 42405
+a5a58434 ok 4 ORi r:A0,r:A0,i:42405	ori\t$4, $4, 42405	ori\t$4, $4, 42405
+b8040000 ok 4 DSLL r:ZERO_64,r:ZERO_64,i:18	dsll\t$zero, $zero, 18	dsll\t$zero, $zero, 18
+b8041400 ok 4 DSLL r:ZERO_64,r:S4_64,i:18	dsll\t$zero, $20, 18	dsll\t$zero, $20, 18
+b9ef186b ok 4 LDL r:T8,r:T8,i:-4167	ldl\t$24, -4167($24)	ldl\t$24, -4167($24)
+bb0f0100 ok 4 DSRA r:AT_64,r:AT_64,i:30	dsra\t$1, $1, 30	dsra\t$1, $1, 30
+bbe21200 ok 4 DSRA r:GP_64,r:S2_64,i:10	dsra\t$gp, $18, 10	dsra\t$gp, $18, 10
+bbe21c00 ok 4 DSRA r:GP_64,r:GP_64,i:10	dsra\t$gp, $gp, 10	dsra\t$gp, $gp, 10
+bc040000 ok 4 DSLL32 r:ZERO_64,r:ZERO_64,i:18	dsll32\t$zero, $zero, 18	dsll32\t$zero, $zero, 18
+bfe21200 ok 4 DSRA32 r:GP_64,r:S2_64,i:10	dsra32\t$gp, $18, 10	dsra32\t$gp, $18, 10
+bfe21c00 ok 4 DSRA32 r:GP_64,r:GP_64,i:10	dsra32\t$gp, $gp, 10	dsra32\t$gp, $gp, 10
+c0210300 ok 4 SLL r:A0,r:V1,i:7	sll\t$4, $3, 7	sll\t$4, $3, 7
+c2210300 ok 4 SRL r:A0,r:V1,i:7	srl\t$4, $3, 7	srl\t$4, $3, 7
+c3210300 ok 4 SRA r:A0,r:V1,i:7	sra\t$4, $3, 7	sra\t$4, $3, 7
+c504b64e ok 4 LUXC164 r:D19_64,r:S5_64,r:S6_64	luxc1\t$f19, $22($21)	luxc1\t$f19, $22($21)
+c623a480 ok 4 LB r:A0,r:A1,i:9158	lb\t$4, 9158($5)	lb\t$4, 9158($5)
+c623a4a0 ok 4 SB r:A0,r:A1,i:9158	sb\t$4, 9158($5)	sb\t$4, 9158($5)
+c623a4a4 ok 4 SH r:A0,r:A1,i:9158	sh\t$4, 9158($5)	sh\t$4, 9158($5)
+c623e9c0 ok 4 LL r:T1,r:A3,i:9158	ll\t$9, 9158($7)	ll\t$9, 9158($7)
+c623e9c4 ok 4 LWC1 r:D9_64,r:A3,i:9158	lwc1\t$f9, 9158($7)	lwc1\t$f9, 9158($7)
+c623e9d4 ok 4 LDC164 r:D9_64,r:A3,i:9158	ldc1\t$f9, 9158($7)	ldc1\t$f9, 9158($7)
+c623e9e0 ok 4 SC r:T1,r:T1,r:A3,i:9158	sc\t$9, 9158($7)	sc\t$9, 9158($7)
+c623e9e4 ok 4 SWC1 r:D9_64,r:A3,i:9158	swc1\t$f9, 9158($7)	swc1\t$f9, 9158($7)
+c623e9e8 ok 4 SWC2 r:COP29,r:A3,i:9158	swc2\t$9, 9158($7)	swc2\t$9, 9158($7)
+c623e9f4 ok 4 SDC164 r:D9_64,r:A3,i:9158	sdc1\t$f9, 9158($7)	sdc1\t$f9, 9158($7)
+c7939d62 ok 4 DADDi r:SP_64,r:S4_64,i:-27705	daddi\t$sp, $20, -27705	daddi\t$sp, $20, -27705
+c793bd63 ok 4 DADDi r:SP_64,r:SP_64,i:-27705	daddi\t$sp, $sp, -27705	daddi\t$sp, $sp, -27705
+c9bd2046 ok 4 TRUNC_L_D64 r:D23_64,r:D23_64	trunc.l.d\t$f23, $f23	trunc.l.d\t$f23, $f23
+c9c43aac ok 4 SW r:K0,r:AT,i:-15159	sw\t$26, -15159($1)	sw\t$26, -15159($1)
+ca23c8c8 ok 4 LWC2 r:COP28,r:A2,i:9162	lwc2\t$8, 9162($6)	lwc2\t$8, 9162($6)
+cb164cfd ok 4 SD r:T4,r:T2,i:5835	sd\t$12, 5835($10)	sd\t$12, 5835($10)
+cd7c4b67 ok 4 DADDiu r:T3_64,r:K0_64,i:31949	daddiu\t$11, $26, 31949	daddiu\t$11, $26, 31949
+cdc43b8c ok 4 LW r:K1,r:AT,i:-15155	lw\t$27, -15155($1)	lw\t$27, -15155($1)
+cddfaff3 ok 4 SCD r:T7,r:T7,r:SP,i:-8243	scd\t$15, -8243($sp)	scd\t$15, -8243($sp)
+cf010000 ok 4 SYNC i:7	sync 7	sync 7
+d5f00046 ok 4 RECIP_S r:F3,r:F30	recip.s\t$f3, $f30	recip.s\t$f3, $f30
+e0f3a046 ok 4 CVT_S_L r:F15,r:D30_64	cvt.s.l\t$f15, $f30	cvt.s.l\t$f15, $f30
+ea11ce65 ok 4 DADDiu r:T6_64,r:T6_64,i:4586	daddiu\t$14, $14, 4586	daddiu\t$14, $14, 4586
+eaa1739c ok 4 LWu r:S3,r:V1,i:-24086	lwu\t$19, -24086($3)	lwu\t$19, -24086($3)
+fa9d0600 ok 4 DSRL r:S3_64,r:A2_64,i:23	dsrl\t$19, $6, 23	dsrl\t$19, $6, 23
+fa9d1300 ok 4 DSRL r:S3_64,r:S3_64,i:23	dsrl\t$19, $19, 23	dsrl\t$19, $19, 23
+fe9d0600 ok 4 DSRL32 r:S3_64,r:A2_64,i:23	dsrl32\t$19, $6, 23	dsrl32\t$19, $6, 23
+fe9d1300 ok 4 DSRL32 r:S3_64,r:S3_64,i:23	dsrl32\t$19, $19, 23	dsrl32\t$19, $19, 23
+ff00013c ok 4 LUi r:AT,i:255	lui\t$1, 255	lui\t$1, 255
+ff00043c ok 4 LUi r:A0,i:255	lui\t$4, 255	lui\t$4, 255
+ff002134 ok 4 ORi r:AT,r:AT,i:255	ori\t$1, $1, 255	ori\t$1, $1, 255
+ff008434 ok 4 ORi r:A0,r:A0,i:255	ori\t$4, $4, 255	ori\t$4, $4, 255
+ff07013c ok 4 LUi r:AT,i:2047	lui\t$1, 2047	lui\t$1, 2047
+ff7f013c ok 4 LUi r:AT,i:32767	lui\t$1, 32767	lui\t$1, 32767
+ff7f043c ok 4 LUi r:A0,i:32767	lui\t$4, 32767	lui\t$4, 32767
+ff7f2134 ok 4 ORi r:AT,r:AT,i:32767	ori\t$1, $1, 32767	ori\t$1, $1, 32767
+ff7f8434 ok 4 ORi r:A0,r:A0,i:32767	ori\t$4, $4, 32767	ori\t$4, $4, 32767
+ffff0124 ok 4 ADDiu r:AT,r:ZERO,i:-1	addiu\t$1, $zero, -1	addiu\t$1, $zero, -1
+ffff0134 ok 4 ORi r:AT,r:ZERO,i:65535	ori\t$1, $zero, 65535	ori\t$1, $zero, 65535
+ffff013c ok 4 LUi r:AT,i:65535	lui\t$1, 65535	lui\t$1, 65535
+ffff0424 ok 4 ADDiu r:A0,r:ZERO,i:-1	addiu\t$4, $zero, -1	addiu\t$4, $zero, -1
+ffff0434 ok 4 ORi r:A0,r:ZERO,i:65535	ori\t$4, $zero, 65535	ori\t$4, $zero, 65535
+ffff043c ok 4 LUi r:A0,i:65535	lui\t$4, 65535	lui\t$4, 65535
+ffff2134 ok 4 ORi r:AT,r:AT,i:65535	ori\t$1, $1, 65535	ori\t$1, $1, 65535
+ffff8420 ok 4 ADDi r:A0,r:A0,i:-1	addi\t$4, $4, -1	addi\t$4, $4, -1
+ffff8424 ok 4 ADDiu r:A0,r:A0,i:-1	addiu\t$4, $4, -1	addiu\t$4, $4, -1
+ffff8428 ok 4 SLTi r:A0,r:A0,i:-1	slti\t$4, $4, -1	slti\t$4, $4, -1
+ffff842c ok 4 SLTiu r:A0,r:A0,i:-1	sltiu\t$4, $4, -1	sltiu\t$4, $4, -1
+ffff8430 ok 4 ANDi r:A0,r:A0,i:65535	andi\t$4, $4, 65535	andi\t$4, $4, 65535
+ffff8434 ok 4 ORi r:A0,r:A0,i:65535	ori\t$4, $4, 65535	ori\t$4, $4, 65535
+ffff8438 ok 4 XORi r:A0,r:A0,i:65535	xori\t$4, $4, 65535	xori\t$4, $4, 65535
+ffffa420 ok 4 ADDi r:A0,r:A1,i:-1	addi\t$4, $5, -1	addi\t$4, $5, -1
+ffffa424 ok 4 ADDiu r:A0,r:A1,i:-1	addiu\t$4, $5, -1	addiu\t$4, $5, -1
+ffffa428 ok 4 SLTi r:A0,r:A1,i:-1	slti\t$4, $5, -1	slti\t$4, $5, -1
+ffffa42c ok 4 SLTiu r:A0,r:A1,i:-1	sltiu\t$4, $5, -1	sltiu\t$4, $5, -1
+ffffa430 ok 4 ANDi r:A0,r:A1,i:65535	andi\t$4, $5, 65535	andi\t$4, $5, 65535
+ffffa434 ok 4 ORi r:A0,r:A1,i:65535	ori\t$4, $5, 65535	ori\t$4, $5, 65535
+ffffa438 ok 4 XORi r:A0,r:A1,i:65535	xori\t$4, $5, 65535	xori\t$4, $5, 65535

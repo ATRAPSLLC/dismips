@@ -1,0 +1,18 @@
+# Enforces the import convention mechanically rather than by review:
+#
+#   1. std / core / alloc
+#   2. external crates
+#   3. crate:: / self::
+#
+# separated by blank lines, with one grouped `use` per root.
+#
+# Both options are nightly-only, so formatting runs as `cargo +nightly fmt`.
+# This affects formatting only - the crate still builds on the stable toolchain
+# named in `rust-version`.
+#
+# `src/generated.rs`, `src/generated/` and `tests/support/llvm_config.rs` are written by `mipsgen`,
+# which formats its own output; `mipsgen/tests/committed.rs` asserts the
+# committed files equal what it emits.
+group_imports = "StdExternalCrate"
+imports_granularity = "Crate"
+ignore = ["src/generated.rs", "src/generated", "tests/support/llvm_config.rs"]

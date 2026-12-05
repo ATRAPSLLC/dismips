@@ -1,0 +1,28 @@
+# Configuration for `cargo deny check`, run in CI.
+#
+# The crate's inputs are attacker-controlled machine code, so a RUSTSEC advisory
+# against a dependency is a security-relevant event that must fail the build.
+
+[advisories]
+yanked = "deny"
+
+[licenses]
+# Exactly the licences the current graph uses (the library itself has no
+# default dependency; serde, the generator and the bench harness bring these),
+# so a new licence is a build failure that gets looked at rather than a silent
+# addition.
+allow = ["Apache-2.0", "MIT", "Unicode-3.0"]
+confidence-threshold = 0.9
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+# `arrayref` 0.3.10 was published as part of an attack on crates.io. The range
+# is open-ended because the publishing account is compromised.
+[[bans.deny]]
+crate = "arrayref:>=0.3.10"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

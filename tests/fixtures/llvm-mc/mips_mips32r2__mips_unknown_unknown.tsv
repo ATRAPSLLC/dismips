@@ -1,0 +1,31 @@
+# llvm-mc -triple mips-unknown-unknown -mcpu mips32r2 -mattr -
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+0000000d ok 4 BREAK i:0,i:0	break	break\t0, 0
+00030030 ok 4 TGE r:ZERO,r:V1,i:0	tge\t$zero, $3	tge\t$zero, $3, 0
+00030031 ok 4 TGEU r:ZERO,r:V1,i:0	tgeu\t$zero, $3	tgeu\t$zero, $3, 0
+00030032 ok 4 TLT r:ZERO,r:V1,i:0	tlt\t$zero, $3	tlt\t$zero, $3, 0
+00030033 ok 4 TLTU r:ZERO,r:V1,i:0	tltu\t$zero, $3	tltu\t$zero, $3, 0
+00030034 ok 4 TEQ r:ZERO,r:V1,i:0	teq\t$zero, $3	teq\t$zero, $3, 0
+00030036 ok 4 TNE r:ZERO,r:V1,i:0	tne\t$zero, $3	tne\t$zero, $3, 0
+00030074 ok 4 TEQ r:ZERO,r:V1,i:1	teq\t$zero, $3, 1	teq\t$zero, $3, 1
+000300f0 ok 4 TGE r:ZERO,r:V1,i:3	tge\t$zero, $3, 3	tge\t$zero, $3, 3
+000301f1 ok 4 TGEU r:ZERO,r:V1,i:7	tgeu\t$zero, $3, 7	tgeu\t$zero, $3, 7
+000307f2 ok 4 TLT r:ZERO,r:V1,i:31	tlt\t$zero, $3, 31	tlt\t$zero, $3, 31
+00033ff3 ok 4 TLTU r:ZERO,r:V1,i:255	tltu\t$zero, $3, 255	tltu\t$zero, $3, 255
+0003fff6 ok 4 TNE r:ZERO,r:V1,i:1023	tne\t$zero, $3, 1023	tne\t$zero, $3, 1023
+0007000d ok 4 BREAK i:7,i:0	break\t7	break\t7, 0
+0007014d ok 4 BREAK i:7,i:5	break\t7, 5	break\t7, 5
+04680003 ok 4 TGEI r:V1,i:3	tgei\t$3, 3	tgei\t$3, 3
+04690007 ok 4 TGEIU r:V1,i:7	tgeiu\t$3, 7	tgeiu\t$3, 7
+046a001f ok 4 TLTI r:V1,i:31	tlti\t$3, 31	tlti\t$3, 31
+046b00ff ok 4 TTLTIU r:V1,i:255	tltiu\t$3, 255	tltiu\t$3, 255
+046c0001 ok 4 TEQI r:V1,i:1	teqi\t$3, 1	teqi\t$3, 1
+046e03ff ok 4 TNEI r:V1,i:1023	tnei\t$3, 1023	tnei\t$3, 1023
+41606000 ok 4 DI r:ZERO	di	di\t$zero
+41606020 ok 4 EI r:ZERO	ei	ei\t$zero
+416a6000 ok 4 DI r:T2	di\t$10	di\t$10
+416a6020 ok 4 EI r:T2	ei\t$10	ei\t$10
+42000018 ok 4 ERET 	eret	eret
+4200001f ok 4 DERET 	deret	deret
+42000020 ok 4 WAIT 	wait	wait

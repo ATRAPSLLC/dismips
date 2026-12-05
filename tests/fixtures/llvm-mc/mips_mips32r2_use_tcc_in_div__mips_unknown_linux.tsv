@@ -1,0 +1,35 @@
+# llvm-mc -triple mips-unknown-linux -mcpu mips32r2 -mattr +use-tcc-in-div
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00000000 ok 4 SLL r:ZERO,r:ZERO,i:0	nop	sll\t$zero, $zero, 0
+0000001a ok 4 SDIV r:ZERO,r:ZERO	div\t$zero, $zero, $zero	div\t$zero, $zero, $zero
+0000001b ok 4 UDIV r:ZERO,r:ZERO	divu\t$zero, $zero, $zero	divu\t$zero, $zero, $zero
+000001f4 ok 4 TEQ r:ZERO,r:ZERO,i:7	teq\t$zero, $zero, 7	teq\t$zero, $zero, 7
+00002012 ok 4 MFLO r:A0	mflo\t$4	mflo\t$4
+0000c012 ok 4 MFLO r:T8	mflo\t$24	mflo\t$24
+0000c812 ok 4 MFLO r:T9	mflo\t$25	mflo\t$25
+00042022 ok 4 SUB r:A0,r:ZERO,r:A0	neg\t$4, $4	sub\t$4, $zero, $4
+00052022 ok 4 SUB r:A0,r:ZERO,r:A1	neg\t$4, $5	sub\t$4, $zero, $5
+0007000d ok 4 BREAK i:7,i:0	break\t7	break\t7, 0
+0009001a ok 4 SDIV r:ZERO,r:T1	div\t$zero, $zero, $9	div\t$zero, $zero, $9
+0009001b ok 4 UDIV r:ZERO,r:T1	divu\t$zero, $zero, $9	divu\t$zero, $zero, $9
+00802025 ok 4 OR r:A0,r:A0,r:ZERO	move\t$4, $4	or\t$4, $4, $zero
+0081001a ok 4 SDIV r:A0,r:AT	div\t$zero, $4, $1	div\t$zero, $4, $1
+0085001a ok 4 SDIV r:A0,r:A1	div\t$zero, $4, $5	div\t$zero, $4, $5
+0085001b ok 4 UDIV r:A0,r:A1	divu\t$zero, $4, $5	divu\t$zero, $4, $5
+00a02025 ok 4 OR r:A0,r:A1,r:ZERO	move\t$4, $5	or\t$4, $5, $zero
+00a1001a ok 4 SDIV r:A1,r:AT	div\t$zero, $5, $1	div\t$zero, $5, $1
+00a6001a ok 4 SDIV r:A1,r:A2	div\t$zero, $5, $6	div\t$zero, $5, $6
+00a6001b ok 4 UDIV r:A1,r:A2	divu\t$zero, $5, $6	divu\t$zero, $5, $6
+00c001f4 ok 4 TEQ r:A2,r:ZERO,i:7	teq\t$6, $zero, 7	teq\t$6, $zero, 7
+016001f4 ok 4 TEQ r:T3,r:ZERO,i:7	teq\t$11, $zero, 7	teq\t$11, $zero, 7
+018001f4 ok 4 TEQ r:T4,r:ZERO,i:7	teq\t$12, $zero, 7	teq\t$12, $zero, 7
+030c001a ok 4 SDIV r:T8,r:T4	div\t$zero, $24, $12	div\t$zero, $24, $12
+030c001b ok 4 UDIV r:T8,r:T4	divu\t$zero, $24, $12	divu\t$zero, $24, $12
+032b001a ok 4 SDIV r:T9,r:T3	div\t$zero, $25, $11	div\t$zero, $25, $11
+032b001b ok 4 UDIV r:T9,r:T3	divu\t$zero, $25, $11	divu\t$zero, $25, $11
+24010002 ok 4 ADDiu r:AT,r:ZERO,i:2	addiu\t$1, $zero, 2	addiu\t$1, $zero, 2
+24018000 ok 4 ADDiu r:AT,r:ZERO,i:-32768	addiu\t$1, $zero, -32768	addiu\t$1, $zero, -32768
+34018000 ok 4 ORi r:AT,r:ZERO,i:32768	ori\t$1, $zero, 32768	ori\t$1, $zero, 32768
+3421a5a5 ok 4 ORi r:AT,r:AT,i:42405	ori\t$1, $1, 42405	ori\t$1, $1, 42405
+3c010001 ok 4 LUi r:AT,i:1	lui\t$1, 1	lui\t$1, 1

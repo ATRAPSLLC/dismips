@@ -1,0 +1,27 @@
+# llvm-mc -triple mips-unknown-linux -mcpu mips64r3 -mattr +use-tcc-in-div
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00000000 ok 4 SLL r:ZERO,r:ZERO,i:0	nop	sll\t$zero, $zero, 0
+00000810 ok 4 MFHI r:AT	mfhi\t$1	mfhi\t$1
+00002012 ok 4 MFLO r:A0	mflo\t$4	mflo\t$4
+000427c3 ok 4 SRA r:A0,r:A0,i:31	sra\t$4, $4, 31	sra\t$4, $4, 31
+000427ff ok 4 DSRA32 r:A0_64,r:A0_64,i:31	dsra32\t$4, $4, 31	dsra32\t$4, $4, 31
+0006000d ok 4 BREAK i:6,i:0	break\t6	break\t6, 0
+002001b6 ok 4 TNE r:AT,r:ZERO,i:6	tne\t$1, $zero, 6	tne\t$1, $zero, 6
+008101b6 ok 4 TNE r:A0,r:AT,i:6	tne\t$4, $1, 6	tne\t$4, $1, 6
+00850018 ok 4 MULT r:A0,r:A1	mult\t$4, $5	mult\t$4, $5
+00850019 ok 4 MULTu r:A0,r:A1	multu\t$4, $5	multu\t$4, $5
+00a10018 ok 4 MULT r:A1,r:AT	mult\t$5, $1	mult\t$5, $1
+00a1001c ok 4 DMULT r:A1_64,r:AT_64	dmult\t$5, $1	dmult\t$5, $1
+00a60018 ok 4 MULT r:A1,r:A2	mult\t$5, $6	mult\t$5, $6
+00a60019 ok 4 MULTu r:A1,r:A2	multu\t$5, $6	multu\t$5, $6
+00a6001c ok 4 DMULT r:A1_64,r:A2_64	dmult\t$5, $6	dmult\t$5, $6
+00a6001d ok 4 DMULTu r:A1_64,r:A2_64	dmultu\t$5, $6	dmultu\t$5, $6
+24010000 ok 4 ADDiu r:AT,r:ZERO,i:0	addiu\t$1, $zero, 0	addiu\t$1, $zero, 0
+24010001 ok 4 ADDiu r:AT,r:ZERO,i:1	addiu\t$1, $zero, 1	addiu\t$1, $zero, 1
+24018000 ok 4 ADDiu r:AT,r:ZERO,i:-32768	addiu\t$1, $zero, -32768	addiu\t$1, $zero, -32768
+34018000 ok 4 ORi r:AT,r:ZERO,i:32768	ori\t$1, $zero, 32768	ori\t$1, $zero, 32768
+3421a5a5 ok 4 ORi r:AT,r:AT,i:42405	ori\t$1, $1, 42405	ori\t$1, $1, 42405
+3c010001 ok 4 LUi r:AT,i:1	lui\t$1, 1	lui\t$1, 1
+70852002 ok 4 MUL r:A0,r:A0,r:A1	mul\t$4, $4, $5	mul\t$4, $4, $5
+70a62002 ok 4 MUL r:A0,r:A1,r:A2	mul\t$4, $5, $6	mul\t$4, $5, $6

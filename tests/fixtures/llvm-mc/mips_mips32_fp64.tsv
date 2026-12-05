@@ -1,0 +1,17 @@
+# llvm-mc -triple mips -mcpu mips32 -mattr +fp64
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+46001021 ok 4 CVT_D64_S r:D0_64,r:F2	cvt.d.s\t$f0, $f2	cvt.d.s\t$f0, $f2
+46006004 ok 4 FSQRT_S r:F0,r:F12	sqrt.s\t$f0, $f12	sqrt.s\t$f0, $f12
+46006005 ok 4 FABS_S r:F0,r:F12	abs.s\t$f0, $f12	abs.s\t$f0, $f12
+46201006 ok 4 FMOV_D64 r:D0_64,r:D2_64	mov.d\t$f0, $f2	mov.d\t$f0, $f2
+46201007 ok 4 FNEG_D64 r:D0_64,r:D2_64	neg.d\t$f0, $f2	neg.d\t$f0, $f2
+46201020 ok 4 CVT_S_D64 r:F0,r:D2_64	cvt.s.d\t$f0, $f2	cvt.s.d\t$f0, $f2
+46201024 ok 4 CVT_W_D64 r:F0,r:D2_64	cvt.w.d\t$f0, $f2	cvt.w.d\t$f0, $f2
+46206004 ok 4 FSQRT_D64 r:D0_64,r:D12_64	sqrt.d\t$f0, $f12	sqrt.d\t$f0, $f12
+46206005 ok 4 FABS_D64 r:D0_64,r:D12_64	abs.d\t$f0, $f12	abs.d\t$f0, $f12
+46241000 ok 4 FADD_D64 r:D0_64,r:D2_64,r:D4_64	add.d\t$f0, $f2, $f4	add.d\t$f0, $f2, $f4
+46241001 ok 4 FSUB_D64 r:D0_64,r:D2_64,r:D4_64	sub.d\t$f0, $f2, $f4	sub.d\t$f0, $f2, $f4
+46241002 ok 4 FMUL_D64 r:D0_64,r:D2_64,r:D4_64	mul.d\t$f0, $f2, $f4	mul.d\t$f0, $f2, $f4
+46241003 ok 4 FDIV_D64 r:D0_64,r:D2_64,r:D4_64	div.d\t$f0, $f2, $f4	div.d\t$f0, $f2, $f4
+46801021 ok 4 CVT_D64_W r:D0_64,r:F2	cvt.d.w\t$f0, $f2	cvt.d.w\t$f0, $f2

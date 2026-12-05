@@ -1,0 +1,4 @@
+# llvm-mc -triple mips64el-unknown-linux -mcpu mips3 -mattr +ptr64
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+d8496fe2 ok 4 SC64 r:T7,r:T7,r:S3,i:18904	sc\t$15, 18904($19)	sc\t$15, 18904($19)

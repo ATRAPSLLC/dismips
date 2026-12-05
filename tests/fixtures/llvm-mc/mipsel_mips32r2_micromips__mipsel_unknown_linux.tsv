@@ -1,0 +1,176 @@
+# llvm-mc -triple mipsel-unknown-linux -mcpu mips32r2 -mattr +micromips
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00000124 fail 2 -	-
+00000424 fail 2 -	-
+00008420 fail 2 -	-
+00008424 fail 2 -	-
+00008430 fail 2 -	-
+00008434 fail 2 -	-
+00008438 fail 2 -	-
+0000a420 fail 2 -	-
+0000a424 fail 2 -	-
+0000a428 fail 2 -	-
+0000a42c fail 2 -	-
+0000a430 fail 2 -	-
+0000a434 fail 2 -	-
+0000a438 fail 2 -	-
+00800124 fail 2 -	-
+00800134 fail 2 -	-
+0080013c fail 2 -	-
+00800424 fail 2 -	-
+00800434 fail 2 -	-
+0080043c fail 2 -	-
+00808420 fail 2 -	-
+00808424 fail 2 -	-
+0080a420 fail 2 -	-
+0080a424 fail 2 -	-
+0080a428 fail 2 -	-
+0080a42c fail 2 -	-
+01000124 fail 2 -	-
+0100013c fail 2 -	-
+01000424 fail 2 -	-
+0100043c fail 2 -	-
+07015039 ok 4 ADDu_MM r:A3,r:A3,r:T0	addu\t$7, $7, $8	addu\t$7, $7, $8
+0a00848c fail 2 -	-
+0f00848c fail 2 -	-
+0fff2134 ok 4 LW_MM r:T8,r:T7,i:13345	lw\t$24, 13345($15)	lw\t$24, 13345($15)
+0fff8434 ok 4 LW_MM r:T8,r:T7,i:13444	lw\t$24, 13444($15)	lw\t$24, 13444($15)
+1500848c fail 2 -	-
+1c00848c fail 2 -	-
+20208100 fail 2 -	-
+20208500 fail 2 -	-
+2028a100 ok 2 LHU16_MM r:S0,r:V0,i:0	lhu16\t$16, 0($2)	lhu16\t$16, 0($2)
+20300000 ok 4 ADDiu_MM r:AT,r:ZERO,i:0	addiu\t$1, $zero, 0	addiu\t$1, $zero, 0
+20300080 ok 4 ADDiu_MM r:AT,r:ZERO,i:-32768	addiu\t$1, $zero, -32768	addiu\t$1, $zero, -32768
+20300100 ok 4 ADDiu_MM r:AT,r:ZERO,i:1	addiu\t$1, $zero, 1	addiu\t$1, $zero, 1
+2030ffff ok 4 ADDiu_MM r:AT,r:ZERO,i:-1	addiu\t$1, $zero, -1	addiu\t$1, $zero, -1
+20500080 ok 4 ORi_MM r:AT,r:ZERO,i:32768	ori\t$1, $zero, 32768	ori\t$1, $zero, 32768
+2050ffff ok 4 ORi_MM r:AT,r:ZERO,i:65535	ori\t$1, $zero, 65535	ori\t$1, $zero, 65535
+21015009 ok 4 ADDu_MM r:AT,r:AT,r:T1	addu\t$1, $1, $9	addu\t$1, $1, $9
+21082400 ok 2 LBU16_MM r:S0,r:V0,i:1	lbu16\t$16, 1($2)	lbu16\t$16, 1($2)
+21208100 fail 2 -	-
+21208500 fail 2 -	-
+2128a100 ok 2 LHU16_MM r:S0,r:V0,i:2	lhu16\t$16, 2($2)	lhu16\t$16, 2($2)
+21500fff ok 4 ORi_MM r:AT,r:AT,i:65295	ori\t$1, $1, 65295	ori\t$1, $1, 65295
+2150a5a5 ok 4 ORi_MM r:AT,r:AT,i:42405	ori\t$1, $1, 42405	ori\t$1, $1, 42405
+2150ff7f ok 4 ORi_MM r:AT,r:AT,i:32767	ori\t$1, $1, 32767	ori\t$1, $1, 32767
+24001021 ok 4 ADD_MM r:A0,r:A0,r:AT	add\t$4, $4, $1	add\t$4, $4, $1
+24001023 ok 4 XOR_MM r:A0,r:A0,r:AT	xor\t$4, $4, $1	xor\t$4, $4, $1
+24005021 ok 4 ADDu_MM r:A0,r:A0,r:AT	addu\t$4, $4, $1	addu\t$4, $4, $1
+24005022 ok 4 AND_MM r:A0,r:A0,r:AT	and\t$4, $4, $1	and\t$4, $4, $1
+24009022 ok 4 OR_MM r:A0,r:A0,r:AT	or\t$4, $4, $1	or\t$4, $4, $1
+2400d022 ok 4 NOR_MM r:A0,r:A0,r:AT	nor\t$4, $4, $1	nor\t$4, $4, $1
+24208100 fail 2 -	-
+24208500 fail 2 -	-
+2428a100 ok 2 LHU16_MM r:S0,r:V0,i:8	lhu16\t$16, 8($2)	lhu16\t$16, 8($2)
+25001029 ok 4 ADD_MM r:A1,r:A1,r:AT	add\t$5, $5, $1	add\t$5, $5, $1
+25005029 ok 4 ADDu_MM r:A1,r:A1,r:AT	addu\t$5, $5, $1	addu\t$5, $5, $1
+2500502a ok 4 AND_MM r:A1,r:A1,r:AT	and\t$5, $5, $1	and\t$5, $5, $1
+2500902a ok 4 OR_MM r:A1,r:A1,r:AT	or\t$5, $5, $1	or\t$5, $5, $1
+25208100 fail 2 -	-
+25208500 fail 2 -	-
+2528a100 ok 2 LHU16_MM r:S0,r:V0,i:10	lhu16\t$16, 10($2)	lhu16\t$16, 10($2)
+26208100 fail 2 -	-
+26208500 fail 2 -	-
+27208100 fail 2 -	-
+27208500 fail 2 -	-
+2a208500 fail 2 -	-
+2b208500 fail 2 -	-
+3800848c fail 2 -	-
+41f940e2 ok 4 SW_MM r:T2,r:AT,i:-7616	sw\t$10, -7616($1)	sw\t$10, -7616($1)
+4afd7b00 ok 4 LW_MM r:T2,r:T2,i:123	lw\t$10, 123($10)	lw\t$10, 123($10)
+80300000 ok 4 ADDiu_MM r:A0,r:ZERO,i:0	addiu\t$4, $zero, 0	addiu\t$4, $zero, 0
+80300080 ok 4 ADDiu_MM r:A0,r:ZERO,i:-32768	addiu\t$4, $zero, -32768	addiu\t$4, $zero, -32768
+80300100 ok 4 ADDiu_MM r:A0,r:ZERO,i:1	addiu\t$4, $zero, 1	addiu\t$4, $zero, 1
+80301400 ok 4 ADDiu_MM r:A0,r:ZERO,i:20	addiu\t$4, $zero, 20	addiu\t$4, $zero, 20
+8030ffff ok 4 ADDiu_MM r:A0,r:ZERO,i:-1	addiu\t$4, $zero, -1	addiu\t$4, $zero, -1
+80500080 ok 4 ORi_MM r:A0,r:ZERO,i:32768	ori\t$4, $zero, 32768	ori\t$4, $zero, 32768
+8050ffff ok 4 ORi_MM r:A0,r:ZERO,i:65535	ori\t$4, $zero, 65535	ori\t$4, $zero, 65535
+81005009 ok 4 ADDu_MM r:AT,r:AT,r:A0	addu\t$1, $1, $4	addu\t$1, $1, $4
+84100000 ok 4 ADDi_MM r:A0,r:A0,i:0	addi\t$4, $4, 0	addi\t$4, $4, 0
+84100080 ok 4 ADDi_MM r:A0,r:A0,i:-32768	addi\t$4, $4, -32768	addi\t$4, $4, -32768
+8410ffff ok 4 ADDi_MM r:A0,r:A0,i:-1	addi\t$4, $4, -1	addi\t$4, $4, -1
+84300000 ok 4 ADDiu_MM r:A0,r:A0,i:0	addiu\t$4, $4, 0	addiu\t$4, $4, 0
+84300080 ok 4 ADDiu_MM r:A0,r:A0,i:-32768	addiu\t$4, $4, -32768	addiu\t$4, $4, -32768
+8430ffff ok 4 ADDiu_MM r:A0,r:A0,i:-1	addiu\t$4, $4, -1	addiu\t$4, $4, -1
+84500000 ok 4 ORi_MM r:A0,r:A0,i:0	ori\t$4, $4, 0	ori\t$4, $4, 0
+84500fff ok 4 ORi_MM r:A0,r:A0,i:65295	ori\t$4, $4, 65295	ori\t$4, $4, 65295
+8450a5a5 ok 4 ORi_MM r:A0,r:A0,i:42405	ori\t$4, $4, 42405	ori\t$4, $4, 42405
+8450ff7f ok 4 ORi_MM r:A0,r:A0,i:32767	ori\t$4, $4, 32767	ori\t$4, $4, 32767
+8450ffff ok 4 ORi_MM r:A0,r:A0,i:65535	ori\t$4, $4, 65535	ori\t$4, $4, 65535
+84700000 ok 4 XORi_MM r:A0,r:A0,i:0	xori\t$4, $4, 0	xori\t$4, $4, 0
+8470ffff ok 4 XORi_MM r:A0,r:A0,i:65535	xori\t$4, $4, 65535	xori\t$4, $4, 65535
+84d00000 ok 4 ANDi_MM r:A0,r:A0,i:0	andi\t$4, $4, 0	andi\t$4, $4, 0
+84d0ffff ok 4 ANDi_MM r:A0,r:A0,i:65535	andi\t$4, $4, 65535	andi\t$4, $4, 65535
+84fc0a00 ok 4 LW_MM r:A0,r:A0,i:10	lw\t$4, 10($4)	lw\t$4, 10($4)
+84fc0f00 ok 4 LW_MM r:A0,r:A0,i:15	lw\t$4, 15($4)	lw\t$4, 15($4)
+84fc1500 ok 4 LW_MM r:A0,r:A0,i:21	lw\t$4, 21($4)	lw\t$4, 21($4)
+84fc1c00 ok 4 LW_MM r:A0,r:A0,i:28	lw\t$4, 28($4)	lw\t$4, 28($4)
+84fc3800 ok 4 LW_MM r:A0,r:A0,i:56	lw\t$4, 56($4)	lw\t$4, 56($4)
+85100000 ok 4 ADDi_MM r:A0,r:A1,i:0	addi\t$4, $5, 0	addi\t$4, $5, 0
+85100080 ok 4 ADDi_MM r:A0,r:A1,i:-32768	addi\t$4, $5, -32768	addi\t$4, $5, -32768
+8510ffff ok 4 ADDi_MM r:A0,r:A1,i:-1	addi\t$4, $5, -1	addi\t$4, $5, -1
+85300000 ok 4 ADDiu_MM r:A0,r:A1,i:0	addiu\t$4, $5, 0	addiu\t$4, $5, 0
+85300080 ok 4 ADDiu_MM r:A0,r:A1,i:-32768	addiu\t$4, $5, -32768	addiu\t$4, $5, -32768
+85301400 ok 4 ADDiu_MM r:A0,r:A1,i:20	addiu\t$4, $5, 20	addiu\t$4, $5, 20
+8530ffff ok 4 ADDiu_MM r:A0,r:A1,i:-1	addiu\t$4, $5, -1	addiu\t$4, $5, -1
+85500000 ok 4 ORi_MM r:A0,r:A1,i:0	ori\t$4, $5, 0	ori\t$4, $5, 0
+8550ffff ok 4 ORi_MM r:A0,r:A1,i:65535	ori\t$4, $5, 65535	ori\t$4, $5, 65535
+85700000 ok 4 XORi_MM r:A0,r:A1,i:0	xori\t$4, $5, 0	xori\t$4, $5, 0
+8570ffff ok 4 XORi_MM r:A0,r:A1,i:65535	xori\t$4, $5, 65535	xori\t$4, $5, 65535
+85900000 ok 4 SLTi_MM r:A0,r:A1,i:0	slti\t$4, $5, 0	slti\t$4, $5, 0
+85900080 ok 4 SLTi_MM r:A0,r:A1,i:-32768	slti\t$4, $5, -32768	slti\t$4, $5, -32768
+8590ffff ok 4 SLTi_MM r:A0,r:A1,i:-1	slti\t$4, $5, -1	slti\t$4, $5, -1
+85b00000 ok 4 SLTiu_MM r:A0,r:A1,i:0	sltiu\t$4, $5, 0	sltiu\t$4, $5, 0
+85b00080 ok 4 SLTiu_MM r:A0,r:A1,i:-32768	sltiu\t$4, $5, -32768	sltiu\t$4, $5, -32768
+85b0ffff ok 4 SLTiu_MM r:A0,r:A1,i:-1	sltiu\t$4, $5, -1	sltiu\t$4, $5, -1
+85d00000 ok 4 ANDi_MM r:A0,r:A1,i:0	andi\t$4, $5, 0	andi\t$4, $5, 0
+85d0ffff ok 4 ANDi_MM r:A0,r:A1,i:65535	andi\t$4, $5, 65535	andi\t$4, $5, 65535
+8a005051 ok 4 ADDu_MM r:T2,r:T2,r:A0	addu\t$10, $10, $4	addu\t$10, $10, $4
+a0307b00 ok 4 ADDiu_MM r:A1,r:ZERO,i:123	addiu\t$5, $zero, 123	addiu\t$5, $zero, 123
+a1410080 ok 4 LUi_MM r:AT,i:32768	lui\t$1, 32768	lui\t$1, 32768
+a1410100 ok 4 LUi_MM r:AT,i:1	lui\t$1, 1	lui\t$1, 1
+a1410200 ok 4 LUi_MM r:AT,i:2	lui\t$1, 2	lui\t$1, 2
+a141ff00 ok 4 LUi_MM r:AT,i:255	lui\t$1, 255	lui\t$1, 255
+a141ffff ok 4 LUi_MM r:AT,i:65535	lui\t$1, 65535	lui\t$1, 65535
+a4001021 ok 4 ADD_MM r:A0,r:A0,r:A1	add\t$4, $4, $5	add\t$4, $4, $5
+a4001023 ok 4 XOR_MM r:A0,r:A0,r:A1	xor\t$4, $4, $5	xor\t$4, $4, $5
+a4005021 ok 4 ADDu_MM r:A0,r:A0,r:A1	addu\t$4, $4, $5	addu\t$4, $4, $5
+a4005022 ok 4 AND_MM r:A0,r:A0,r:A1	and\t$4, $4, $5	and\t$4, $4, $5
+a4005023 ok 4 SLT_MM r:A0,r:A0,r:A1	slt\t$4, $4, $5	slt\t$4, $4, $5
+a4009022 ok 4 OR_MM r:A0,r:A0,r:A1	or\t$4, $4, $5	or\t$4, $4, $5
+a4009023 ok 4 SLTu_MM r:A0,r:A0,r:A1	sltu\t$4, $4, $5	sltu\t$4, $4, $5
+a400d022 ok 4 NOR_MM r:A0,r:A0,r:A1	nor\t$4, $4, $5	nor\t$4, $4, $5
+a4410080 ok 4 LUi_MM r:A0,i:32768	lui\t$4, 32768	lui\t$4, 32768
+a4410100 ok 4 LUi_MM r:A0,i:1	lui\t$4, 1	lui\t$4, 1
+a441ff00 ok 4 LUi_MM r:A0,i:255	lui\t$4, 255	lui\t$4, 255
+a441ffff ok 4 LUi_MM r:A0,i:65535	lui\t$4, 65535	lui\t$4, 65535
+a5a52134 fail 2 -	-
+a5a58434 fail 2 -	-
+a7410100 ok 4 LUi_MM r:A3,i:1	lui\t$7, 1	lui\t$7, 1
+aa410a00 ok 4 LUi_MM r:T2,i:10	lui\t$10, 10	lui\t$10, 10
+c030d7f6 ok 4 ADDiu_MM r:A2,r:ZERO,i:-2345	addiu\t$6, $zero, -2345	addiu\t$6, $zero, -2345
+e7500200 ok 4 ORi_MM r:A3,r:A3,i:2	ori\t$7, $7, 2	ori\t$7, $7, 2
+ff00013c fail 2 -	-
+ff00043c fail 2 -	-
+ff7f2134 fail 2 -	-
+ff7f8434 fail 2 -	-
+ffff0124 ok 4 LW_MM r:RA,r:RA,i:9217	lw\t$ra, 9217($ra)	lw\t$ra, 9217($ra)
+ffff0134 ok 4 LW_MM r:RA,r:RA,i:13313	lw\t$ra, 13313($ra)	lw\t$ra, 13313($ra)
+ffff013c ok 4 LW_MM r:RA,r:RA,i:15361	lw\t$ra, 15361($ra)	lw\t$ra, 15361($ra)
+ffff0424 ok 4 LW_MM r:RA,r:RA,i:9220	lw\t$ra, 9220($ra)	lw\t$ra, 9220($ra)
+ffff0434 ok 4 LW_MM r:RA,r:RA,i:13316	lw\t$ra, 13316($ra)	lw\t$ra, 13316($ra)
+ffff043c ok 4 LW_MM r:RA,r:RA,i:15364	lw\t$ra, 15364($ra)	lw\t$ra, 15364($ra)
+ffff8420 ok 4 LW_MM r:RA,r:RA,i:8324	lw\t$ra, 8324($ra)	lw\t$ra, 8324($ra)
+ffff8424 ok 4 LW_MM r:RA,r:RA,i:9348	lw\t$ra, 9348($ra)	lw\t$ra, 9348($ra)
+ffff8430 ok 4 LW_MM r:RA,r:RA,i:12420	lw\t$ra, 12420($ra)	lw\t$ra, 12420($ra)
+ffff8434 ok 4 LW_MM r:RA,r:RA,i:13444	lw\t$ra, 13444($ra)	lw\t$ra, 13444($ra)
+ffff8438 ok 4 LW_MM r:RA,r:RA,i:14468	lw\t$ra, 14468($ra)	lw\t$ra, 14468($ra)
+ffffa420 ok 4 LW_MM r:RA,r:RA,i:8356	lw\t$ra, 8356($ra)	lw\t$ra, 8356($ra)
+ffffa424 ok 4 LW_MM r:RA,r:RA,i:9380	lw\t$ra, 9380($ra)	lw\t$ra, 9380($ra)
+ffffa428 ok 4 LW_MM r:RA,r:RA,i:10404	lw\t$ra, 10404($ra)	lw\t$ra, 10404($ra)
+ffffa42c ok 4 LW_MM r:RA,r:RA,i:11428	lw\t$ra, 11428($ra)	lw\t$ra, 11428($ra)
+ffffa430 ok 4 LW_MM r:RA,r:RA,i:12452	lw\t$ra, 12452($ra)	lw\t$ra, 12452($ra)
+ffffa434 ok 4 LW_MM r:RA,r:RA,i:13476	lw\t$ra, 13476($ra)	lw\t$ra, 13476($ra)
+ffffa438 ok 4 LW_MM r:RA,r:RA,i:14500	lw\t$ra, 14500($ra)	lw\t$ra, 14500($ra)

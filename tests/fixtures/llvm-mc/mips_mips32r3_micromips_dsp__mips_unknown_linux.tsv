@@ -1,0 +1,4 @@
+# llvm-mc -triple mips-unknown-linux -mcpu mips32r3 -mattr +micromips,+dsp
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+436000ab ok 4 BPOSGE32_MM i:346	bposge32\t346	bposge32\t346

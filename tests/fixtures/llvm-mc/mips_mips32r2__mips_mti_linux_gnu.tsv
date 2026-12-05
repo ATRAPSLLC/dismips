@@ -1,0 +1,22 @@
+# llvm-mc -triple mips-mti-linux-gnu -mcpu mips32r2 -mattr -
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+8ca80000 ok 4 LW r:T0,r:A1,i:0	lw\t$8, 0($5)	lw\t$8, 0($5)
+8ca90004 ok 4 LW r:T1,r:A1,i:4	lw\t$9, 4($5)	lw\t$9, 4($5)
+8d080000 ok 4 LW r:T0,r:T0,i:0	lw\t$8, 0($8)	lw\t$8, 0($8)
+8d090004 ok 4 LW r:T1,r:T0,i:4	lw\t$9, 4($8)	lw\t$9, 4($8)
+aca80000 ok 4 SW r:T0,r:A1,i:0	sw\t$8, 0($5)	sw\t$8, 0($5)
+aca90004 ok 4 SW r:T1,r:A1,i:4	sw\t$9, 4($5)	sw\t$9, 4($5)
+ad080000 ok 4 SW r:T0,r:T0,i:0	sw\t$8, 0($8)	sw\t$8, 0($8)
+ad090004 ok 4 SW r:T1,r:T0,i:4	sw\t$9, 4($8)	sw\t$9, 4($8)
+dca80000 fail 4 -	-
+dd080000 fail 4 -	-
+f9050000 ok 4 SDC2 r:COP25,r:T0,i:0	sdc2\t$5, 0($8)	sdc2\t$5, 0($8)
+f9080000 ok 4 SDC2 r:COP28,r:T0,i:0	sdc2\t$8, 0($8)	sdc2\t$8, 0($8)
+f9250004 ok 4 SDC2 r:COP25,r:T1,i:4	sdc2\t$5, 4($9)	sdc2\t$5, 4($9)
+f9280004 ok 4 SDC2 r:COP28,r:T1,i:4	sdc2\t$8, 4($9)	sdc2\t$8, 4($9)
+fca80000 fail 4 -	-
+fd050000 fail 4 -	-
+fd080000 fail 4 -	-
+fd250004 fail 4 -	-
+fd280004 fail 4 -	-

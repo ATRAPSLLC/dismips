@@ -1,0 +1,42 @@
+# llvm-mc -triple mipsel-unknown-linux -mcpu mips64 -mattr -
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00000424 ok 4 ADDiu r:A0,r:ZERO,i:0	addiu\t$4, $zero, 0	addiu\t$4, $zero, 0
+00000524 ok 4 ADDiu r:A1,r:ZERO,i:0	addiu\t$5, $zero, 0	addiu\t$5, $zero, 0
+0000248c ok 4 LW r:A0,r:AT,i:0	lw\t$4, 0($1)	lw\t$4, 0($1)
+000024dc ok 4 LD r:A0,r:AT,i:0	ld\t$4, 0($1)	ld\t$4, 0($1)
+00208044 ok 4 MTC1_D64 r:D4_64,r:ZERO	mtc1\t$zero, $f4	mtc1\t$zero, $f4
+00208144 ok 4 MTC1_D64 r:D4_64,r:AT	mtc1\t$1, $f4	mtc1\t$1, $f4
+0020a044 ok 4 DMTC1 r:D4_64,r:ZERO_64	dmtc1\t$zero, $f4	dmtc1\t$zero, $f4
+0020a144 ok 4 DMTC1 r:D4_64,r:AT_64	dmtc1\t$1, $f4	dmtc1\t$1, $f4
+0020e044 fail 4 -	-
+0020e144 fail 4 -	-
+00288044 ok 4 MTC1_D64 r:D5_64,r:ZERO	mtc1\t$zero, $f5	mtc1\t$zero, $f5
+00288144 ok 4 MTC1_D64 r:D5_64,r:AT	mtc1\t$1, $f5	mtc1\t$1, $f5
+0400258c ok 4 LW r:A1,r:AT,i:4	lw\t$5, 4($1)	lw\t$5, 4($1)
+0440013c ok 4 LUi r:AT,i:16388	lui\t$1, 16388	lui\t$1, 16388
+07f78434 ok 4 ORi r:A0,r:A0,i:63239	ori\t$4, $4, 63239	ori\t$4, $4, 63239
+08800134 ok 4 ORi r:AT,r:ZERO,i:32776	ori\t$1, $zero, 32776	ori\t$1, $zero, 32776
+2b5f043c ok 4 LUi r:A0,i:24363	lui\t$4, 24363	lui\t$4, 24363
+36cd8434 ok 4 ORi r:A0,r:A0,i:52534	ori\t$4, $4, 52534	ori\t$4, $4, 52534
+3750043c ok 4 LUi r:A0,i:20535	lui\t$4, 20535	lui\t$4, 20535
+380c0100 ok 4 DSLL r:AT_64,r:AT_64,i:16	dsll\t$1, $1, 16	dsll\t$1, $1, 16
+803f013c ok 4 LUi r:AT,i:16256	lui\t$1, 16256	lui\t$1, 16256
+803f043c ok 4 LUi r:A0,i:16256	lui\t$4, 16256	lui\t$4, 16256
+8f3f043c ok 4 LUi r:A0,i:16271	lui\t$4, 16271	lui\t$4, 16271
+aa548434 ok 4 ORi r:A0,r:A0,i:21674	ori\t$4, $4, 21674	ori\t$4, $4, 21674
+bc0b0100 ok 4 DSLL32 r:AT_64,r:AT_64,i:14	dsll32\t$1, $1, 14	dsll32\t$1, $1, 14
+bc230400 ok 4 DSLL32 r:A0_64,r:A0_64,i:14	dsll32\t$4, $4, 14	dsll32\t$4, $4, 14
+c03f013c ok 4 LUi r:AT,i:16320	lui\t$1, 16320	lui\t$1, 16320
+c03f043c ok 4 LUi r:A0,i:16320	lui\t$4, 16320	lui\t$4, 16320
+c0ff0134 ok 4 ORi r:AT,r:ZERO,i:65472	ori\t$1, $zero, 65472	ori\t$1, $zero, 65472
+c0ff0434 ok 4 ORi r:A0,r:ZERO,i:65472	ori\t$4, $zero, 65472	ori\t$4, $zero, 65472
+cc3e043c ok 4 LUi r:A0,i:16076	lui\t$4, 16076	lui\t$4, 16076
+cdcc8434 ok 4 ORi r:A0,r:A0,i:52429	ori\t$4, $4, 52429	ori\t$4, $4, 52429
+e0ff0134 ok 4 ORi r:AT,r:ZERO,i:65504	ori\t$1, $zero, 65504	ori\t$1, $zero, 65504
+e0ff0434 ok 4 ORi r:A0,r:ZERO,i:65504	ori\t$4, $zero, 65504	ori\t$4, $zero, 65504
+f03f013c ok 4 LUi r:AT,i:16368	lui\t$1, 16368	lui\t$1, 16368
+f03f043c ok 4 LUi r:A0,i:16368	lui\t$4, 16368	lui\t$4, 16368
+f83f013c ok 4 LUi r:AT,i:16376	lui\t$1, 16376	lui\t$1, 16376
+f83f043c ok 4 LUi r:A0,i:16376	lui\t$4, 16376	lui\t$4, 16376
+fc0b0100 ok 4 DSLL32 r:AT_64,r:AT_64,i:15	dsll32\t$1, $1, 15	dsll32\t$1, $1, 15

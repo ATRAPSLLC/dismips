@@ -1,0 +1,76 @@
+# llvm-mc -triple mips -mcpu mips32r2 -mattr +mt
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+41001821 ok 4 MFTR r:V1,r:ZERO,i:1,i:1,i:0	mftr\t$3, $zero, 1, 1, 0	mftr\t$3, $zero, 1, 1, 0
+41002021 ok 4 MFTR r:A0,r:ZERO,i:1,i:1,i:0	mftr\t$4, $zero, 1, 1, 0	mftr\t$4, $zero, 1, 1, 0
+41011821 ok 4 MFTR r:V1,r:AT,i:1,i:1,i:0	mftr\t$3, $1, 1, 1, 0	mftr\t$3, $1, 1, 1, 0
+41021821 ok 4 MFTR r:V1,r:V0,i:1,i:1,i:0	mftr\t$3, $2, 1, 1, 0	mftr\t$3, $2, 1, 1, 0
+41041821 ok 4 MFTR r:V1,r:A0,i:1,i:1,i:0	mftr\t$3, $4, 1, 1, 0	mftr\t$3, $4, 1, 1, 0
+41051821 ok 4 MFTR r:V1,r:A1,i:1,i:1,i:0	mftr\t$3, $5, 1, 1, 0	mftr\t$3, $5, 1, 1, 0
+41052000 ok 4 MFTR r:A0,r:A1,i:0,i:0,i:0	mftr\t$4, $5, 0, 0, 0	mftr\t$4, $5, 0, 0, 0
+41052002 ok 4 MFTR r:A0,r:A1,i:0,i:2,i:0	mftr\t$4, $5, 0, 2, 0	mftr\t$4, $5, 0, 2, 0
+41052020 ok 4 MFTR r:A0,r:A1,i:1,i:0,i:0	mftr\t$4, $5, 1, 0, 0	mftr\t$4, $5, 1, 0, 0
+41052022 ok 4 MFTR r:A0,r:A1,i:1,i:2,i:0	mftr\t$4, $5, 1, 2, 0	mftr\t$4, $5, 1, 2, 0
+41052032 ok 4 MFTR r:A0,r:A1,i:1,i:2,i:1	mftr\t$4, $5, 1, 2, 1	mftr\t$4, $5, 1, 2, 1
+41061821 ok 4 MFTR r:V1,r:A2,i:1,i:1,i:0	mftr\t$3, $6, 1, 1, 0	mftr\t$3, $6, 1, 1, 0
+41073001 ok 4 MFTR r:A2,r:A3,i:0,i:1,i:0	mftr\t$6, $7, 0, 1, 0	mftr\t$6, $7, 0, 1, 0
+41081821 ok 4 MFTR r:V1,r:T0,i:1,i:1,i:0	mftr\t$3, $8, 1, 1, 0	mftr\t$3, $8, 1, 1, 0
+41091821 ok 4 MFTR r:V1,r:T1,i:1,i:1,i:0	mftr\t$3, $9, 1, 1, 0	mftr\t$3, $9, 1, 1, 0
+41092023 ok 4 MFTR r:A0,r:T1,i:1,i:3,i:0	mftr\t$4, $9, 1, 3, 0	mftr\t$4, $9, 1, 3, 0
+41092820 ok 4 MFTR r:A1,r:T1,i:1,i:0,i:0	mftr\t$5, $9, 1, 0, 0	mftr\t$5, $9, 1, 0, 0
+410a1821 ok 4 MFTR r:V1,r:T2,i:1,i:1,i:0	mftr\t$3, $10, 1, 1, 0	mftr\t$3, $10, 1, 1, 0
+410a2021 ok 4 MFTR r:A0,r:T2,i:1,i:1,i:0	mftr\t$4, $10, 1, 1, 0	mftr\t$4, $10, 1, 1, 0
+410a2022 ok 4 MFTR r:A0,r:T2,i:1,i:2,i:0	mftr\t$4, $10, 1, 2, 0	mftr\t$4, $10, 1, 2, 0
+410a2032 ok 4 MFTR r:A0,r:T2,i:1,i:2,i:1	mftr\t$4, $10, 1, 2, 1	mftr\t$4, $10, 1, 2, 1
+410c1821 ok 4 MFTR r:V1,r:T4,i:1,i:1,i:0	mftr\t$3, $12, 1, 1, 0	mftr\t$3, $12, 1, 1, 0
+410d1821 ok 4 MFTR r:V1,r:T5,i:1,i:1,i:0	mftr\t$3, $13, 1, 1, 0	mftr\t$3, $13, 1, 1, 0
+410df826 ok 4 MFTR r:RA,r:T5,i:1,i:6,i:0	mftr\t$ra, $13, 1, 6, 0	mftr\t$ra, $13, 1, 6, 0
+410e1821 ok 4 MFTR r:V1,r:T6,i:1,i:1,i:0	mftr\t$3, $14, 1, 1, 0	mftr\t$3, $14, 1, 1, 0
+410e2024 ok 4 MFTR r:A0,r:T6,i:1,i:4,i:0	mftr\t$4, $14, 1, 4, 0	mftr\t$4, $14, 1, 4, 0
+410f2025 ok 4 MFTR r:A0,r:T7,i:1,i:5,i:0	mftr\t$4, $15, 1, 5, 0	mftr\t$4, $15, 1, 5, 0
+41102021 ok 4 MFTR r:A0,r:S0,i:1,i:1,i:0	mftr\t$4, $16, 1, 1, 0	mftr\t$4, $16, 1, 1, 0
+411a2023 ok 4 MFTR r:A0,r:K0,i:1,i:3,i:0	mftr\t$4, $26, 1, 3, 0	mftr\t$4, $26, 1, 3, 0
+411f2023 ok 4 MFTR r:A0,r:RA,i:1,i:3,i:0	mftr\t$4, $ra, 1, 3, 0	mftr\t$4, $ra, 1, 3, 0
+411ff821 ok 4 MFTR r:RA,r:RA,i:1,i:1,i:0	mftr\t$ra, $ra, 1, 1, 0	mftr\t$ra, $ra, 1, 1, 0
+41600001 ok 4 DVPE r:ZERO	dvpe	dvpe\t$zero
+41600021 ok 4 EVPE r:ZERO	evpe	evpe\t$zero
+41600bc1 ok 4 DMT r:ZERO	dmt	dmt\t$zero
+41600be1 ok 4 EMT r:ZERO	emt	emt\t$zero
+41640021 ok 4 EVPE r:A0	evpe\t$4	evpe\t$4
+41640be1 ok 4 EMT r:A0	emt\t$4	emt\t$4
+41650bc1 ok 4 DMT r:A1	dmt\t$5	dmt\t$5
+41660001 ok 4 DVPE r:A2	dvpe\t$6	dvpe\t$6
+41830021 ok 4 MTTR r:ZERO,r:V1,i:1,i:1,i:0	mttr\t$3, $zero, 1, 1, 0	mttr\t$3, $zero, 1, 1, 0
+41830821 ok 4 MTTR r:AT,r:V1,i:1,i:1,i:0	mttr\t$3, $1, 1, 1, 0	mttr\t$3, $1, 1, 1, 0
+41831021 ok 4 MTTR r:V0,r:V1,i:1,i:1,i:0	mttr\t$3, $2, 1, 1, 0	mttr\t$3, $2, 1, 1, 0
+41832021 ok 4 MTTR r:A0,r:V1,i:1,i:1,i:0	mttr\t$3, $4, 1, 1, 0	mttr\t$3, $4, 1, 1, 0
+41832821 ok 4 MTTR r:A1,r:V1,i:1,i:1,i:0	mttr\t$3, $5, 1, 1, 0	mttr\t$3, $5, 1, 1, 0
+41833021 ok 4 MTTR r:A2,r:V1,i:1,i:1,i:0	mttr\t$3, $6, 1, 1, 0	mttr\t$3, $6, 1, 1, 0
+41834021 ok 4 MTTR r:T0,r:V1,i:1,i:1,i:0	mttr\t$3, $8, 1, 1, 0	mttr\t$3, $8, 1, 1, 0
+41834821 ok 4 MTTR r:T1,r:V1,i:1,i:1,i:0	mttr\t$3, $9, 1, 1, 0	mttr\t$3, $9, 1, 1, 0
+41835021 ok 4 MTTR r:T2,r:V1,i:1,i:1,i:0	mttr\t$3, $10, 1, 1, 0	mttr\t$3, $10, 1, 1, 0
+41836021 ok 4 MTTR r:T4,r:V1,i:1,i:1,i:0	mttr\t$3, $12, 1, 1, 0	mttr\t$3, $12, 1, 1, 0
+41836821 ok 4 MTTR r:T5,r:V1,i:1,i:1,i:0	mttr\t$3, $13, 1, 1, 0	mttr\t$3, $13, 1, 1, 0
+41837021 ok 4 MTTR r:T6,r:V1,i:1,i:1,i:0	mttr\t$3, $14, 1, 1, 0	mttr\t$3, $14, 1, 1, 0
+41840021 ok 4 MTTR r:ZERO,r:A0,i:1,i:1,i:0	mttr\t$4, $zero, 1, 1, 0	mttr\t$4, $zero, 1, 1, 0
+41842800 ok 4 MTTR r:A1,r:A0,i:0,i:0,i:0	mttr\t$4, $5, 0, 0, 0	mttr\t$4, $5, 0, 0, 0
+41842802 ok 4 MTTR r:A1,r:A0,i:0,i:2,i:0	mttr\t$4, $5, 0, 2, 0	mttr\t$4, $5, 0, 2, 0
+41842820 ok 4 MTTR r:A1,r:A0,i:1,i:0,i:0	mttr\t$4, $5, 1, 0, 0	mttr\t$4, $5, 1, 0, 0
+41842822 ok 4 MTTR r:A1,r:A0,i:1,i:2,i:0	mttr\t$4, $5, 1, 2, 0	mttr\t$4, $5, 1, 2, 0
+41842832 ok 4 MTTR r:A1,r:A0,i:1,i:2,i:1	mttr\t$4, $5, 1, 2, 1	mttr\t$4, $5, 1, 2, 1
+41844823 ok 4 MTTR r:T1,r:A0,i:1,i:3,i:0	mttr\t$4, $9, 1, 3, 0	mttr\t$4, $9, 1, 3, 0
+41845021 ok 4 MTTR r:T2,r:A0,i:1,i:1,i:0	mttr\t$4, $10, 1, 1, 0	mttr\t$4, $10, 1, 1, 0
+41845022 ok 4 MTTR r:T2,r:A0,i:1,i:2,i:0	mttr\t$4, $10, 1, 2, 0	mttr\t$4, $10, 1, 2, 0
+41845032 ok 4 MTTR r:T2,r:A0,i:1,i:2,i:1	mttr\t$4, $10, 1, 2, 1	mttr\t$4, $10, 1, 2, 1
+41847024 ok 4 MTTR r:T6,r:A0,i:1,i:4,i:0	mttr\t$4, $14, 1, 4, 0	mttr\t$4, $14, 1, 4, 0
+41847825 ok 4 MTTR r:T7,r:A0,i:1,i:5,i:0	mttr\t$4, $15, 1, 5, 0	mttr\t$4, $15, 1, 5, 0
+41848021 ok 4 MTTR r:S0,r:A0,i:1,i:1,i:0	mttr\t$4, $16, 1, 1, 0	mttr\t$4, $16, 1, 1, 0
+4184d023 ok 4 MTTR r:K0,r:A0,i:1,i:3,i:0	mttr\t$4, $26, 1, 3, 0	mttr\t$4, $26, 1, 3, 0
+4184f823 ok 4 MTTR r:RA,r:A0,i:1,i:3,i:0	mttr\t$4, $ra, 1, 3, 0	mttr\t$4, $ra, 1, 3, 0
+41854820 ok 4 MTTR r:T1,r:A1,i:1,i:0,i:0	mttr\t$5, $9, 1, 0, 0	mttr\t$5, $9, 1, 0, 0
+41863801 ok 4 MTTR r:A3,r:A2,i:0,i:1,i:0	mttr\t$6, $7, 0, 1, 0	mttr\t$6, $7, 0, 1, 0
+419f6826 ok 4 MTTR r:T5,r:RA,i:1,i:6,i:0	mttr\t$ra, $13, 1, 6, 0	mttr\t$ra, $13, 1, 6, 0
+419ff821 ok 4 MTTR r:RA,r:RA,i:1,i:1,i:0	mttr\t$ra, $ra, 1, 1, 0	mttr\t$ra, $ra, 1, 1, 0
+7c651008 ok 4 FORK r:V1,r:V0,r:A1	fork\t$2, $3, $5	fork\t$2, $3, $5
+7c800009 ok 4 YIELD r:ZERO,r:A0	yield\t$4	yield\t$zero, $4
+7ca02009 ok 4 YIELD r:A0,r:A1	yield\t$4, $5	yield\t$4, $5

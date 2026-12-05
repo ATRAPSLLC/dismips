@@ -1,0 +1,11 @@
+# llvm-mc -triple mips-unknown-linux-gnu -mcpu - -mattr +xgot
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00000000 ok 4 SLL r:ZERO,r:ZERO,i:0	nop	sll\t$zero, $zero, 0
+0320f809 ok 4 JALR r:RA,r:T9	jalr\t$25	jalr\t$ra, $25
+033cc821 ok 4 ADDu r:T9,r:T9,r:GP	addu\t$25, $25, $gp	addu\t$25, $25, $gp
+033cc82d fail 4 -	-
+03f90f3c fail 4 -	-
+27390008 ok 4 ADDiu r:T9,r:T9,i:8	addiu\t$25, $25, 8	addiu\t$25, $25, 8
+33390008 ok 4 ANDi r:T9,r:T9,i:8	andi\t$25, $25, 8	andi\t$25, $25, 8
+67390008 fail 4 -	-

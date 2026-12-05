@@ -1,0 +1,7 @@
+# llvm-mc -triple mips -mcpu mips32r2 -mattr +micromips,+fp64
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+54861148 ok 4 LUXC1_MM r:D2_64,r:A2,r:A0	luxc1\t$f2, $4($6)	luxc1\t$f2, $4($6)
+54861188 ok 4 SUXC1_MM r:D2_64,r:A2,r:A0	suxc1\t$f2, $4($6)	suxc1\t$f2, $4($6)
+86544811 ok 2 MOVEP_MM r:A0,r:S6,r:V0,r:S2	movep\t$4, $22, $2, $18	movep\t$4, $22, $2, $18
+86548811 ok 2 MOVEP_MM r:A0,r:S6,r:V0,r:S2	movep\t$4, $22, $2, $18	movep\t$4, $22, $2, $18

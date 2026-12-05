@@ -1,0 +1,34 @@
+# llvm-mc -triple mipsel-unknown-linux -mcpu mips32r2 -mattr +mt
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+01006041 ok 4 DVPE r:ZERO	dvpe	dvpe\t$zero
+01006641 ok 4 DVPE r:A2	dvpe\t$6	dvpe\t$6
+02200541 ok 4 MFTR r:A0,r:A1,i:0,i:2,i:0	mftr\t$4, $5, 0, 2, 0	mftr\t$4, $5, 0, 2, 0
+02288441 ok 4 MTTR r:A1,r:A0,i:0,i:2,i:0	mttr\t$4, $5, 0, 2, 0	mttr\t$4, $5, 0, 2, 0
+0810657c ok 4 FORK r:V1,r:V0,r:A1	fork\t$2, $3, $5	fork\t$2, $3, $5
+0900807c ok 4 YIELD r:ZERO,r:A0	yield\t$4	yield\t$zero, $4
+0920a07c ok 4 YIELD r:A0,r:A1	yield\t$4, $5	yield\t$4, $5
+20200541 ok 4 MFTR r:A0,r:A1,i:1,i:0,i:0	mftr\t$4, $5, 1, 0, 0	mftr\t$4, $5, 1, 0, 0
+20288441 ok 4 MTTR r:A1,r:A0,i:1,i:0,i:0	mttr\t$4, $5, 1, 0, 0	mttr\t$4, $5, 1, 0, 0
+21006041 ok 4 EVPE r:ZERO	evpe	evpe\t$zero
+21006441 ok 4 EVPE r:A0	evpe\t$4	evpe\t$4
+21008441 ok 4 MTTR r:ZERO,r:A0,i:1,i:1,i:0	mttr\t$4, $zero, 1, 1, 0	mttr\t$4, $zero, 1, 1, 0
+21200041 ok 4 MFTR r:A0,r:ZERO,i:1,i:1,i:0	mftr\t$4, $zero, 1, 1, 0	mftr\t$4, $zero, 1, 1, 0
+21200a41 ok 4 MFTR r:A0,r:T2,i:1,i:1,i:0	mftr\t$4, $10, 1, 1, 0	mftr\t$4, $10, 1, 1, 0
+21508441 ok 4 MTTR r:T2,r:A0,i:1,i:1,i:0	mttr\t$4, $10, 1, 1, 0	mttr\t$4, $10, 1, 1, 0
+22200a41 ok 4 MFTR r:A0,r:T2,i:1,i:2,i:0	mftr\t$4, $10, 1, 2, 0	mftr\t$4, $10, 1, 2, 0
+22508441 ok 4 MTTR r:T2,r:A0,i:1,i:2,i:0	mttr\t$4, $10, 1, 2, 0	mttr\t$4, $10, 1, 2, 0
+23201a41 ok 4 MFTR r:A0,r:K0,i:1,i:3,i:0	mftr\t$4, $26, 1, 3, 0	mftr\t$4, $26, 1, 3, 0
+23201f41 ok 4 MFTR r:A0,r:RA,i:1,i:3,i:0	mftr\t$4, $ra, 1, 3, 0	mftr\t$4, $ra, 1, 3, 0
+23d08441 ok 4 MTTR r:K0,r:A0,i:1,i:3,i:0	mttr\t$4, $26, 1, 3, 0	mttr\t$4, $26, 1, 3, 0
+23f88441 ok 4 MTTR r:RA,r:A0,i:1,i:3,i:0	mttr\t$4, $ra, 1, 3, 0	mttr\t$4, $ra, 1, 3, 0
+24200e41 ok 4 MFTR r:A0,r:T6,i:1,i:4,i:0	mftr\t$4, $14, 1, 4, 0	mftr\t$4, $14, 1, 4, 0
+24708441 ok 4 MTTR r:T6,r:A0,i:1,i:4,i:0	mttr\t$4, $14, 1, 4, 0	mttr\t$4, $14, 1, 4, 0
+25200f41 ok 4 MFTR r:A0,r:T7,i:1,i:5,i:0	mftr\t$4, $15, 1, 5, 0	mftr\t$4, $15, 1, 5, 0
+25788441 ok 4 MTTR r:T7,r:A0,i:1,i:5,i:0	mttr\t$4, $15, 1, 5, 0	mttr\t$4, $15, 1, 5, 0
+32200a41 ok 4 MFTR r:A0,r:T2,i:1,i:2,i:1	mftr\t$4, $10, 1, 2, 1	mftr\t$4, $10, 1, 2, 1
+32508441 ok 4 MTTR r:T2,r:A0,i:1,i:2,i:1	mttr\t$4, $10, 1, 2, 1	mttr\t$4, $10, 1, 2, 1
+c10b6041 ok 4 DMT r:ZERO	dmt	dmt\t$zero
+c10b6541 ok 4 DMT r:A1	dmt\t$5	dmt\t$5
+e10b6041 ok 4 EMT r:ZERO	emt	emt\t$zero
+e10b6441 ok 4 EMT r:A0	emt\t$4	emt\t$4

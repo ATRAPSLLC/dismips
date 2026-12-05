@@ -1,0 +1,7 @@
+# llvm-mc -triple mips-unknown-unknown -mcpu mips64r2 -mattr +mips3d
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+468090e6 ok 4 CVT_PS_PW64 r:D3_64,r:D18_64	cvt.ps.pw\t$f3, $f18	cvt.ps.pw\t$f3, $f18
+46c0a164 ok 4 CVT_PW_PS64 r:D5_64,r:D20_64	cvt.pw.ps\t$f5, $f20	cvt.pw.ps\t$f5, $f20
+46c12dda ok 4 MULR_PS64 r:D23_64,r:D5_64,r:D1_64	mulr.ps\t$f23, $f5, $f1	mulr.ps\t$f23, $f5, $f1
+46c359d8 ok 4 ADDR_PS64 r:D7_64,r:D11_64,r:D3_64	addr.ps\t$f7, $f11, $f3	addr.ps\t$f7, $f11, $f3

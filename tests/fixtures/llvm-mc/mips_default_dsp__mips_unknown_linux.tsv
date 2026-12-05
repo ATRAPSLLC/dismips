@@ -1,0 +1,126 @@
+# llvm-mc -triple mips-unknown-linux -mcpu - -mattr +dsp
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00007010 ok 4 MFHI r:T6	mfhi\t$14	mfhi\t$14
+00007812 ok 4 MFLO r:T7	mflo\t$15	mflo\t$15
+00207010 ok 4 MFHI_DSP r:T6,r:AC1	mfhi\t$14, $ac1	mfhi\t$14, $ac1
+00207812 ok 4 MFLO_DSP r:T7,r:AC1	mflo\t$15, $ac1	mflo\t$15, $ac1
+00430018 ok 4 MULT r:V0,r:V1	mult\t$2, $3	mult\t$2, $3
+00431818 ok 4 MULT_DSP r:AC3,r:V0,r:V1	mult\t$ac3, $2, $3	mult\t$ac3, $2, $3
+00850019 ok 4 MULTu r:A0,r:A1	multu\t$4, $5	multu\t$4, $5
+00851019 ok 4 MULTU_DSP r:AC2,r:A0,r:A1	multu\t$ac2, $4, $5	multu\t$ac2, $4, $5
+02000011 ok 4 MTHI r:S0	mthi\t$16	mthi\t$16
+02001811 ok 4 MTHI_DSP r:HI3,r:S0	mthi\t$16, $ac3	mthi\t$16, $ac3
+02200013 ok 4 MTLO r:S1	mtlo\t$17	mtlo\t$17
+02201013 ok 4 MTLO_DSP r:LO2,r:S1	mtlo\t$17, $ac2	mtlo\t$17, $ac2
+041c149b ok 4 BPOSGE32 i:21104	bposge32\t21104	bposge32\t21104
+70c70000 ok 4 MADD r:A2,r:A3	madd\t$6, $7	madd\t$6, $7
+70c70800 ok 4 MADD_DSP r:AC1,r:A2,r:A3,r:AC1	madd\t$ac1, $6, $7	madd\t$ac1, $6, $7
+71090001 ok 4 MADDU r:T0,r:T1	maddu\t$8, $9	maddu\t$8, $9
+71090801 ok 4 MADDU_DSP r:AC1,r:T0,r:T1,r:AC1	maddu\t$ac1, $8, $9	maddu\t$ac1, $8, $9
+714b0004 ok 4 MSUB r:T2,r:T3	msub\t$10, $11	msub\t$10, $11
+714b1804 ok 4 MSUB_DSP r:AC3,r:T2,r:T3,r:AC3	msub\t$ac3, $10, $11	msub\t$ac3, $10, $11
+718d0005 ok 4 MSUBU r:T4,r:T5	msubu\t$12, $13	msubu\t$12, $13
+718d1005 ok 4 MSUBU_DSP r:AC2,r:T4,r:T5,r:AC2	msubu\t$ac2, $12, $13	msubu\t$ac2, $12, $13
+7c0208d2 ok 4 REPLV_QB r:AT,r:V0	replv.qb\t$1, $2	replv.qb\t$1, $2
+7c020a52 ok 4 ABSQ_S_PH r:AT,r:V0	absq_s.ph\t$1, $2	absq_s.ph\t$1, $2
+7c020ab8 ok 4 EXTPDP r:V0,r:AC1,i:0	extpdp\t$2, $ac1, 0	extpdp\t$2, $ac1, 0
+7c020ad2 ok 4 REPLV_PH r:AT,r:V0	replv.ph\t$1, $2	replv.ph\t$1, $2
+7c062c52 ok 4 ABSQ_S_W r:A1,r:A2	absq_s.w\t$5, $6	absq_s.w\t$5, $6
+7c0c1292 ok 4 REPL_PH r:V0,i:12	repl.ph\t$2, 12	repl.ph\t$2, 12
+7c15a312 ok 4 PRECEQ_W_PHL r:S4,r:S5	preceq.w.phl\t$20, $21	preceq.w.phl\t$20, $21
+7c16ab52 ok 4 PRECEQ_W_PHR r:S5,r:S6	preceq.w.phr\t$21, $22	preceq.w.phr\t$21, $22
+7c17b112 ok 4 PRECEQU_PH_QBL r:S6,r:S7	precequ.ph.qbl\t$22, $23	precequ.ph.qbl\t$22, $23
+7c18b952 ok 4 PRECEQU_PH_QBR r:S7,r:T8	precequ.ph.qbr\t$23, $24	precequ.ph.qbr\t$23, $24
+7c19c192 ok 4 PRECEQU_PH_QBLA r:T8,r:T9	precequ.ph.qbla\t$24, $25	precequ.ph.qbla\t$24, $25
+7c1ac9d2 ok 4 PRECEQU_PH_QBRA r:T9,r:K0	precequ.ph.qbra\t$25, $26	precequ.ph.qbra\t$25, $26
+7c1aced2 ok 4 BITREV r:T9,r:K0	bitrev\t$25, $26	bitrev\t$25, $26
+7c1bd712 ok 4 PRECEU_PH_QBL r:K0,r:K1	preceu.ph.qbl\t$26, $27	preceu.ph.qbl\t$26, $27
+7c1cdf52 ok 4 PRECEU_PH_QBR r:K1,r:GP	preceu.ph.qbr\t$27, $gp	preceu.ph.qbr\t$27, $gp
+7c1de792 ok 4 PRECEU_PH_QBLA r:GP,r:SP	preceu.ph.qbla\t$gp, $sp	preceu.ph.qbla\t$gp, $sp
+7c1eefd2 ok 4 PRECEU_PH_QBRA r:SP,r:FP	preceu.ph.qbra\t$sp, $fp	preceu.ph.qbra\t$sp, $fp
+7c2004f8 ok 4 WRDSP r:AT,i:0	wrdsp\t$1, 0	wrdsp\t$1, 0
+7c220930 ok 4 DPAQ_S_W_PH r:AC1,r:AT,r:V0,r:AC1	dpaq_s.w.ph\t$ac1, $1, $2	dpaq_s.w.ph\t$ac1, $1, $2
+7c220d53 ok 4 SHRA_R_W r:AT,r:V0,i:1	shra_r.w\t$1, $2, 1	shra_r.w\t$1, $2, 1
+7c222a53 ok 4 SHRA_PH r:A1,r:V0,i:1	shra.ph\t$5, $2, 1	shra.ph\t$5, $2, 1
+7c222b53 ok 4 SHRA_R_PH r:A1,r:V0,i:1	shra_r.ph\t$5, $2, 1	shra_r.ph\t$5, $2, 1
+7c400d10 ok 4 RADDU_W_QB r:AT,r:V0	raddu.w.qb\t$1, $2	raddu.w.qb\t$1, $2
+7c400ef8 ok 4 SHILOV r:AC1,r:V0,r:AC1	shilov\t$ac1, $2	shilov\t$ac1, $2
+7c420853 ok 4 SHRL_QB r:AT,r:V0,i:2	shrl.qb\t$1, $2, 2	shrl.qb\t$1, $2, 2
+7c430850 ok 4 SUBU_QB r:AT,r:V0,r:V1	subu.qb\t$1, $2, $3	subu.qb\t$1, $2, $3
+7c430950 ok 4 SUBU_S_QB r:AT,r:V0,r:V1	subu_s.qb\t$1, $2, $3	subu_s.qb\t$1, $2, $3
+7c430ad0 ok 4 SUBQ_PH r:AT,r:V0,r:V1	subq.ph\t$1, $2, $3	subq.ph\t$1, $2, $3
+7c430bd0 ok 4 SUBQ_S_PH r:AT,r:V0,r:V1	subq_s.ph\t$1, $2, $3	subq_s.ph\t$1, $2, $3
+7c430dd0 ok 4 SUBQ_S_W r:AT,r:V0,r:V1	subq_s.w\t$1, $2, $3	subq_s.w\t$1, $2, $3
+7c550892 ok 4 REPL_QB r:AT,i:85	repl.qb\t$1, 85	repl.qb\t$1, 85
+7c620813 ok 4 SHLL_QB r:AT,r:V0,i:3	shll.qb\t$1, $2, 3	shll.qb\t$1, $2, 3
+7c620893 ok 4 SHLLV_QB r:AT,r:V0,r:V1	shllv.qb\t$1, $2, $3	shllv.qb\t$1, $2, $3
+7c6208d3 ok 4 SHRLV_QB r:AT,r:V0,r:V1	shrlv.qb\t$1, $2, $3	shrlv.qb\t$1, $2, $3
+7c620a13 ok 4 SHLL_PH r:AT,r:V0,i:3	shll.ph\t$1, $2, 3	shll.ph\t$1, $2, 3
+7c620a93 ok 4 SHLLV_PH r:AT,r:V0,r:V1	shllv.ph\t$1, $2, $3	shllv.ph\t$1, $2, $3
+7c620ad3 ok 4 SHRAV_PH r:AT,r:V0,r:V1	shrav.ph\t$1, $2, $3	shrav.ph\t$1, $2, $3
+7c620b13 ok 4 SHLL_S_PH r:AT,r:V0,i:3	shll_s.ph\t$1, $2, 3	shll_s.ph\t$1, $2, 3
+7c620b93 ok 4 SHLLV_S_PH r:AT,r:V0,r:V1	shllv_s.ph\t$1, $2, $3	shllv_s.ph\t$1, $2, $3
+7c620bd3 ok 4 SHRAV_R_PH r:AT,r:V0,r:V1	shrav_r.ph\t$1, $2, $3	shrav_r.ph\t$1, $2, $3
+7c620d13 ok 4 SHLL_S_W r:AT,r:V0,i:3	shll_s.w\t$1, $2, 3	shll_s.w\t$1, $2, 3
+7c620d93 ok 4 SHLLV_S_W r:AT,r:V0,r:V1	shllv_s.w\t$1, $2, $3	shllv_s.w\t$1, $2, $3
+7c620dd3 ok 4 SHRAV_R_W r:AT,r:V0,r:V1	shrav_r.w\t$1, $2, $3	shrav_r.w\t$1, $2, $3
+7c641330 ok 4 DPAQ_SA_L_W r:AC2,r:V1,r:A0,r:AC2	dpaq_sa.l.w\t$ac2, $3, $4	dpaq_sa.l.w\t$ac2, $3, $4
+7c641530 ok 4 MAQ_S_W_PHL r:AC2,r:V1,r:A0,r:AC2	maq_s.w.phl\t$ac2, $3, $4	maq_s.w.phl\t$ac2, $3, $4
+7c6417d0 ok 4 MULQ_RS_PH r:V0,r:V1,r:A0	mulq_rs.ph\t$2, $3, $4	mulq_rs.ph\t$2, $3, $4
+7c6a1bb8 ok 4 EXTR_S_H r:T2,r:AC3,i:3	extr_s.h\t$10, $ac3, 3	extr_s.h\t$10, $ac3, 3
+7c8312f8 ok 4 EXTPDPV r:V1,r:AC2,r:A0	extpdpv\t$3, $ac2, $4	extpdpv\t$3, $ac2, $4
+7c8810d1 ok 4 PICK_QB r:V0,r:A0,r:T0	pick.qb\t$2, $4, $8	pick.qb\t$2, $4, $8
+7ca602f0 ok 4 DPSU_H_QBL r:AC0,r:A1,r:A2,r:AC0	dpsu.h.qbl\t$ac0, $5, $6	dpsu.h.qbl\t$ac0, $5, $6
+7ca61c30 ok 4 MAQ_SA_W_PHL r:AC3,r:A1,r:A2,r:AC3	maq_sa.w.phl\t$ac3, $5, $6	maq_sa.w.phl\t$ac3, $5, $6
+7cc518f8 ok 4 EXTPV r:A1,r:AC3,r:A2	extpv\t$5, $ac3, $6	extpv\t$5, $ac3, $6
+7ce805b0 ok 4 MAQ_S_W_PHR r:AC0,r:A3,r:T0,r:AC0	maq_s.w.phr\t$ac0, $7, $8	maq_s.w.phr\t$ac0, $7, $8
+7ce80bf0 ok 4 DPSU_H_QBR r:AC1,r:A3,r:T0,r:AC1	dpsu.h.qbr\t$ac1, $7, $8	dpsu.h.qbr\t$ac1, $7, $8
+7ce83010 ok 4 ADDU_QB r:A2,r:A3,r:T0	addu.qb\t$6, $7, $8	addu.qb\t$6, $7, $8
+7ce911b8 ok 4 EXTR_RS_W r:T1,r:AC2,i:7	extr_rs.w\t$9, $ac2, 7	extr_rs.w\t$9, $ac2, 7
+7d000eb8 ok 4 SHILO r:AC1,i:16,r:AC1	shilo\t$ac1, 16	shilo\t$ac1, 16
+7d002cb8 ok 4 RDDSP r:A1,i:256	rddsp\t$5, 256	rddsp\t$5, 256
+7d093a90 ok 4 ADDQ_PH r:A3,r:T0,r:T1	addq.ph\t$7, $8, $9	addq.ph\t$7, $8, $9
+7d2a08f0 ok 4 DPAU_H_QBL r:AC1,r:T1,r:T2,r:AC1	dpau.h.qbl\t$ac1, $9, $10	dpau.h.qbl\t$ac1, $9, $10
+7d2a0cb0 ok 4 MAQ_SA_W_PHR r:AC1,r:T1,r:T2,r:AC1	maq_sa.w.phr\t$ac1, $9, $10	maq_sa.w.phr\t$ac1, $9, $10
+7d4b4910 ok 4 ADDU_S_QB r:T1,r:T2,r:T3	addu_s.qb\t$9, $10, $11	addu_s.qb\t$9, $10, $11
+7d6c09f0 ok 4 DPAU_H_QBR r:AC1,r:T3,r:T4,r:AC1	dpau.h.qbr\t$ac1, $11, $12	dpau.h.qbr\t$ac1, $11, $12
+7d6c5390 ok 4 ADDQ_S_PH r:T2,r:T3,r:T4	addq_s.ph\t$10, $11, $12	addq_s.ph\t$10, $11, $12
+7d8b0078 ok 4 EXTRV_W r:T3,r:AC0,r:T4	extrv.w\t$11, $ac0, $12	extrv.w\t$11, $ac0, $12
+7d8d5911 ok 4 CMPGU_EQ_QB r:T3,r:T4,r:T5	cmpgu.eq.qb\t$11, $12, $13	cmpgu.eq.qb\t$11, $12, $13
+7d8d5c90 ok 4 MODSUB r:T3,r:T4,r:T5	modsub\t$11, $12, $13	modsub\t$11, $12, $13
+7dae6450 ok 4 ADDWC r:T4,r:T5,r:T6	addwc\t$12, $13, $14	addwc\t$12, $13, $14
+7dc017f8 ok 4 MTHLIP r:AC2,r:T6,r:AC2	mthlip\t$14, $ac2	mthlip\t$14, $ac2
+7dcd0978 ok 4 EXTRV_R_W r:T5,r:AC1,r:T6	extrv_r.w\t$13, $ac1, $14	extrv_r.w\t$13, $ac1, $14
+7dcf6d90 ok 4 ADDQ_S_W r:T5,r:T6,r:T7	addq_s.w\t$13, $14, $15	addq_s.w\t$13, $14, $15
+7de33ad1 ok 4 PICK_PH r:A3,r:T7,r:V1	pick.ph\t$7, $15, $3	pick.ph\t$7, $15, $3
+7de80938 ok 4 EXTR_R_W r:T0,r:AC1,i:15	extr_r.w\t$8, $ac1, 15	extr_r.w\t$8, $ac1, 15
+7df07151 ok 4 CMPGU_LT_QB r:T6,r:T7,r:S0	cmpgu.lt.qb\t$14, $15, $16	cmpgu.lt.qb\t$14, $15, $16
+7e0f11f8 ok 4 EXTRV_RS_W r:T7,r:AC2,r:S0	extrv_rs.w\t$15, $ac2, $16	extrv_rs.w\t$15, $ac2, $16
+7e1101b0 ok 4 MULSAQ_S_W_PH r:AC0,r:S0,r:S1,r:AC0	mulsaq_s.w.ph\t$ac0, $16, $17	mulsaq_s.w.ph\t$ac0, $16, $17
+7e320170 ok 4 DPSQ_S_W_PH r:AC0,r:S1,r:S2,r:AC0	dpsq_s.w.ph\t$ac0, $17, $18	dpsq_s.w.ph\t$ac0, $17, $18
+7e328311 ok 4 PRECRQ_QB_PH r:S0,r:S1,r:S2	precrq.qb.ph\t$16, $17, $18	precrq.qb.ph\t$16, $17, $18
+7e511bf8 ok 4 EXTRV_S_H r:S1,r:AC3,r:S2	extrv_s.h\t$17, $ac3, $18	extrv_s.h\t$17, $ac3, $18
+7e538991 ok 4 CMPGU_LE_QB r:S1,r:S2,r:S3	cmpgu.le.qb\t$17, $18, $19	cmpgu.le.qb\t$17, $18, $19
+7e538d11 ok 4 PRECRQ_PH_W r:S1,r:S2,r:S3	precrq.ph.w\t$17, $18, $19	precrq.ph.w\t$17, $18, $19
+7e740b70 ok 4 DPSQ_SA_L_W r:AC1,r:S3,r:S4,r:AC1	dpsq_sa.l.w\t$ac1, $19, $20	dpsq_sa.l.w\t$ac1, $19, $20
+7e749391 ok 4 PACKRL_PH r:S2,r:S3,r:S4	packrl.ph\t$18, $19, $20	packrl.ph\t$18, $19, $20
+7e749551 ok 4 PRECRQ_RS_PH_W r:S2,r:S3,r:S4	precrq_rs.ph.w\t$18, $19, $20	precrq_rs.ph.w\t$18, $19, $20
+7e93000c ok 4 INSV r:S3,r:S3,r:S4	insv\t$19, $20	insv\t$19, $20
+7e950011 ok 4 CMPU_EQ_QB r:S4,r:S5	cmpu.eq.qb\t$20, $21	cmpu.eq.qb\t$20, $21
+7e959bd1 ok 4 PRECRQU_S_QB_PH r:S3,r:S4,r:S5	precrqu_s.qb.ph\t$19, $20, $21	precrqu_s.qb.ph\t$19, $20, $21
+7ed70051 ok 4 CMPU_LT_QB r:S6,r:S7	cmpu.lt.qb\t$22, $23	cmpu.lt.qb\t$22, $23
+7ed7af10 ok 4 MULEQ_S_W_PHL r:S5,r:S6,r:S7	muleq_s.w.phl\t$21, $22, $23	muleq_s.w.phl\t$21, $22, $23
+7f190091 ok 4 CMPU_LE_QB r:T8,r:T9	cmpu.le.qb\t$24, $25	cmpu.le.qb\t$24, $25
+7f3ac750 ok 4 MULEQ_S_W_PHR r:T8,r:T9,r:K0	muleq_s.w.phr\t$24, $25, $26	muleq_s.w.phr\t$24, $25, $26
+7f54518a ok 4 LBUX r:T2,r:K0,r:S4	lbux\t$10, $20($26)	lbux\t$10, $20($26)
+7f75590a ok 4 LHX r:T3,r:K1,r:S5	lhx\t$11, $21($27)	lhx\t$11, $21($27)
+7f7c0211 ok 4 CMP_EQ_PH r:K1,r:GP	cmp.eq.ph\t$27, $gp	cmp.eq.ph\t$27, $gp
+7f96600a ok 4 LWX r:T4,r:GP,r:S6	lwx\t$12, $22($gp)	lwx\t$12, $22($gp)
+7f9dd990 ok 4 MULEU_S_PH_QBL r:K1,r:GP,r:SP	muleu_s.ph.qbl\t$27, $gp, $sp	muleu_s.ph.qbl\t$27, $gp, $sp
+7fbe0251 ok 4 CMP_LT_PH r:SP,r:FP	cmp.lt.ph\t$sp, $fp	cmp.lt.ph\t$sp, $fp
+7fbee410 ok 4 ADDSC r:GP,r:SP,r:FP	addsc\t$gp, $sp, $fp	addsc\t$gp, $sp, $fp
+7fe100b8 ok 4 EXTP r:AT,r:AC0,i:31	extp\t$1, $ac0, 31	extp\t$1, $ac0, 31
+7fe10291 ok 4 CMP_LE_PH r:RA,r:AT	cmp.le.ph\t$ra, $1	cmp.le.ph\t$ra, $1
+7fe1f1d0 ok 4 MULEU_S_PH_QBR r:FP,r:RA,r:AT	muleu_s.ph.qbr\t$fp, $ra, $1	muleu_s.ph.qbr\t$fp, $ra, $1
+7fe70038 ok 4 EXTR_W r:A3,r:AC0,i:31	extr.w\t$7, $ac0, 31	extr.w\t$7, $ac0, 31

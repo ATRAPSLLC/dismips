@@ -1,0 +1,60 @@
+# llvm-mc -triple mips64-unknown-linux -mcpu octeon+ -mattr -
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+0000008f ok 4 SYNC i:2	sync 2	sync 2
+0000010f ok 4 SYNC i:4	sync 4	sync 4
+0000014f ok 4 SYNC i:5	sync 5	sync 5
+0000018f ok 4 SYNC i:6	sync 6	sync 6
+48220040 ok 4 DMFC2_OCTEON r:V0_64,i:64	dmfc2\t$2, 64	dmfc2\t$2, 64
+48a24047 ok 4 DMTC2_OCTEON r:V0_64,i:16455	dmtc2\t$2, 16455	dmtc2\t$2, 16455
+7040102c ok 4 POP r:V0,r:V0	pop\t$2, $2	pop\t$2, $2
+70431028 ok 4 BADDu r:V0_64,r:V0_64,r:V1_64	baddu\t$2, $2, $3	baddu\t$2, $2, $3
+704f44b3 ok 4 CINS32 r:T7_64,r:V0_64,i:18,i:8	cins32\t$15, $2, 18, 8	cins32\t$15, $2, 18, 8
+70874dbb ok 4 EXTS32 r:A3_64,r:A0_64,i:22,i:9	exts32\t$7, $4, 22, 9	exts32\t$7, $4, 22, 9
+70a20018 ok 4 SAA r:V0_64,r:A1_64	saa\t$2, ($5)	saa\t$2, ($5)
+70a20019 ok 4 SAAD r:V0_64,r:A1_64	saad\t$2, ($5)	saad\t$2, ($5)
+70c0482c ok 4 POP r:T1,r:A2	pop\t$9, $6	pop\t$9, $6
+70c0482d ok 4 DPOP r:T1_64,r:A2_64	dpop\t$9, $6	dpop\t$9, $6
+70c74803 ok 4 DMUL r:T1_64,r:A2_64,r:A3_64	dmul\t$9, $6, $7	dmul\t$9, $6, $7
+70c74828 ok 4 BADDu r:T1_64,r:A2_64,r:A3_64	baddu\t$9, $6, $7	baddu\t$9, $6, $7
+70d8302a ok 4 SEQ r:A2_64,r:A2_64,r:T8_64	seq\t$6, $6, $24	seq\t$6, $6, $24
+71264803 ok 4 DMUL r:T1_64,r:T1_64,r:A2_64	dmul\t$9, $9, $6	dmul\t$9, $9, $6
+7129ec72 ok 4 CINS r:T1_64,r:T1_64,i:17,i:29	cins\t$9, $9, 17, 29	cins\t$9, $9, 17, 29
+7151e80f ok 4 VMULU r:SP_64,r:T2_64,r:S1_64	vmulu\t$sp, $10, $17	vmulu\t$sp, $10, $17
+7155a811 ok 4 V3MULU r:S5_64,r:T2_64,r:S5_64	v3mulu\t$21, $10, $21	v3mulu\t$21, $10, $21
+715915b2 ok 4 CINS r:T9_64,r:T2_64,i:22,i:2	cins\t$25, $10, 22, 2	cins\t$25, $10, 22, 2
+7180602d ok 4 DPOP r:T4_64,r:T4_64	dpop\t$12, $12	dpop\t$12, $12
+71a442bb ok 4 EXTS32 r:A0_64,r:T5_64,i:10,i:8	exts32\t$4, $13, 10, 8	exts32\t$4, $13, 10, 8
+71e00008 ok 4 MTM0 r:T7_64	mtm0\t$15	mtm0\t$15
+71ef2973 ok 4 CINS32 r:T7_64,r:T7_64,i:5,i:5	cins32\t$15, $15, 5, 5	cins32\t$15, $15, 5, 5
+71ef347a ok 4 EXTS r:T7_64,r:T7_64,i:17,i:6	exts\t$15, $15, 17, 6	exts\t$15, $15, 17, 6
+71efa2fb ok 4 EXTS32 r:T7_64,r:T7_64,i:11,i:20	exts32\t$15, $15, 11, 20	exts32\t$15, $15, 11, 20
+71f1802e ok 4 SEQi r:S1_64,r:T7_64,i:-512	seqi\t$17, $15, -512	seqi\t$17, $15, -512
+7200000c ok 4 MTM1 r:S0_64	mtm1\t$16	mtm1\t$16
+7204b1ef ok 4 SNEi r:A0_64,r:S0_64,i:-313	snei\t$4, $16, -313	snei\t$4, $16, -313
+721009ae ok 4 SEQi r:S0_64,r:S0_64,i:38	seqi\t$16, $16, 38	seqi\t$16, $16, 38
+7220000d ok 4 MTM2 r:S1_64	mtm2\t$17	mtm2\t$17
+72400009 ok 4 MTP0 r:S2_64	mtp0\t$18	mtp0\t$18
+72538828 ok 4 BADDu r:S1_64,r:S2_64,r:S3_64	baddu\t$17, $18, $19	baddu\t$17, $18, $19
+7260000a ok 4 MTP1 r:S3_64	mtp1\t$19	mtp1\t$19
+7260402c ok 4 POP r:T0,r:S3	pop\t$8, $19	pop\t$8, $19
+72701810 ok 4 VMM0 r:V1_64,r:S3_64,r:S0_64	vmm0\t$3, $19, $16	vmm0\t$3, $19, $16
+7280000b ok 4 MTP2 r:S4_64	mtp2\t$20	mtp2\t$20
+728aa011 ok 4 V3MULU r:S4_64,r:S4_64,r:T2_64	v3mulu\t$20, $20, $10	v3mulu\t$20, $20, $10
+72b9a803 ok 4 DMUL r:S5_64,r:S5_64,r:T9_64	dmul\t$21, $21, $25	dmul\t$21, $21, $25
+72c0782d ok 4 DPOP r:T7_64,r:S6_64	dpop\t$15, $22	dpop\t$15, $22
+72d6b273 ok 4 CINS32 r:S6_64,r:S6_64,i:9,i:22	cins32\t$22, $22, 9, 22	cins32\t$22, $22, 9, 22
+72f4b82b ok 4 SNE r:S7_64,r:S7_64,r:S4_64	sne\t$23, $23, $20	sne\t$23, $23, $20
+72f8c82a ok 4 SEQ r:T9_64,r:S7_64,r:T8_64	seq\t$25, $23, $24	seq\t$25, $23, $24
+72f8c82b ok 4 SNE r:T9_64,r:S7_64,r:T8_64	sne\t$25, $23, $24	sne\t$25, $23, $24
+73199803 ok 4 DMUL r:S3_64,r:T8_64,r:T9_64	dmul\t$19, $24, $25	dmul\t$19, $24, $25
+73247efa ok 4 EXTS r:A0_64,r:T9_64,i:27,i:15	exts\t$4, $25, 27, 15	exts\t$4, $25, 27, 15
+7339c97b ok 4 EXTS32 r:T9_64,r:T9_64,i:5,i:25	exts32\t$25, $25, 5, 25	exts32\t$25, $25, 5, 25
+735a7fef ok 4 SNEi r:K0_64,r:K0_64,i:511	snei\t$26, $26, 511	snei\t$26, $26, 511
+7366d80f ok 4 VMULU r:K1_64,r:K1_64,r:A2_64	vmulu\t$27, $27, $6	vmulu\t$27, $27, $6
+73e9f810 ok 4 VMM0 r:RA_64,r:RA_64,r:T1_64	vmm0\t$ra, $ra, $9	vmm0\t$ra, $ra, $9
+73f8f833 ok 4 CINS32 r:T8_64,r:RA_64,i:0,i:31	cins32\t$24, $ra, 0, 31	cins32\t$24, $ra, 0, 31
+ca760000 ok 4 BBIT0 r:S3_64,i:22,i:4	bbit0\t$19, 22, 4	bbit0\t$19, 22, 4
+d90a0000 ok 4 BBIT032 r:T0_64,i:10,i:4	bbit032\t$8, 10, 4	bbit032\t$8, 10, 4
+e87f0000 ok 4 BBIT1 r:V1_64,i:31,i:4	bbit1\t$3, 31, 4	bbit1\t$3, 31, 4
+fb0a0000 ok 4 BBIT132 r:T8_64,i:10,i:4	bbit132\t$24, 10, 4	bbit132\t$24, 10, 4

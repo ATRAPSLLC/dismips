@@ -1,0 +1,370 @@
+# llvm-mc -triple mips-unknown-linux -mcpu mips32r6 -mattr +micromips
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00000000 ok 4 SLL_MMR6 r:ZERO,r:ZERO,i:0	nop	sll\t$zero, $zero, 0
+00000007 ok 4 BREAK_MMR6 i:0,i:0	break\t0, 0	break\t0, 0
+0000003f ok 4 SIGRIE_MMR6 i:0	sigrie	sigrie\t0
+0000037c ok 4 TLBP_MM 	tlbp	tlbp
+00000800 ok 4 SSNOP_MMR6 	ssnop	ssnop
+0000137c ok 4 TLBR_MM 	tlbr	tlbr
+00001800 ok 4 EHB_MMR6 	ehb	ehb
+0000197c ok 4 DVP_MMR6 r:ZERO	dvp\t$zero	dvp\t$zero
+0000237c ok 4 TLBWI_MM 	tlbwi	tlbwi
+00002800 ok 4 PAUSE_MMR6 	pause	pause
+0000337c ok 4 TLBWR_MM 	tlbwr	tlbwr
+0000397c ok 4 EVP_MMR6 r:ZERO	evp\t$zero	evp\t$zero
+0000407f ok 4 SIGRIE_MMR6 i:257	sigrie\t257	sigrie\t257
+0000437c ok 4 TLBINV_MMR6 	tlbinv	tlbinv
+0000477c ok 4 DI_MMR6 r:ZERO	di	di\t$zero
+0000537c ok 4 TLBINVF_MMR6 	tlbinvf	tlbinvf
+0000577c ok 4 EI_MMR6 r:ZERO	ei	ei\t$zero
+00006b7c ok 4 SYNC_MMR6 i:0	sync	sync\t0
+00008b7c ok 4 SYSCALL_MM i:0	syscall	syscall\t0
+0000937c ok 4 WAIT_MMR6 i:0	wait\t0	wait\t0
+0000db7c ok 4 SDBBP_MMR6 i:0	sdbbp	sdbbp\t0
+0000e37c ok 4 DERET_MMR6 	deret	deret
+0000f37c ok 4 ERET_MMR6 	eret	eret
+0001f37c ok 4 ERETNC_MMR6 	eretnc	eretnc
+00031ad0 ok 4 NOR_MMR6 r:V1,r:V1,r:ZERO	not\t$3, $3	nor\t$3, $3, $zero
+0004197c ok 4 DVP_MMR6 r:A0	dvp\t$4	dvp\t$4
+00041ad0 ok 4 NOR_MMR6 r:V1,r:A0,r:ZERO	not\t$3, $4	nor\t$3, $4, $zero
+0004397c ok 4 EVP_MMR6 r:A0	evp\t$4	evp\t$4
+00070007 ok 4 BREAK_MMR6 i:7,i:0	break\t7, 0	break\t7, 0
+00070147 ok 4 BREAK_MMR6 i:7,i:5	break\t7, 5	break\t7, 5
+000a577c ok 4 EI_MMR6 r:T2	ei\t$10	ei\t$10
+000f477c ok 4 DI_MMR6 r:T7	di\t$15	di\t$15
+00116b7c ok 4 SYNC_MMR6 i:17	sync\t17	sync\t17
+0011937c ok 4 WAIT_MMR6 i:17	wait\t17	wait\t17
+002208f4 ok 4 MFHC0_MMR6 r:AT,r:COP02,i:1	mfhc0\t$1, $2, 1	mfhc0\t$1, $2, 1
+00223afc ok 4 MTC0_MMR6 r:COP02,r:AT,i:7	mtc0\t$1, $2, 7	mtc0\t$1, $2, 7
+0022db7c ok 4 SDBBP_MMR6 i:34	sdbbp\t34	sdbbp\t34
+004238c0 ok 4 ROTR_MM r:V0,r:V0,i:7	rotr\t$2, $2, 7	rotr\t$2, $2, 7
+00431010 ok 4 SLLV_MM r:V0,r:V0,r:V1	sllv\t$2, $2, $3	sllv\t$2, $2, $3
+00431050 ok 4 SRLV_MM r:V0,r:V0,r:V1	srlv\t$2, $2, $3	srlv\t$2, $2, $3
+00431090 ok 4 SRAV_MM r:V0,r:V0,r:V1	srav\t$2, $2, $3	srav\t$2, $2, $3
+0043240f ok 4 LSA_MMR6 r:A0,r:V1,r:V0,i:3	lsa\t$2, $3, $4, 3	lsa\t$2, $3, $4, 3
+0043241f ok 4 ALIGN_MMR6 r:A0,r:V0,r:V1,i:2	align\t$4, $2, $3, 2	align\t$4, $2, $3, 2
+00440b3c ok 4 BITSWAP_MMR6 r:A0,r:V0	bitswap\t$4, $2	bitswap\t$4, $2
+00632b3c ok 4 SEB_MM r:V1,r:V1	seb\t$3, $3	seb\t$3, $3
+00633800 ok 4 SLL_MMR6 r:V1,r:V1,i:7	sll\t$3, $3, 7	sll\t$3, $3, 7
+00633840 ok 4 SRL_MM r:V1,r:V1,i:7	srl\t$3, $3, 7	srl\t$3, $3, 7
+00633880 ok 4 SRA_MM r:V1,r:V1,i:7	sra\t$3, $3, 7	sra\t$3, $3, 7
+00633b3c ok 4 SEH_MM r:V1,r:V1	seh\t$3, $3	seh\t$3, $3
+00642b3c ok 4 SEB_MM r:V1,r:A0	seb\t$3, $4	seb\t$3, $4
+00643b3c ok 4 SEH_MM r:V1,r:A0	seh\t$3, $4	seh\t$3, $4
+00647b3c ok 4 WSBH_MMR6 r:V1,r:A0	wsbh\t$3, $4	wsbh\t$3, $4
+0064cd3c ok 4 CFC2_MM r:V1,r:COP24	cfc2\t$3, $4	cfc2\t$3, $4
+0064f17c ok 4 WRPGPR_MMR6 r:V1,r:A0	wrpgpr\t$3, $4	wrpgpr\t$3, $4
+00651010 ok 4 SLLV_MM r:V0,r:V1,r:A1	sllv\t$2, $3, $5	sllv\t$2, $3, $5
+00651050 ok 4 SRLV_MM r:V0,r:V1,r:A1	srlv\t$2, $3, $5	srlv\t$2, $3, $5
+00651090 ok 4 SRAV_MM r:V0,r:V1,r:A1	srav\t$2, $3, $5	srav\t$2, $3, $5
+006700fc ok 4 MFC0_MMR6 r:V1,r:COP07,i:0	mfc0\t$3, $7, 0	mfc0\t$3, $7, 0
+006718fc ok 4 MFC0_MMR6 r:V1,r:COP07,i:3	mfc0\t$3, $7, 3	mfc0\t$3, $7, 3
+0069e17c ok 4 RDPGPR_MMR6 r:V1,r:T1	rdpgpr\t$3, $9	rdpgpr\t$3, $9
+00802190 ok 4 SUB_MMR6 r:A0,r:ZERO,r:A0	neg\t$4, $4	sub\t$4, $zero, $4
+008021d0 ok 4 SUBU_MMR6 r:A0,r:ZERO,r:A0	negu\t$4, $4	subu\t$4, $zero, $4
+00831140 ok 4 SELEQZ_MMR6 r:V0,r:V1,r:A0	seleqz\t$2, $3, $4	seleqz\t$2, $3, $4
+00831180 ok 4 SELNEZ_MMR6 r:V0,r:V1,r:A0	selnez\t$2, $3, $4	selnez\t$2, $3, $4
+00833800 ok 4 SLL_MMR6 r:A0,r:V1,i:7	sll\t$4, $3, 7	sll\t$4, $3, 7
+00833840 ok 4 SRL_MM r:A0,r:V1,i:7	srl\t$4, $3, 7	srl\t$4, $3, 7
+00833880 ok 4 SRA_MM r:A0,r:V1,i:7	sra\t$4, $3, 7	sra\t$4, $3, 7
+00850f3c ok 4 JALRC_MMR6 r:A0,r:A1	jalrc\t$4, $5	jalrc\t$4, $5
+00851f3c ok 4 JALRC_HB_MMR6 r:A0,r:A1	jalrc.hb\t$4, $5	jalrc.hb\t$4, $5
+00852010 ok 4 SLLV_MM r:A0,r:A0,r:A1	sllv\t$4, $4, $5	sllv\t$4, $4, $5
+00852050 ok 4 SRLV_MM r:A0,r:A0,r:A1	srlv\t$4, $4, $5	srlv\t$4, $4, $5
+00852090 ok 4 SRAV_MM r:A0,r:A0,r:A1	srav\t$4, $4, $5	srav\t$4, $4, $5
+00a02190 ok 4 SUB_MMR6 r:A0,r:ZERO,r:A1	neg\t$4, $5	sub\t$4, $zero, $5
+00a021d0 ok 4 SUBU_MMR6 r:A0,r:ZERO,r:A1	negu\t$4, $5	subu\t$4, $zero, $5
+00a41818 ok 4 MUL_MMR6 r:V1,r:A0,r:A1	mul\t$3, $4, $5	mul\t$3, $4, $5
+00a41858 ok 4 MUH_MMR6 r:V1,r:A0,r:A1	muh\t$3, $4, $5	muh\t$3, $4, $5
+00a41898 ok 4 MULU_MMR6 r:V1,r:A0,r:A1	mulu\t$3, $4, $5	mulu\t$3, $4, $5
+00a418d8 ok 4 MUHU_MMR6 r:V1,r:A0,r:A1	muhu\t$3, $4, $5	muhu\t$3, $4, $5
+00a41910 ok 4 ADD_MMR6 r:V1,r:A0,r:A1	add\t$3, $4, $5	add\t$3, $4, $5
+00a41918 ok 4 DIV_MMR6 r:V1,r:A0,r:A1	div\t$3, $4, $5	div\t$3, $4, $5
+00a41950 ok 4 ADDU_MMR6 r:V1,r:A0,r:A1	addu\t$3, $4, $5	addu\t$3, $4, $5
+00a41958 ok 4 MOD_MMR6 r:V1,r:A0,r:A1	mod\t$3, $4, $5	mod\t$3, $4, $5
+00a41990 ok 4 SUB_MMR6 r:V1,r:A0,r:A1	sub\t$3, $4, $5	sub\t$3, $4, $5
+00a41998 ok 4 DIVU_MMR6 r:V1,r:A0,r:A1	divu\t$3, $4, $5	divu\t$3, $4, $5
+00a419d0 ok 4 SUBU_MMR6 r:V1,r:A0,r:A1	subu\t$3, $4, $5	subu\t$3, $4, $5
+00a419d8 ok 4 MODU_MMR6 r:V1,r:A0,r:A1	modu\t$3, $4, $5	modu\t$3, $4, $5
+00a41a50 ok 4 AND_MMR6 r:V1,r:A0,r:A1	and\t$3, $4, $5	and\t$3, $4, $5
+00a41a90 ok 4 OR_MMR6 r:V1,r:A0,r:A1	or\t$3, $4, $5	or\t$3, $4, $5
+00a41ad0 ok 4 NOR_MMR6 r:V1,r:A0,r:A1	nor\t$3, $4, $5	nor\t$3, $4, $5
+00a41b10 ok 4 XOR_MMR6 r:V1,r:A0,r:A1	xor\t$3, $4, $5	xor\t$3, $4, $5
+00a41b50 ok 4 SLT_MM r:V1,r:A0,r:A1	slt\t$3, $4, $5	slt\t$3, $4, $5
+00a41b90 ok 4 SLTu_MM r:V1,r:A0,r:A1	sltu\t$3, $4, $5	sltu\t$3, $4, $5
+00a62350 ok 4 SLT_MM r:A0,r:A2,r:A1	slt\t$4, $6, $5	slt\t$4, $6, $5
+00a62390 ok 4 SLTu_MM r:A0,r:A2,r:A1	sltu\t$4, $6, $5	sltu\t$4, $6, $5
+00a65d3c ok 4 MTC2_MMR6 r:COP26,r:A1	mtc2\t$5, $6	mtc2\t$5, $6
+00a902fc ok 4 MTC0_MMR6 r:COP09,r:A1,i:0	mtc0\t$5, $9, 0	mtc0\t$5, $9, 0
+00bd01c0 ok 4 RDHWR_MMR6 r:A1,r:HWR29,i:0	rdhwr\t$5, $29	rdhwr\t$5, $29, 0
+00bd11c0 ok 4 RDHWR_MMR6 r:A1,r:HWR29,i:2	rdhwr\t$5, $29, 2	rdhwr\t$5, $29, 2
+00c748d0 ok 4 ROTRV_MM r:T1,r:A2,r:A3	rotrv\t$9, $6, $7	rotrv\t$9, $6, $7
+00e5f03c ok 4 TEQ_MM r:A1,r:A3,i:15	teq\t$5, $7, 15	teq\t$5, $7, 15
+00e802f4 ok 4 MTHC0_MMR6 r:COP08,r:A3,i:0	mthc0\t$7, $8, 0	mthc0\t$7, $8, 0
+00e8dd3c ok 4 CTC2_MM r:COP28,r:A3	ctc2\t$7, $8	ctc2\t$7, $8
+0107fc3c ok 4 TNE_MM r:A3,r:T0,i:15	tne\t$7, $8, 15	tne\t$7, $8, 15
+012630ec ok 4 EXT_MMR6 r:T1,r:A2,i:3,i:7	ext\t$9, $6, 3, 7	ext\t$9, $6, 3, 7
+012638c0 ok 4 ROTR_MM r:T1,r:A2,i:7	rotr\t$9, $6, 7	rotr\t$9, $6, 7
+012648cc ok 4 INS_MMR6 r:T1,r:A2,i:3,i:7,r:T1	ins\t$9, $6, 3, 7	ins\t$9, $6, 3, 7
+0128003c ok 4 TEQ_MM r:T0,r:T1,i:0	teq\t$8, $9	teq\t$8, $9, 0
+012a0af4 ok 4 MTHC0_MMR6 r:COP010,r:T1,i:1	mthc0\t$9, $10, 1	mthc0\t$9, $10, 1
+0147023c ok 4 TGE_MM r:A3,r:T2,i:0	tge\t$7, $10	tge\t$7, $10, 0
+01654b3c ok 4 CLO_MMR6 r:T3,r:A1	clo\t$11, $5	clo\t$11, $5
+018c8b7c ok 4 SYSCALL_MM i:396	syscall\t396	syscall\t396
+01ae9d3c ok 4 MTHC2_MMR6 r:COP214,r:T5	mthc2\t$13, $14	mthc2\t$13, $14
+01af083c ok 4 TLT_MM r:T7,r:T5,i:0	tlt\t$15, $13	tlt\t$15, $13, 0
+01d4f43c ok 4 TGEU_MM r:S4,r:T6,i:15	tgeu\t$20, $14, 15	tgeu\t$20, $14, 15
+01e54d3c ok 4 MFC2_MMR6 r:T7,r:COP25	mfc2\t$15, $5	mfc2\t$15, $5
+020b0a3c ok 4 TLTU_MM r:T3,r:S0,i:0	tltu\t$11, $16	tltu\t$11, $16, 0
+02260c3c ok 4 TNE_MM r:A2,r:S1,i:0	tne\t$6, $17	tne\t$6, $17, 0
+0262f83c ok 4 TLT_MM r:V0,r:S3,i:15	tlt\t$2, $19, 15	tlt\t$2, $19, 15
+0267f23c ok 4 TGE_MM r:A3,r:S3,i:15	tge\t$7, $19, 15	tge\t$7, $19, 15
+029500f4 ok 4 MFHC0_MMR6 r:S4,r:COP021,i:0	mfhc0\t$20, $21, 0	mfhc0\t$20, $21, 0
+02f08d3c ok 4 MFHC2_MMR6 r:S7,r:COP216	mfhc2\t$23, $16	mfhc2\t$23, $16
+0380e850 ok 4 CLZ_MMR6 r:SP,r:GP	clz\t$sp, $gp	clz\t$sp, $gp
+0396043c ok 4 TGEU_MM r:S6,r:GP,i:0	tgeu\t$22, $gp	tgeu\t$22, $gp, 0
+03b0fa3c ok 4 TLTU_MM r:S0,r:SP,i:15	tltu\t$16, $sp, 15	tltu\t$16, $sp, 15
+03e41f3c ok 4 JALRC_HB_MMR6 r:RA,r:A0	jalrc.hb\t$4	jalrc.hb\t$ra, $4
+03e50f3c ok 4 JALRC_MMR6 r:RA,r:A1	jalrc\t$5	jalrc\t$ra, $5
+043b ok 2 SUBU16_MMR6 r:A1,r:S0,r:V1	subu16\t$5, $16, $3	subu16\t$5, $16, $3
+04cc ok 2 ADDU16_MMR6 r:A2,r:S1,r:A0	addu16\t$6, $17, $4	addu16\t$6, $17, $4
+0994 ok 2 LBU16_MM r:V1,r:S1,i:4	lbu16\t$3, 4($17)	lbu16\t$3, 4($17)
+099f ok 2 LBU16_MM r:V1,r:S1,i:-1	lbu16\t$3, -1($17)	lbu16\t$3, -1($17)
+0c65 ok 2 MOVE16_MMR6 r:V1,r:A1	move16\t$3, $5	move16\t$3, $5
+10620017 ok 4 AUI_MMR6 r:V1,r:V0,i:23	aui\t$3, $2, 23	aui\t$3, $2, 23
+10c04567 ok 4 LUI_MMR6 r:A2,i:17767	lui\t$6, 17767	lui\t$6, 17767
+14850008 ok 4 LBU_MMR6 r:A0,r:A1,i:8	lbu\t$4, 8($5)	lbu\t$4, 8($5)
+18850006 ok 4 SB_MMR6 r:A0,r:A1,i:6	sb\t$4, 6($5)	sb\t$4, 6($5)
+1c850008 ok 4 LB_MMR6 r:A0,r:A1,i:8	lb\t$4, 8($5)	lb\t$4, 8($5)
+20240010 ok 4 LWC2_MMR6 r:COP21,r:A0,i:16	lwc2\t$1, 16($4)	lwc2\t$1, 16($4)
+20256008 ok 4 CACHE_MMR6 r:A1,i:8,i:1	cache\t1, 8($5)	cache\t1, 8($5)
+20445008 ok 4 LWM32_MM r:S0,r:S1,r:A0,i:8	lwm32\t$16, $17, 8($4)	lwm32\t$16, $17, 8($4)
+2044d008 ok 4 SWM32_MM r:S0,r:S1,r:A0,i:8	swm32\t$16, $17, 8($4)	swm32\t$16, $17, 8($4)
+2050a008 ok 4 SDC2_MMR6 r:COP22,r:S0,i:8	sdc2\t$2, 8($16)	sdc2\t$2, 8($16)
+205d5008 ok 4 LWM32_MM r:S0,r:S1,r:SP,i:8	lwm32\t$16, $17, 8($sp)	lwm32\t$16, $17, 8($sp)
+205dd008 ok 4 SWM32_MM r:S0,r:S1,r:SP,i:8	swm32\t$16, $17, 8($sp)	swm32\t$16, $17, 8($sp)
+20845008 ok 4 LWM32_MM r:S0,r:S1,r:S2,r:S3,r:A0,i:8	lwm32\t$16, $17, $18, $19, 8($4)	lwm32\t$16, $17, $18, $19, 8($4)
+2084d008 ok 4 SWM32_MM r:S0,r:S1,r:S2,r:S3,r:A0,i:8	swm32\t$16, $17, $18, $19, 8($4)	swm32\t$16, $17, $18, $19, 8($4)
+20f18309 ok 4 SWC2_MMR6 r:COP27,r:S1,i:777	swc2\t$7, 777($17)	swc2\t$7, 777($17)
+21245008 ok 4 LWM32_MM r:S0,r:S1,r:S2,r:S3,r:S4,r:S5,r:S6,r:S7,r:FP,r:A0,i:8	lwm32\t$16, $17, $18, $19, $20, $21, $22, $23, $fp, 8($4)	lwm32\t$16, $17, $18, $19, $20, $21, $22, $23, $fp, 8($4)
+216c23ff ok 4 LDC2_MMR6 r:COP211,r:T4,i:1023	ldc2\t$11, 1023($12)	ldc2\t$11, 1023($12)
+22041008 ok 4 LWP_MM r:S0,r:S1,r:A0,i:8	lwp\t$16, 8($4)	lwp\t$16, 8($4)
+22049008 ok 4 SWP_MM r:S0,r:S1,r:A0,i:8	swp\t$16, 8($4)	swp\t$16, 8($4)
+22445008 ok 4 LWM32_MM r:S0,r:S1,r:RA,r:A0,i:8	lwm32\t$16, $17, $ra, 8($4)	lwm32\t$16, $17, $ra, 8($4)
+2244d008 ok 4 SWM32_MM r:S0,r:S1,r:RA,r:A0,i:8	swm32\t$16, $17, $ra, 8($4)	swm32\t$16, $17, $ra, 8($4)
+225d5040 ok 4 LWM32_MM r:S0,r:S1,r:RA,r:SP,i:64	lwm32\t$16, $17, $ra, 64($sp)	lwm32\t$16, $17, $ra, 64($sp)
+225dd040 ok 4 SWM32_MM r:S0,r:S1,r:RA,r:SP,i:64	swm32\t$16, $17, $ra, 64($sp)	swm32\t$16, $17, $ra, 64($sp)
+22845008 ok 4 LWM32_MM r:S0,r:S1,r:S2,r:S3,r:RA,r:A0,i:8	lwm32\t$16, $17, $18, $19, $ra, 8($4)	lwm32\t$16, $17, $18, $19, $ra, 8($4)
+23245008 ok 4 LWM32_MM r:S0,r:S1,r:S2,r:S3,r:S4,r:S5,r:S6,r:S7,r:FP,r:RA,r:A0,i:8	lwm32\t$16, $17, $18, $19, $20, $21, $22, $23, $fp, $ra, 8($4)	lwm32\t$16, $17, $18, $19, $20, $21, $22, $23, $fp, $ra, 8($4)
+25e0 ok 2 SLL16_MMR6 r:V1,r:A2,i:8	sll16\t$3, $6, 8	sll16\t$3, $6, 8
+25e1 ok 2 SRL16_MMR6 r:V1,r:A2,i:8	srl16\t$3, $6, 8	srl16\t$3, $6, 8
+2982 ok 2 LHU16_MM r:V1,r:S0,i:4	lhu16\t$3, 4($16)	lhu16\t$3, 4($16)
+2e56 ok 2 ANDI16_MMR6 r:A0,r:A1,i:8	andi16\t$4, $5, 8	andi16\t$4, $5, 8
+306404d2 ok 4 ADDIU_MMR6 r:V1,r:A0,i:1234	addiu\t$3, $4, 1234	addiu\t$3, $4, 1234
+34820008 ok 4 LHu_MM r:A0,r:V0,i:8	lhu\t$4, 8($2)	lhu\t$4, 8($2)
+38850006 ok 4 SH_MMR6 r:A0,r:A1,i:6	sh\t$4, 6($5)	sh\t$4, 6($5)
+3c440008 ok 4 LH_MM r:V0,r:A0,i:8	lh\t$2, 8($4)	lh\t$2, 8($4)
+411f0002 ok 4 BC1EQZC_MMR6 r:D31_64,i:8	bc1eqzc\t$f31, 8	bc1eqzc\t$f31, 8
+413f0002 ok 4 BC1NEZC_MMR6 r:D31_64,i:8	bc1nezc\t$f31, 8	bc1nezc\t$f31, 8
+415f0004 ok 4 BC2EQZC_MMR6 r:COP231,i:12	bc2eqzc\t$31, 12	bc2eqzc\t$31, 12
+417f0004 ok 4 BC2NEZC_MMR6 r:COP231,i:12	bc2nezc\t$31, 12	bc2nezc\t$31, 12
+41850008 ok 4 SYNCI_MMR6 r:A1,i:8	synci\t8($5)	synci\t8($5)
+4421 ok 2 AND16_MMR6 r:S0,r:V0,r:S0	and16\t$16, $2	and16\t$16, $2
+4436 ok 2 MOVEP_MMR6 r:A1,r:A2,r:V0,r:V1	movep\t$5, $6, $2, $3	movep\t$5, $6, $2, $3
+44b3 ok 2 JRCADDIUSP_MMR6 i:20	jrcaddiusp\t20	jrcaddiusp\t20
+44d8 ok 2 XOR16_MMR6 r:S1,r:A1,r:S1	xor16\t$17, $5	xor16\t$17, $5
+4522 ok 2 LWM16_MMR6 r:S0,r:S1,r:RA,r:SP,i:8	lwm16\t$16, $17, $ra, 8($sp)	lwm16\t$16, $17, $ra, 8($sp)
+4523 ok 2 JRC16_MMR6 r:T1	jrc16\t$9	jrc16\t$9
+452a ok 2 SWM16_MMR6 r:S0,r:S1,r:RA,r:SP,i:8	swm16\t$16, $17, $ra, 8($sp)	swm16\t$16, $17, $ra, 8($sp)
+452b ok 2 JALRC16_MMR6 r:T1	jalr\t$9	jalr\t$9
+45f9 ok 2 OR16_MMR6 r:V1,r:A3,r:V1	or16\t$3, $7	or16\t$3, $7
+461b ok 2 BREAK16_MMR6 i:8	break16\t8	break16\t8
+463b ok 2 SDBBP16_MMR6 i:8	sdbbp16\t8	sdbbp16\t8
+4670 ok 2 NOT16_MMR6 r:A0,r:A3	not16\t$4, $7	not16\t$4, $7
+4866 ok 2 LWSP_MM r:V1,r:SP,i:24	lw\t$3, 24($sp)	lw\t$3, 24($sp)
+487f ok 2 LWSP_MM r:V1,r:SP,i:124	lw\t$3, 124($sp)	lw\t$3, 124($sp)
+4c01 ok 2 ADDIUSP_MM i:1024	addiusp\t1024	addiusp\t1024
+4c03 ok 2 ADDIUSP_MM i:1028	addiusp\t1028	addiusp\t1028
+4cfc ok 2 ADDIUS5_MM r:A3,r:A3,i:-2	addius5\t$7, -2	addius5\t$7, -2
+4ff9 ok 2 ADDIUSP_MM i:-16	addiusp\t-16	addiusp\t-16
+4ffd ok 2 ADDIUSP_MM i:-1032	addiusp\t-1032	addiusp\t-1032
+4fff ok 2 ADDIUSP_MM i:-1028	addiusp\t-1028	addiusp\t-1028
+50630005 ok 4 ORI_MMR6 r:V1,r:V1,i:5	ori\t$3, $3, 5	ori\t$3, $3, 5
+50640005 ok 4 ORI_MMR6 r:V1,r:A0,i:5	ori\t$3, $4, 5	ori\t$3, $4, 5
+506404d2 ok 4 ORI_MMR6 r:V1,r:A0,i:1234	ori\t$3, $4, 1234	ori\t$3, $4, 1234
+54022b7b ok 4 FNEG_D64_MM r:D0_64,r:D2_64	neg.d\t$f0, $f2	neg.d\t$f0, $f2
+5406303b ok 4 MFHC1_D64_MM r:ZERO,r:D6_64	mfhc1\t$zero, $f6	mfhc1\t$zero, $f6
+540c037b ok 4 FABS_S_MM r:F0,r:F12	abs.s\t$f0, $f12	abs.s\t$f0, $f12
+540c0a3b ok 4 FSQRT_S_MM r:F0,r:F12	sqrt.s\t$f0, $f12	sqrt.s\t$f0, $f12
+540c237b ok 4 FABS_D64_MM r:D0_64,r:D12_64	abs.d\t$f0, $f12	abs.d\t$f0, $f12
+540c4a3b ok 4 FSQRT_D64_MM r:D0_64,r:D12_64	sqrt.d\t$f0, $f12	sqrt.d\t$f0, $f12
+5422103b ok 4 CFC1_MM r:AT,r:FCR2	cfc1\t$1, $2	cfc1\t$1, $2
+544108b8 ok 4 SEL_S_MMR6 r:F1,r:F1,r:F1,r:F2	sel.s\t$f1, $f1, $f2	sel.s\t$f1, $f1, $f2
+5444123b ok 4 RECIP_S_MM r:F2,r:F4	recip.s\t$f2, $f4	recip.s\t$f2, $f4
+5444137b ok 4 CVT_D64_S_MM r:D2_64,r:F4	cvt.d.s\t$f2, $f4	cvt.d.s\t$f2, $f4
+54441b7b ok 4 CVT_S_D64_MM r:F2,r:D4_64	cvt.s.d\t$f2, $f4	cvt.s.d\t$f2, $f4
+5444333b ok 4 ROUND_L_S_MMR6 r:D2_64,r:F4	round.l.s\t$f2, $f4	round.l.s\t$f2, $f4
+5444337b ok 4 CVT_D64_W_MM r:D2_64,r:F4	cvt.d.w\t$f2, $f4	cvt.d.w\t$f2, $f4
+54443b3b ok 4 ROUND_W_S_MMR6 r:F2,r:F4	round.w.s\t$f2, $f4	round.w.s\t$f2, $f4
+5444423b ok 4 RSQRT_D64_MM r:D2_64,r:D4_64	rsqrt.d\t$f2, $f4	rsqrt.d\t$f2, $f4
+5444433b ok 4 FLOOR_L_D_MMR6 r:D2_64,r:D4_64	floor.l.d\t$f2, $f4	floor.l.d\t$f2, $f4
+54444b3b ok 4 FLOOR_W_D_MMR6 r:F2,r:D2	floor.w.d\t$f2, $f4	floor.w.d\t$f2, $f4
+5444523b ok 4 RECIP_D64_MM r:D2_64,r:D4_64	recip.d\t$f2, $f4	recip.d\t$f2, $f4
+5444533b ok 4 CEIL_L_D_MMR6 r:D2_64,r:D4_64	ceil.l.d\t$f2, $f4	ceil.l.d\t$f2, $f4
+5444537b ok 4 CVT_D_L_MMR6 r:D2_64,r:D4_64	cvt.d.l\t$f2, $f4	cvt.d.l\t$f2, $f4
+54445b3b ok 4 CEIL_W_D_MMR6 r:F2,r:D2	ceil.w.d\t$f2, $f4	ceil.w.d\t$f2, $f4
+5444633b ok 4 TRUNC_L_D_MMR6 r:D2_64,r:D4_64	trunc.l.d\t$f2, $f4	trunc.l.d\t$f2, $f4
+54446b3b ok 4 TRUNC_W_D_MMR6 r:F2,r:D4_64	trunc.w.d\t$f2, $f4	trunc.w.d\t$f2, $f4
+5444733b ok 4 ROUND_L_D_MMR6 r:D2_64,r:D4_64	round.l.d\t$f2, $f4	round.l.d\t$f2, $f4
+54447b3b ok 4 ROUND_W_D_MMR6 r:D2_64,r:D4_64	round.w.d\t$f2, $f4	round.w.d\t$f2, $f4
+54620060 ok 4 CLASS_S_MMR6 r:F2,r:F3	class.s\t$f2, $f3	class.s\t$f2, $f3
+54620838 ok 4 SELEQZ_S_MMR6 r:F1,r:F2,r:F3	seleqz.s\t$f1, $f2, $f3	seleqz.s\t$f1, $f2, $f3
+54620878 ok 4 SELNEZ_S_MMR6 r:F1,r:F2,r:F3	selnez.s\t$f1, $f2, $f3	selnez.s\t$f1, $f2, $f3
+5464013b ok 4 CVT_L_S_MMR6 r:D3_64,r:F4	cvt.l.s\t$f3, $f4	cvt.l.s\t$f3, $f4
+5464093b ok 4 CVT_W_S_MMR6 r:F3,r:F4	cvt.w.s\t$f3, $f4	cvt.w.s\t$f3, $f4
+54642803 ok 4 MIN_S_MMR6 r:F5,r:F4,r:F3	min.s\t$f5, $f4, $f3	min.s\t$f5, $f4, $f3
+5464280b ok 4 MAX_S_MMR6 r:F5,r:F4,r:F3	max.s\t$f5, $f4, $f3	max.s\t$f5, $f4, $f3
+54642823 ok 4 MINA_S_MMR6 r:F5,r:F4,r:F3	mina.s\t$f5, $f4, $f3	mina.s\t$f5, $f4, $f3
+5464282b ok 4 MAXA_S_MMR6 r:F5,r:F4,r:F3	maxa.s\t$f5, $f4, $f3	maxa.s\t$f5, $f4, $f3
+5464283b ok 4 MTC1_MMR6 r:F4,r:V1	mtc1\t$3, $f4	mtc1\t$3, $f4
+54642a03 ok 4 MIN_D_MMR6 r:D5_64,r:D4_64,r:D3_64	min.d\t$f5, $f4, $f3	min.d\t$f5, $f4, $f3
+54642a0b ok 4 MAX_D_MMR6 r:D5_64,r:D4_64,r:D3_64	max.d\t$f5, $f4, $f3	max.d\t$f5, $f4, $f3
+54642a23 ok 4 MINA_D_MMR6 r:D5_64,r:D4_64,r:D3_64	mina.d\t$f5, $f4, $f3	mina.d\t$f5, $f4, $f3
+54642a2b ok 4 MAXA_D_MMR6 r:D5_64,r:D4_64,r:D3_64	maxa.d\t$f5, $f4, $f3	maxa.d\t$f5, $f4, $f3
+54643b7b ok 4 CVT_S_W_MMR6 r:F3,r:F4	cvt.s.w\t$f3, $f4	cvt.s.w\t$f3, $f4
+5464413b ok 4 CVT_L_D_MMR6 r:D3_64,r:D4_64	cvt.l.d\t$f3, $f4	cvt.l.d\t$f3, $f4
+5464493b ok 4 CVT_W_D64_MM r:F3,r:D4_64	cvt.w.d\t$f3, $f4	cvt.w.d\t$f3, $f4
+54645b7b ok 4 CVT_S_L_MMR6 r:D3_64,r:F4	cvt.s.l\t$f3, $f4	cvt.s.l\t$f3, $f4
+5465023b ok 4 RSQRT_S_MM r:F3,r:F5	rsqrt.s\t$f3, $f5	rsqrt.s\t$f3, $f5
+5465033b ok 4 FLOOR_L_S_MMR6 r:D3_64,r:F5	floor.l.s\t$f3, $f5	floor.l.s\t$f3, $f5
+54650b3b ok 4 FLOOR_W_S_MMR6 r:F3,r:F5	floor.w.s\t$f3, $f5	floor.w.s\t$f3, $f5
+5465133b ok 4 CEIL_L_S_MMR6 r:D3_64,r:F5	ceil.l.s\t$f3, $f5	ceil.l.s\t$f3, $f5
+54651b3b ok 4 CEIL_W_S_MMR6 r:F3,r:F5	ceil.w.s\t$f3, $f5	ceil.w.s\t$f3, $f5
+5465233b ok 4 TRUNC_L_S_MMR6 r:D3_64,r:F5	trunc.l.s\t$f3, $f5	trunc.l.s\t$f3, $f5
+54652b3b ok 4 TRUNC_W_S_MMR6 r:F3,r:F5	trunc.w.s\t$f3, $f5	trunc.w.s\t$f3, $f5
+54820020 ok 4 RINT_S_MMR6 r:F2,r:F4	rint.s\t$f2, $f4	rint.s\t$f2, $f4
+54820220 ok 4 RINT_D_MMR6 r:D2_64,r:D4_64	rint.d\t$f2, $f4	rint.d\t$f2, $f4
+54820260 ok 4 CLASS_D_MMR6 r:D2_64,r:D4_64	class.d\t$f2, $f4	class.d\t$f2, $f4
+548202b8 ok 4 SEL_D_MMR6 r:D0_64,r:D0_64,r:D2_64,r:D4_64	sel.d\t$f0, $f2, $f4	sel.d\t$f0, $f2, $f4
+54831005 ok 4 CMP_AF_S_MMR6 r:F2,r:F3,r:F4	cmp.af.s\t$f2, $f3, $f4	cmp.af.s\t$f2, $f3, $f4
+54831015 ok 4 CMP_AF_D_MMR6 r:D2_64,r:D3_64,r:D4_64	cmp.af.d\t$f2, $f3, $f4	cmp.af.d\t$f2, $f3, $f4
+54831045 ok 4 CMP_UN_S_MMR6 r:F2,r:F3,r:F4	cmp.un.s\t$f2, $f3, $f4	cmp.un.s\t$f2, $f3, $f4
+54831055 ok 4 CMP_UN_D_MMR6 r:D2_64,r:D3_64,r:D4_64	cmp.un.d\t$f2, $f3, $f4	cmp.un.d\t$f2, $f3, $f4
+54831085 ok 4 CMP_EQ_S_MMR6 r:F2,r:F3,r:F4	cmp.eq.s\t$f2, $f3, $f4	cmp.eq.s\t$f2, $f3, $f4
+54831095 ok 4 CMP_EQ_D_MMR6 r:D2_64,r:D3_64,r:D4_64	cmp.eq.d\t$f2, $f3, $f4	cmp.eq.d\t$f2, $f3, $f4
+548310c5 ok 4 CMP_UEQ_S_MMR6 r:F2,r:F3,r:F4	cmp.ueq.s\t$f2, $f3, $f4	cmp.ueq.s\t$f2, $f3, $f4
+548310d5 ok 4 CMP_UEQ_D_MMR6 r:D2_64,r:D3_64,r:D4_64	cmp.ueq.d\t$f2, $f3, $f4	cmp.ueq.d\t$f2, $f3, $f4
+54831105 ok 4 CMP_LT_S_MMR6 r:F2,r:F3,r:F4	cmp.lt.s\t$f2, $f3, $f4	cmp.lt.s\t$f2, $f3, $f4
+54831115 ok 4 CMP_LT_D_MMR6 r:D2_64,r:D3_64,r:D4_64	cmp.lt.d\t$f2, $f3, $f4	cmp.lt.d\t$f2, $f3, $f4
+54831145 ok 4 CMP_ULT_S_MMR6 r:F2,r:F3,r:F4	cmp.ult.s\t$f2, $f3, $f4	cmp.ult.s\t$f2, $f3, $f4
+54831155 ok 4 CMP_ULT_D_MMR6 r:D2_64,r:D3_64,r:D4_64	cmp.ult.d\t$f2, $f3, $f4	cmp.ult.d\t$f2, $f3, $f4
+54831185 ok 4 CMP_LE_S_MMR6 r:F2,r:F3,r:F4	cmp.le.s\t$f2, $f3, $f4	cmp.le.s\t$f2, $f3, $f4
+54831195 ok 4 CMP_LE_D_MMR6 r:D2_64,r:D3_64,r:D4_64	cmp.le.d\t$f2, $f3, $f4	cmp.le.d\t$f2, $f3, $f4
+548311c5 ok 4 CMP_ULE_S_MMR6 r:F2,r:F3,r:F4	cmp.ule.s\t$f2, $f3, $f4	cmp.ule.s\t$f2, $f3, $f4
+548311d5 ok 4 CMP_ULE_D_MMR6 r:D2_64,r:D3_64,r:D4_64	cmp.ule.d\t$f2, $f3, $f4	cmp.ule.d\t$f2, $f3, $f4
+54831205 ok 4 CMP_SAF_S_MMR6 r:F2,r:F3,r:F4	cmp.saf.s\t$f2, $f3, $f4	cmp.saf.s\t$f2, $f3, $f4
+54831215 ok 4 CMP_SAF_D_MMR6 r:D2_64,r:D3_64,r:D4_64	cmp.saf.d\t$f2, $f3, $f4	cmp.saf.d\t$f2, $f3, $f4
+54831245 ok 4 CMP_SUN_S_MMR6 r:F2,r:F3,r:F4	cmp.sun.s\t$f2, $f3, $f4	cmp.sun.s\t$f2, $f3, $f4
+54831255 ok 4 CMP_SUN_D_MMR6 r:D2_64,r:D3_64,r:D4_64	cmp.sun.d\t$f2, $f3, $f4	cmp.sun.d\t$f2, $f3, $f4
+54831285 ok 4 CMP_SEQ_S_MMR6 r:F2,r:F3,r:F4	cmp.seq.s\t$f2, $f3, $f4	cmp.seq.s\t$f2, $f3, $f4
+54831295 ok 4 CMP_SEQ_D_MMR6 r:D2_64,r:D3_64,r:D4_64	cmp.seq.d\t$f2, $f3, $f4	cmp.seq.d\t$f2, $f3, $f4
+548312c5 ok 4 CMP_SUEQ_S_MMR6 r:F2,r:F3,r:F4	cmp.sueq.s\t$f2, $f3, $f4	cmp.sueq.s\t$f2, $f3, $f4
+548312d5 ok 4 CMP_SUEQ_D_MMR6 r:D2_64,r:D3_64,r:D4_64	cmp.sueq.d\t$f2, $f3, $f4	cmp.sueq.d\t$f2, $f3, $f4
+54831305 ok 4 CMP_SLT_S_MMR6 r:F2,r:F3,r:F4	cmp.slt.s\t$f2, $f3, $f4	cmp.slt.s\t$f2, $f3, $f4
+54831315 ok 4 CMP_SLT_D_MMR6 r:D2_64,r:D3_64,r:D4_64	cmp.slt.d\t$f2, $f3, $f4	cmp.slt.d\t$f2, $f3, $f4
+54831345 ok 4 CMP_SULT_S_MMR6 r:F2,r:F3,r:F4	cmp.sult.s\t$f2, $f3, $f4	cmp.sult.s\t$f2, $f3, $f4
+54831355 ok 4 CMP_SULT_D_MMR6 r:D2_64,r:D3_64,r:D4_64	cmp.sult.d\t$f2, $f3, $f4	cmp.sult.d\t$f2, $f3, $f4
+54831385 ok 4 CMP_SLE_S_MMR6 r:F2,r:F3,r:F4	cmp.sle.s\t$f2, $f3, $f4	cmp.sle.s\t$f2, $f3, $f4
+54831395 ok 4 CMP_SLE_D_MMR6 r:D2_64,r:D3_64,r:D4_64	cmp.sle.d\t$f2, $f3, $f4	cmp.sle.d\t$f2, $f3, $f4
+548313c5 ok 4 CMP_SULE_S_MMR6 r:F2,r:F3,r:F4	cmp.sule.s\t$f2, $f3, $f4	cmp.sule.s\t$f2, $f3, $f4
+548313d5 ok 4 CMP_SULE_D_MMR6 r:D2_64,r:D3_64,r:D4_64	cmp.sule.d\t$f2, $f3, $f4	cmp.sule.d\t$f2, $f3, $f4
+5486207b ok 4 FMOV_D_MMR6 r:D4_64,r:D6_64	mov.d\t$f4, $f6	mov.d\t$f4, $f6
+54a41830 ok 4 FADD_S_MMR6 r:F3,r:F5,r:F4	add.s\t$f3, $f4, $f5	add.s\t$f3, $f4, $f5
+54a41870 ok 4 FSUB_S_MMR6 r:F3,r:F5,r:F4	sub.s\t$f3, $f4, $f5	sub.s\t$f3, $f4, $f5
+54a418b0 ok 4 FMUL_S_MMR6 r:F3,r:F5,r:F4	mul.s\t$f3, $f4, $f5	mul.s\t$f3, $f4, $f5
+54a418f0 ok 4 FDIV_S_MMR6 r:F3,r:F5,r:F4	div.s\t$f3, $f4, $f5	div.s\t$f3, $f4, $f5
+54a419b8 ok 4 MADDF_S_MMR6 r:F3,r:F3,r:F4,r:F5	maddf.s\t$f3, $f4, $f5	maddf.s\t$f3, $f4, $f5
+54a419f8 ok 4 MSUBF_S_MMR6 r:F3,r:F3,r:F4,r:F5	msubf.s\t$f3, $f4, $f5	msubf.s\t$f3, $f4, $f5
+54a41bb8 ok 4 MADDF_D_MMR6 r:D3_64,r:D3_64,r:D4_64,r:D5_64	maddf.d\t$f3, $f4, $f5	maddf.d\t$f3, $f4, $f5
+54a41bf8 ok 4 MSUBF_D_MMR6 r:D3_64,r:D3_64,r:D4_64,r:D5_64	msubf.d\t$f3, $f4, $f5	msubf.d\t$f3, $f4, $f5
+54a6183b ok 4 CTC1_MM r:FCR6,r:A1	ctc1\t$5, $6	ctc1\t$5, $6
+54aa203b ok 4 MFC1_MMR6 r:A1,r:F10	mfc1\t$5, $f10	mfc1\t$5, $f10
+54c41130 ok 4 FADD_D64_MM r:D2_64,r:D4_64,r:D6_64	add.d\t$f2, $f4, $f6	add.d\t$f2, $f4, $f6
+54c41170 ok 4 FSUB_D64_MM r:D2_64,r:D4_64,r:D6_64	sub.d\t$f2, $f4, $f6	sub.d\t$f2, $f4, $f6
+54c411b0 ok 4 FMUL_D64_MM r:D2_64,r:D4_64,r:D6_64	mul.d\t$f2, $f4, $f6	mul.d\t$f2, $f4, $f6
+54c411f0 ok 4 FDIV_D64_MM r:D2_64,r:D4_64,r:D6_64	div.d\t$f2, $f4, $f6	div.d\t$f2, $f4, $f6
+54c7007b ok 4 FMOV_S_MMR6 r:F6,r:F7	mov.s\t$f6, $f7	mov.s\t$f6, $f7
+54c70b7b ok 4 FNEG_S_MMR6 r:F6,r:F7	neg.s\t$f6, $f7	neg.s\t$f6, $f7
+55041238 ok 4 SELEQZ_D_MMR6 r:D2_64,r:D4_64,r:D8_64	seleqz.d\t$f2, $f4, $f8	seleqz.d\t$f2, $f4, $f8
+55041278 ok 4 SELNEZ_D_MMR6 r:D2_64,r:D4_64,r:D8_64	selnez.d\t$f2, $f4, $f8	selnez.d\t$f2, $f4, $f8
+556c383b ok 4 MTHC1_D64_MM r:D12_64,r:D12_64,r:T3	mthc1\t$11, $f12	mthc1\t$11, $f12
+60252008 ok 4 PREF_MMR6 r:A1,i:8,i:1	pref\t1, 8($5)	pref\t1, 8($5)
+60443008 ok 4 LL_MMR6 r:V0,r:A0,i:8	ll\t$2, 8($4)	ll\t$2, 8($4)
+6044b008 ok 4 SC_MMR6 r:V0,r:V0,r:A0,i:8	sc\t$2, 8($4)	sc\t$2, 8($4)
+6588 ok 2 LWGP_MM r:V1,r:GP,i:32	lw\t$3, 32($gp)	lw\t$3, 32($gp)
+65bf ok 2 LWGP_MM r:V1,r:GP,i:252	lw\t$3, 252($gp)	lw\t$3, 252($gp)
+65c0 ok 2 LWGP_MM r:V1,r:GP,i:256	lw\t$3, 256($gp)	lw\t$3, 256($gp)
+6a12 ok 2 LW16_MM r:A0,r:S1,i:8	lw16\t$4, 8($17)	lw16\t$4, 8($17)
+6f76 ok 2 ADDIUR2_MM r:A2,r:A3,i:12	addiur2\t$6, $7, 12	addiur2\t$6, $7, 12
+6f7e ok 2 ADDIUR2_MM r:A2,r:A3,i:-1	addiur2\t$6, $7, -1	addiur2\t$6, $7, -1
+6f83 ok 2 ADDIUR1SP_MM r:A3,i:4	addiur1sp\t$7, 4	addiur1sp\t$7, 4
+70630005 ok 4 XORI_MMR6 r:V1,r:V1,i:5	xori\t$3, $3, 5	xori\t$3, $3, 5
+70640005 ok 4 XORI_MMR6 r:V1,r:A0,i:5	xori\t$3, $4, 5	xori\t$3, $4, 5
+706404d2 ok 4 XORI_MMR6 r:V1,r:A0,i:1234	xori\t$3, $4, 1234	xori\t$3, $4, 1234
+7440029a ok 4 BEQZALC_MMR6 r:V0,i:1336	beqzalc\t$2, 1336	beqzalc\t$2, 1336
+7444000c ok 4 BOVC_MMR6 r:V0,r:A0,i:28	bovc\t$2, $4, 28	bovc\t$2, $4, 28
+74830004 ok 4 BEQC_MMR6 r:V1,r:A0,i:20	beqc\t$3, $4, 20	beqc\t$3, $4, 20
+78480043 ok 4 LWPC_MMR6 r:V0,i:268	lwpc\t$2, 268	lwpc\t$2, 268
+787effff ok 4 AUIPC_MMR6 r:V1,i:-1	auipc\t$3, -1	auipc\t$3, -1
+787f0038 ok 4 ALUIPC_MMR6 r:V1,i:56	aluipc\t$3, 56	aluipc\t$3, 56
+78800019 ok 4 ADDIUPC_MMR6 r:A0,i:100	lapc\t$4, 100	addiupc\t$4, 100
+78e3ffff ok 4 ADDIUPC_MMR6 r:A3,i:1048572	lapc\t$7, 1048572	addiupc\t$7, 1048572
+78e40000 ok 4 ADDIUPC_MMR6 r:A3,i:-1048576	lapc\t$7, -1048576	addiupc\t$7, -1048576
+7c40029a ok 4 BNEZALC_MMR6 r:V0,i:1336	bnezalc\t$2, 1336	bnezalc\t$2, 1336
+7c44000c ok 4 BNVC_MMR6 r:V0,r:A0,i:28	bnvc\t$2, $4, 28	bnvc\t$2, $4, 28
+7c830004 ok 4 BNEC_MMR6 r:V1,r:A0,i:20	bnec\t$3, $4, 20	bnec\t$3, $4, 20
+80050100 ok 4 JIALC_MMR6 r:A1,i:256	jialc\t$5, 256	jialc\t$5, 256
+80600010 ok 4 BEQZC_MMR6 r:V1,i:68	beqzc\t$3, 68	beqzc\t$3, 68
+8984 ok 2 SB16_MMR6 r:V1,r:S0,i:4	sb16\t$3, 4($16)	sb16\t$3, 4($16)
+8f0a ok 2 BEQZC16_MMR6 r:A2,i:20	beqzc16\t$6, 20	beqzc16\t$6, 20
+90640100 ok 4 SLTi_MM r:V1,r:A0,i:256	slti\t$3, $4, 256	slti\t$3, $4, 256
+943796b8 ok 4 BC_MMR6 i:7286128	bc\t7286128	bc\t7286128
+98cd0171 ok 4 SWC1_MM r:D6_64,r:T5,i:369	swc1\t$f6, 369($13)	swc1\t$f6, 369($13)
+9c450020 ok 4 LWC1_MM r:D2_64,r:A1,i:32	lwc1\t$f2, 32($5)	lwc1\t$f2, 32($5)
+a0050100 ok 4 JIC_MMR6 r:A1,i:256	jic\t$5, 256	jic\t$5, 256
+a0600010 ok 4 BNEZC_MMR6 r:V1,i:68	bnezc\t$3, 68	bnezc\t$3, 68
+aa14 ok 2 SH16_MMR6 r:A0,r:S1,i:8	sh16\t$4, 8($17)	sh16\t$4, 8($17)
+af0a ok 2 BNEZC16_MMR6 r:A2,i:20	bnezc16\t$6, 20	bnezc16\t$6, 20
+b0640100 ok 4 SLTiu_MM r:V1,r:A0,i:256	sltiu\t$3, $4, 256	sltiu\t$3, $4, 256
+b43796b8 ok 4 BALC_MMR6 i:7286128	balc\t7286128	balc\t7286128
+b8ea0040 ok 4 SDC1_D64_MMR6 r:D7_64,r:T2,i:64	sdc1\t$f7, 64($10)	sdc1\t$f7, 64($10)
+b90a0040 ok 4 SDC1_D64_MMR6 r:D8_64,r:T2,i:64	sdc1\t$f8, 64($10)	sdc1\t$f8, 64($10)
+bcea012c ok 4 LDC1_D64_MMR6 r:D7_64,r:T2,i:300	ldc1\t$f7, 300($10)	ldc1\t$f7, 300($10)
+bd0a012c ok 4 LDC1_D64_MMR6 r:D8_64,r:T2,i:300	ldc1\t$f8, 300($10)	ldc1\t$f8, 300($10)
+c040029a ok 4 BLEZALC_MMR6 r:V0,i:1336	blezalc\t$2, 1336	blezalc\t$2, 1336
+c042029a ok 4 BGEZALC_MMR6 r:V0,i:1336	bgezalc\t$2, 1336	bgezalc\t$2, 1336
+c0830004 ok 4 BGEUC_MMR6 r:V1,r:A0,i:20	bgeuc\t$3, $4, 20	bgeuc\t$3, $4, 20
+c89f ok 2 SWSP_MMR6 r:A0,r:SP,i:124	sw\t$4, 124($sp)	sw\t$4, 124($sp)
+cc42 ok 2 BC16_MMR6 i:132	bc16\t132	bc16\t132
+d0630005 ok 4 ANDI_MMR6 r:V1,r:V1,i:5	andi\t$3, $3, 5	andi\t$3, $3, 5
+d0640005 ok 4 ANDI_MMR6 r:V1,r:A0,i:5	andi\t$3, $4, 5	andi\t$3, $4, 5
+d06404d2 ok 4 ANDI_MMR6 r:V1,r:A0,i:1234	andi\t$3, $4, 1234	andi\t$3, $4, 1234
+d4830004 ok 4 BLTC_MMR6 r:V1,r:A0,i:20	bltc\t$3, $4, 20	bltc\t$3, $4, 20
+d4c60020 ok 4 BLTZC_MMR6 r:A2,i:132	bltzc\t$6, 132	bltzc\t$6, 132
+d5800100 ok 4 BGTZC_MMR6 r:T4,i:1028	bgtzc\t$12, 1028	bgtzc\t$12, 1028
+e040029a ok 4 BGTZALC_MMR6 r:V0,i:1336	bgtzalc\t$2, 1336	bgtzalc\t$2, 1336
+e042029a ok 4 BLTZALC_MMR6 r:V0,i:1336	bltzalc\t$2, 1336	bltzalc\t$2, 1336
+e0830004 ok 4 BLTUC_MMR6 r:V1,r:A0,i:20	bltuc\t$3, $4, 20	bltuc\t$3, $4, 20
+e811 ok 2 SW16_MMR6 r:ZERO,r:S1,i:4	sw16\t$zero, 4($17)	sw16\t$zero, 4($17)
+ea11 ok 2 SW16_MMR6 r:A0,r:S1,i:4	sw16\t$4, 4($17)	sw16\t$4, 4($17)
+edff ok 2 LI16_MMR6 r:V1,i:-1	li16\t$3, -1	li16\t$3, -1
+f4400040 ok 4 BLEZC_MMR6 r:V0,i:260	blezc\t$2, 260	blezc\t$2, 260
+f4830004 ok 4 BGEC_MMR6 r:V1,r:A0,i:20	bgec\t$3, $4, 20	bgec\t$3, $4, 20
+f6100080 ok 4 BGEZC_MMR6 r:S0,i:516	bgezc\t$16, 516	bgezc\t$16, 516
+f89d0080 ok 4 SW_MMR6 r:A0,r:SP,i:128	sw\t$4, 128($sp)	sw\t$4, 128($sp)
+f8a60004 ok 4 SW_MMR6 r:A1,r:A2,i:4	sw\t$5, 4($6)	sw\t$5, 4($6)
+fc7c0100 ok 4 LW_MMR6 r:V1,r:GP,i:256	lw\t$3, 256($gp)	lw\t$3, 256($gp)
+fc7cfefc ok 4 LW_MMR6 r:V1,r:GP,i:-260	lw\t$3, -260($gp)	lw\t$3, -260($gp)
+fc7d0080 ok 4 LW_MMR6 r:V1,r:SP,i:128	lw\t$3, 128($sp)	lw\t$3, 128($sp)
+fc850006 ok 4 LW_MMR6 r:A0,r:A1,i:6	lw\t$4, 6($5)	lw\t$4, 6($5)

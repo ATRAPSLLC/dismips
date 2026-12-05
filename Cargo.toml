@@ -1,0 +1,81 @@
+[package]
+name = "dismips"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "MIPS instruction decoder generated from LLVM's MIPS description: MIPS I to V, MIPS32/MIPS64 R1 to R6, microMIPS, and the DSP, MSA, MT, VZ, EVA, CRC, GINV and Octeon extensions"
+license = "Apache-2.0"
+repository = "https://github.com/ATRAPSLLC/dismips"
+documentation = "https://docs.rs/dismips"
+readme = "README.md"
+keywords = ["mips", "disassembler", "decoder", "microMIPS", "no-std"]
+categories = ["parser-implementations", "no-std", "development-tools"]
+exclude = [
+    "tests/fixtures/",
+    "tests/samples/",
+    "fuzz/",
+    "research/",
+    "tools/",
+    "gen/",
+    "mipsgen/",
+]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[workspace]
+resolver = "3"
+# `mipsgen` turns LLVM's TableGen output into `src/generated/` and runs the
+# exhaustive sweeps. It is a development tool of this repository and is never
+# published. `fuzz/` and `tools/` are separate builds (nightly and C++).
+members = [".", "mipsgen", "tools/sweep"]
+exclude = ["fuzz"]
+
+# dismips decodes MIPS machine code in malware-analysis pipelines, where every
+# input byte is adversarial. These lints keep the decoder from panicking on
+# malformed input. The `cfg_attr(test, allow(...))` escape hatch in `src/lib.rs`
+# lets unit tests use `unwrap`, `expect` and indexing for terseness.
+[workspace.lints.rust]
+missing_docs = "deny"
+unsafe_code = "deny"
+unnameable_types = "deny"
+unused_qualifications = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+arithmetic_side_effects = "deny"
+indexing_slicing = "deny"
+missing_docs_in_private_items = "deny"
+unreachable = "deny"
+todo = "deny"
+unimplemented = "deny"
+string_slice = "deny"
+wildcard_imports = "deny"
+absolute_paths = "deny"
+wildcard_enum_match_arm = "deny"
+match_wildcard_for_single_variants = "deny"
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Derives `serde::{Serialize, Deserialize}` for the configuration and for the
+# decoded vocabulary (`Config`, `Opcode`, `Mnemonic`, `Reg`, `Operand`, ...), for
+# hosts that store decoded instructions. Opt-in so the default build has no
+# dependencies at all.
+serde = ["dep:serde"]
+
+[dependencies]
+serde = { version = "1.0.229", default-features = false, features = ["derive"], optional = true }
+
+[dev-dependencies]
+# Benchmarks of decode, iteration, operand access and formatting (benches/decode.rs).
+divan = "0.1.21"
+
+[[bench]]
+name = "decode"
+harness = false

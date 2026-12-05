@@ -1,0 +1,22 @@
+# llvm-mc -triple mips-mti-linux-gnu -mcpu mips32r2 -mattr +micromips
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+8ca80000 ok 2 BEQZ16_MM r:S1,i:80	beqz16\t$17, 80	beqz16\t$17, 80
+8ca90004 ok 2 BEQZ16_MM r:S1,i:82	beqz16\t$17, 82	beqz16\t$17, 82
+8d080000 ok 2 BEQZ16_MM r:V0,i:16	beqz16\t$2, 16	beqz16\t$2, 16
+8d090004 ok 2 BEQZ16_MM r:V0,i:18	beqz16\t$2, 18	beqz16\t$2, 18
+aca80000 ok 2 BNEZ16_MM r:S1,i:80	bnez16\t$17, 80	bnez16\t$17, 80
+aca90004 ok 2 BNEZ16_MM r:S1,i:82	bnez16\t$17, 82	bnez16\t$17, 82
+ad080000 ok 2 BNEZ16_MM r:V0,i:16	bnez16\t$2, 16	bnez16\t$2, 16
+ad090004 ok 2 BNEZ16_MM r:V0,i:18	bnez16\t$2, 18	bnez16\t$2, 18
+dca80000 fail 2 -	-
+dd080000 fail 2 -	-
+f9050000 ok 4 SW_MM r:T0,r:A1,i:0	sw\t$8, 0($5)	sw\t$8, 0($5)
+f9080000 ok 4 SW_MM r:T0,r:T0,i:0	sw\t$8, 0($8)	sw\t$8, 0($8)
+f9250004 ok 4 SW_MM r:T1,r:A1,i:4	sw\t$9, 4($5)	sw\t$9, 4($5)
+f9280004 ok 4 SW_MM r:T1,r:T0,i:4	sw\t$9, 4($8)	sw\t$9, 4($8)
+fca80000 ok 4 LW_MM r:A1,r:T0,i:0	lw\t$5, 0($8)	lw\t$5, 0($8)
+fd050000 ok 4 LW_MM r:T0,r:A1,i:0	lw\t$8, 0($5)	lw\t$8, 0($5)
+fd080000 ok 4 LW_MM r:T0,r:T0,i:0	lw\t$8, 0($8)	lw\t$8, 0($8)
+fd250004 ok 4 LW_MM r:T1,r:A1,i:4	lw\t$9, 4($5)	lw\t$9, 4($5)
+fd280004 ok 4 LW_MM r:T1,r:T0,i:4	lw\t$9, 4($8)	lw\t$9, 4($8)

@@ -1,0 +1,463 @@
+# llvm-mc -triple mips-unknown-linux -mcpu mips32r2 -mattr +msa
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+012a4005 ok 4 LSA r:T0,r:T1,r:T2,i:1	lsa\t$8, $9, $10, 1	lsa\t$8, $9, $10, 1
+012a4045 ok 4 LSA r:T0,r:T1,r:T2,i:2	lsa\t$8, $9, $10, 2	lsa\t$8, $9, $10, 2
+012a4085 ok 4 LSA r:T0,r:T1,r:T2,i:3	lsa\t$8, $9, $10, 3	lsa\t$8, $9, $10, 3
+012a40c5 ok 4 LSA r:T0,r:T1,r:T2,i:4	lsa\t$8, $9, $10, 4	lsa\t$8, $9, $10, 4
+7800b2ca ok 4 SAT_S_D r:W11,r:W22,i:0	sat_s.d\t$w11, $w22, 0	sat_s.d\t$w11, $w22, 0
+78017e51 ok 4 SUBS_S_B r:W25,r:W15,r:W1	subs_s.b\t$w25, $w15, $w1	subs_s.b\t$w25, $w15, $w1
+7801a649 ok 4 SLLI_D r:W25,r:W20,i:1	slli.d\t$w25, $w20, 1	slli.d\t$w25, $w20, 1
+78044e90 ok 4 ADD_A_B r:W26,r:W9,r:W4	add_a.b\t$w26, $w9, $w4	add_a.b\t$w26, $w9, $w4
+7804e819 ok 4 SLDI_B r:W0,r:W0,r:W29,i:4	sldi.b\t$w0, $w29[4]	sldi.b\t$w0, $w29[4]
+780580d5 ok 4 VSHF_B r:W3,r:W3,r:W16,r:W5	vshf.b\t$w3, $w16, $w5	vshf.b\t$w3, $w16, $w5
+780cb954 ok 4 SLD_B r:W5,r:W5,r:W23,r:T4	sld.b\t$w5, $w23[$12]	sld.b\t$w5, $w23[$12]
+780d1d12 ok 4 MULV_B r:W20,r:W3,r:W13	mulv.b\t$w20, $w3, $w13	mulv.b\t$w20, $w3, $w13
+781100cd ok 4 SLL_B r:W3,r:W0,r:W17	sll.b\t$w3, $w0, $w17	sll.b\t$w3, $w0, $w17
+7812ffcf ok 4 CEQ_B r:W31,r:W31,r:W18	ceq.b\t$w31, $w31, $w18	ceq.b\t$w31, $w31, $w18
+7815a60e ok 4 ADDV_B r:W24,r:W20,r:W21	addv.b\t$w24, $w20, $w21	addv.b\t$w24, $w20, $w21
+78195b9a ok 4 FCAF_W r:W14,r:W11,r:W25	fcaf.w\t$w14, $w11, $w25	fcaf.w\t$w14, $w11, $w25
+781c9f1b ok 4 FADD_W r:W28,r:W19,r:W28	fadd.w\t$w28, $w19, $w28	fadd.w\t$w28, $w19, $w28
+78208a19 ok 4 SLDI_H r:W8,r:W8,r:W17,i:0	sldi.h\t$w8, $w17[0]	sldi.h\t$w8, $w17[0]
+7823b854 ok 4 SLD_H r:W1,r:W1,r:W23,r:V1	sld.h\t$w1, $w23[$3]	sld.h\t$w1, $w23[$3]
+7823dc4d ok 4 SLL_H r:W17,r:W27,r:W3	sll.h\t$w17, $w27, $w3	sll.h\t$w17, $w27, $w3
+78289d15 ok 4 VSHF_H r:W20,r:W20,r:W19,r:W8	vshf.h\t$w20, $w19, $w8	vshf.h\t$w20, $w19, $w8
+7829da8f ok 4 CEQ_H r:W10,r:W27,r:W9	ceq.h\t$w10, $w27, $w9	ceq.h\t$w10, $w27, $w9
+782ed6d2 ok 4 MULV_H r:W27,r:W26,r:W14	mulv.h\t$w27, $w26, $w14	mulv.h\t$w27, $w26, $w14
+7832dd19 ok 4 SLDI_W r:W20,r:W20,r:W27,i:2	sldi.w\t$w20, $w27[2]	sldi.w\t$w20, $w27[2]
+7833085a ok 4 FCAF_D r:W1,r:W1,r:W19	fcaf.d\t$w1, $w1, $w19	fcaf.d\t$w1, $w1, $w19
+7836cf11 ok 4 SUBS_S_H r:W28,r:W25,r:W22	subs_s.h\t$w28, $w25, $w22	subs_s.h\t$w28, $w25, $w22
+78386119 ok 4 SLDI_D r:W4,r:W4,r:W12,i:0	sldi.d\t$w4, $w12[0]	sldi.d\t$w4, $w12[0]
+7839b5d3 ok 4 DOTP_S_H r:W23,r:W22,r:W25	dotp_s.h\t$w23, $w22, $w25	dotp_s.h\t$w23, $w22, $w25
+783b690e ok 4 ADDV_H r:W4,r:W13,r:W27	addv.h\t$w4, $w13, $w27	addv.h\t$w4, $w13, $w27
+783d135b ok 4 FADD_D r:W13,r:W2,r:W29	fadd.d\t$w13, $w2, $w29	fadd.d\t$w13, $w2, $w29
+783e0819 ok 4 CTCMSA r:MSAIR,r:AT	ctcmsa\t$0, $1	ctcmsa\t$0, $1
+783e1059 ok 4 CTCMSA r:MSACSR,r:V0	ctcmsa\t$1, $2	ctcmsa\t$1, $2
+783e1899 ok 4 CTCMSA r:MSAAccess,r:V1	ctcmsa\t$2, $3	ctcmsa\t$2, $3
+783e20d9 ok 4 CTCMSA r:MSASave,r:A0	ctcmsa\t$3, $4	ctcmsa\t$3, $4
+783e2919 ok 4 CTCMSA r:MSAModify,r:A1	ctcmsa\t$4, $5	ctcmsa\t$4, $5
+783e3159 ok 4 CTCMSA r:MSARequest,r:A2	ctcmsa\t$5, $6	ctcmsa\t$5, $6
+783e3999 ok 4 CTCMSA r:MSAMap,r:A3	ctcmsa\t$6, $7	ctcmsa\t$6, $7
+783e41d9 ok 4 CTCMSA r:MSAUnmap,r:T0	ctcmsa\t$7, $8	ctcmsa\t$7, $8
+783fddd0 ok 4 ADD_A_H r:W23,r:W27,r:W31	add_a.h\t$w23, $w27, $w31	add_a.h\t$w23, $w27, $w31
+7840ecca ok 4 SAT_S_W r:W19,r:W29,i:0	sat_s.w\t$w19, $w29, 0	sat_s.w\t$w19, $w29, 0
+7841d7db ok 4 FSUB_W r:W31,r:W26,r:W1	fsub.w\t$w31, $w26, $w1	fsub.w\t$w31, $w26, $w1
+78421e59 ok 4 SPLATI_B r:W25,r:W3,i:2	splati.b\t$w25, $w3[2]	splati.b\t$w25, $w3[2]
+7843ea92 ok 4 MULV_W r:W10,r:W29,r:W3	mulv.w\t$w10, $w29, $w3	mulv.w\t$w10, $w29, $w3
+7844eac9 ok 4 SLLI_W r:W11,r:W29,i:4	slli.w\t$w11, $w29, 4	slli.w\t$w11, $w29, 4
+78457513 ok 4 DOTP_S_W r:W20,r:W14,r:W5	dotp_s.w\t$w20, $w14, $w5	dotp_s.w\t$w20, $w14, $w5
+78463c0d ok 4 SLL_W r:W16,r:W7,r:W6	sll.w\t$w16, $w7, $w6	sll.w\t$w16, $w7, $w6
+7848a11a ok 4 FCUN_W r:W4,r:W20,r:W8	fcun.w\t$w4, $w20, $w8	fcun.w\t$w4, $w20, $w8
+78494514 ok 4 SLD_W r:W20,r:W20,r:W8,r:T1	sld.w\t$w20, $w8[$9]	sld.w\t$w20, $w8[$9]
+784e2a4f ok 4 CEQ_W r:W9,r:W5,r:W14	ceq.w\t$w9, $w5, $w14	ceq.w\t$w9, $w5, $w14
+784e5cce ok 4 ADDV_W r:W19,r:W11,r:W14	addv.w\t$w19, $w11, $w14	addv.w\t$w19, $w11, $w14
+78556291 ok 4 SUBS_S_W r:W10,r:W12,r:W21	subs_s.w\t$w10, $w12, $w21	subs_s.w\t$w10, $w12, $w21
+785632d0 ok 4 ADD_A_W r:W11,r:W6,r:W22	add_a.w\t$w11, $w6, $w22	add_a.w\t$w11, $w6, $w22
+7859929c ok 4 FCOR_W r:W10,r:W18,r:W25	fcor.w\t$w10, $w18, $w25	fcor.w\t$w10, $w18, $w25
+7859f415 ok 4 VSHF_W r:W16,r:W16,r:W30,r:W25	vshf.w\t$w16, $w30, $w25	vshf.w\t$w16, $w30, $w25
+78605190 ok 4 ADD_A_D r:W6,r:W10,r:W0	add_a.d\t$w6, $w10, $w0	add_a.d\t$w6, $w10, $w0
+7860894f ok 4 CEQ_D r:W5,r:W17,r:W0	ceq.d\t$w5, $w17, $w0	ceq.d\t$w5, $w17, $w0
+78609cca ok 4 SAT_S_H r:W19,r:W19,i:0	sat_s.h\t$w19, $w19, 0	sat_s.h\t$w19, $w19, 0
+78619249 ok 4 SLLI_H r:W9,r:W18,i:1	slli.h\t$w9, $w18, 1	slli.h\t$w9, $w18, 1
+7861e619 ok 4 SPLATI_H r:W24,r:W28,i:1	splati.h\t$w24, $w28[1]	splati.h\t$w24, $w28[1]
+78635f5a ok 4 FCUN_D r:W29,r:W11,r:W3	fcun.d\t$w29, $w11, $w3	fcun.d\t$w29, $w11, $w3
+786bcc5c ok 4 FCOR_D r:W17,r:W25,r:W11	fcor.d\t$w17, $w25, $w11	fcor.d\t$w17, $w25, $w11
+786f5cd5 ok 4 VSHF_D r:W19,r:W19,r:W11,r:W15	vshf.d\t$w19, $w11, $w15	vshf.d\t$w19, $w11, $w15
+78709359 ok 4 SPLATI_W r:W13,r:W18,i:0	splati.w\t$w13, $w18[0]	splati.w\t$w13, $w18[0]
+787155c9 ok 4 SLLI_B r:W23,r:W10,i:1	slli.b\t$w23, $w10, 1	slli.b\t$w23, $w10, 1
+7872a111 ok 4 SUBS_S_D r:W4,r:W20,r:W18	subs_s.d\t$w4, $w20, $w18	subs_s.d\t$w4, $w20, $w18
+7872ffca ok 4 SAT_S_B r:W31,r:W31,i:2	sat_s.b\t$w31, $w31, 2	sat_s.b\t$w31, $w31, 2
+78761453 ok 4 DOTP_S_D r:W17,r:W2,r:W22	dotp_s.d\t$w17, $w2, $w22	dotp_s.d\t$w17, $w2, $w22
+78780f19 ok 4 SPLATI_D r:W28,r:W1,i:0	splati.d\t$w28, $w1[0]	splati.d\t$w28, $w1[0]
+787a024d ok 4 SLL_D r:W9,r:W0,r:W26	sll.d\t$w9, $w0, $w26	sll.d\t$w9, $w0, $w26
+787b8cdb ok 4 FSUB_D r:W19,r:W17,r:W27	fsub.d\t$w19, $w17, $w27	fsub.d\t$w19, $w17, $w27
+787d99d2 ok 4 MULV_D r:W7,r:W19,r:W29	mulv.d\t$w7, $w19, $w29	mulv.d\t$w7, $w19, $w29
+787e0059 ok 4 CFCMSA r:AT,r:MSAIR	cfcmsa\t$1, $0	cfcmsa\t$1, $0
+787e0899 ok 4 CFCMSA r:V0,r:MSACSR	cfcmsa\t$2, $1	cfcmsa\t$2, $1
+787e10d9 ok 4 CFCMSA r:V1,r:MSAAccess	cfcmsa\t$3, $2	cfcmsa\t$3, $2
+787e1919 ok 4 CFCMSA r:A0,r:MSASave	cfcmsa\t$4, $3	cfcmsa\t$4, $3
+787e2159 ok 4 CFCMSA r:A1,r:MSAModify	cfcmsa\t$5, $4	cfcmsa\t$5, $4
+787e2999 ok 4 CFCMSA r:A2,r:MSARequest	cfcmsa\t$6, $5	cfcmsa\t$6, $5
+787e31d9 ok 4 CFCMSA r:A3,r:MSAMap	cfcmsa\t$7, $6	cfcmsa\t$7, $6
+787e3a19 ok 4 CFCMSA r:T0,r:MSAUnmap	cfcmsa\t$8, $7	cfcmsa\t$8, $7
+787eb9d4 ok 4 SLD_D r:W7,r:W7,r:W23,r:FP	sld.d\t$w7, $w23[$fp]	sld.d\t$w7, $w23[$fp]
+787fa88e ok 4 ADDV_D r:W2,r:W21,r:W31	addv.d\t$w2, $w21, $w31	addv.d\t$w2, $w21, $w31
+78810f14 ok 4 SPLAT_B r:W28,r:W1,r:AT	splat.b\t$w28, $w1[$1]	splat.b\t$w28, $w1[$1]
+78824359 ok 4 COPY_S_B r:T5,r:W8,i:2	copy_s.b\t$13, $w8[2]	copy_s.b\t$13, $w8[2]
+7883cd09 ok 4 SRAI_D r:W20,r:W25,i:3	srai.d\t$w20, $w25, 3	srai.d\t$w20, $w25, 3
+7885874a ok 4 SAT_U_D r:W29,r:W16,i:5	sat_u.d\t$w29, $w16, 5	sat_u.d\t$w29, $w16, 5
+788f78db ok 4 FMUL_W r:W3,r:W15,r:W15	fmul.w\t$w3, $w15, $w15	fmul.w\t$w3, $w15, $w15
+7890b85a ok 4 FCEQ_W r:W1,r:W23,r:W16	fceq.w\t$w1, $w23, $w16	fceq.w\t$w1, $w23, $w16
+7891270d ok 4 SRA_B r:W28,r:W4,r:W17	sra.b\t$w28, $w4, $w17	sra.b\t$w28, $w4, $w17
+789294d5 ok 4 SRAR_B r:W19,r:W18,r:W18	srar.b\t$w19, $w18, $w18	srar.b\t$w19, $w18, $w18
+7893698e ok 4 SUBV_B r:W6,r:W13,r:W19	subv.b\t$w6, $w13, $w19	subv.b\t$w6, $w13, $w19
+7893935c ok 4 FCUNE_W r:W13,r:W18,r:W19	fcune.w\t$w13, $w18, $w19	fcune.w\t$w13, $w18, $w19
+7893c4d0 ok 4 ADDS_A_B r:W19,r:W24,r:W19	adds_a.b\t$w19, $w24, $w19	adds_a.b\t$w19, $w24, $w19
+78993551 ok 4 SUBS_U_B r:W21,r:W6,r:W25	subs_u.b\t$w21, $w6, $w25	subs_u.b\t$w21, $w6, $w25
+789dfc52 ok 4 MADDV_B r:W17,r:W17,r:W31,r:W29	maddv.b\t$w17, $w31, $w29	maddv.b\t$w17, $w31, $w29
+78a0c859 ok 4 COPY_S_H r:AT,r:W25,i:0	copy_s.h\t$1, $w25[0]	copy_s.h\t$1, $w25[0]
+78a34b4d ok 4 SRA_H r:W13,r:W9,r:W3	sra.h\t$w13, $w9, $w3	sra.h\t$w13, $w9, $w3
+78a43650 ok 4 ADDS_A_H r:W25,r:W6,r:W4	adds_a.h\t$w25, $w6, $w4	adds_a.h\t$w25, $w6, $w4
+78a61353 ok 4 DOTP_U_H r:W13,r:W2,r:W6	dotp_u.h\t$w13, $w2, $w6	dotp_u.h\t$w13, $w2, $w6
+78a750d1 ok 4 SUBS_U_H r:W3,r:W10,r:W7	subs_u.h\t$w3, $w10, $w7	subs_u.h\t$w3, $w10, $w7
+78a8b9d5 ok 4 SRAR_H r:W7,r:W23,r:W8	srar.h\t$w7, $w23, $w8	srar.h\t$w7, $w23, $w8
+78a9c1d2 ok 4 MADDV_H r:W7,r:W7,r:W24,r:W9	maddv.h\t$w7, $w24, $w9	maddv.h\t$w7, $w24, $w9
+78aaf25b ok 4 FMUL_D r:W9,r:W30,r:W10	fmul.d\t$w9, $w30, $w10	fmul.d\t$w9, $w30, $w10
+78ab5894 ok 4 SPLAT_H r:W2,r:W11,r:T3	splat.h\t$w2, $w11[$11]	splat.h\t$w2, $w11[$11]
+78acc90e ok 4 SUBV_H r:W4,r:W25,r:W12	subv.h\t$w4, $w25, $w12	subv.h\t$w4, $w25, $w12
+78b0401a ok 4 FCEQ_D r:W0,r:W8,r:W16	fceq.d\t$w0, $w8, $w16	fceq.d\t$w0, $w8, $w16
+78b12d99 ok 4 COPY_S_W r:S6,r:W5,i:1	copy_s.w\t$22, $w5[1]	copy_s.w\t$22, $w5[1]
+78b5d41c ok 4 FCUNE_D r:W16,r:W26,r:W21	fcune.d\t$w16, $w26, $w21	fcune.d\t$w16, $w26, $w21
+78bec5d9 ok 4 MOVE_V r:W23,r:W24	move.v\t$w23, $w24	move.v\t$w23, $w24
+78c06fca ok 4 SAT_U_W r:W31,r:W13,i:0	sat_u.w\t$w31, $w13, 0	sat_u.w\t$w31, $w13, 0
+78c1d1c9 ok 4 SRAI_W r:W7,r:W26,i:1	srai.w\t$w7, $w26, 1	srai.w\t$w7, $w26, 1
+78c26055 ok 4 SRAR_W r:W1,r:W12,r:W2	srar.w\t$w1, $w12, $w2	srar.w\t$w1, $w12, $w2
+78c2c35b ok 4 FDIV_W r:W13,r:W24,r:W2	fdiv.w\t$w13, $w24, $w2	fdiv.w\t$w13, $w24, $w2
+78c4a599 ok 4 COPY_U_B r:S6,r:W20,i:4	copy_u.b\t$22, $w20[4]	copy_u.b\t$22, $w20[4]
+78ca7a51 ok 4 SUBS_U_W r:W9,r:W15,r:W10	subs_u.w\t$w9, $w15, $w10	subs_u.w\t$w9, $w15, $w10
+78cb0594 ok 4 SPLAT_W r:W22,r:W0,r:T3	splat.w\t$w22, $w0[$11]	splat.w\t$w22, $w0[$11]
+78cbdece ok 4 SUBV_W r:W27,r:W27,r:W11	subv.w\t$w27, $w27, $w11	subv.w\t$w27, $w27, $w11
+78d3aecd ok 4 SRA_W r:W27,r:W21,r:W19	sra.w\t$w27, $w21, $w19	sra.w\t$w27, $w21, $w19
+78d4b592 ok 4 MADDV_W r:W22,r:W22,r:W22,r:W20	maddv.w\t$w22, $w22, $w20	maddv.w\t$w22, $w22, $w20
+78d5139a ok 4 FCUEQ_W r:W14,r:W2,r:W21	fcueq.w\t$w14, $w2, $w21	fcueq.w\t$w14, $w2, $w21
+78d5b3d3 ok 4 DOTP_U_W r:W15,r:W22,r:W21	dotp_u.w\t$w15, $w22, $w21	dotp_u.w\t$w15, $w22, $w21
+78d7909c ok 4 FCNE_W r:W2,r:W18,r:W23	fcne.w\t$w2, $w18, $w23	fcne.w\t$w2, $w18, $w23
+78db8e50 ok 4 ADDS_A_W r:W25,r:W17,r:W27	adds_a.w\t$w25, $w17, $w27	adds_a.w\t$w25, $w17, $w27
+78e02519 ok 4 COPY_U_H r:S4,r:W4,i:0	copy_u.h\t$20, $w4[0]	copy_u.h\t$20, $w4[0]
+78e03049 ok 4 SRAI_H r:W1,r:W6,i:0	srai.h\t$w1, $w6, 0	srai.h\t$w1, $w6, 0
+78e20014 ok 4 SPLAT_D r:W0,r:W0,r:V0	splat.d\t$w0, $w0[$2]	splat.d\t$w0, $w0[$2]
+78e4c78a ok 4 SAT_U_H r:W30,r:W24,i:4	sat_u.h\t$w30, $w24, 4	sat_u.h\t$w30, $w24, 4
+78e71f5a ok 4 FCUEQ_D r:W29,r:W3,r:W7	fcueq.d\t$w29, $w3, $w7	fcueq.d\t$w29, $w3, $w7
+78ea99d1 ok 4 SUBS_U_D r:W7,r:W19,r:W10	subs_u.d\t$w7, $w19, $w10	subs_u.d\t$w7, $w19, $w10
+78eac24e ok 4 SUBV_D r:W9,r:W24,r:W10	subv.d\t$w9, $w24, $w10	subv.d\t$w9, $w24, $w10
+78ee3d55 ok 4 SRAR_D r:W21,r:W7,r:W14	srar.d\t$w21, $w7, $w14	srar.d\t$w21, $w7, $w14
+78efa39c ok 4 FCNE_D r:W14,r:W20,r:W15	fcne.d\t$w14, $w20, $w15	fcne.d\t$w14, $w20, $w15
+78f1ee09 ok 4 SRAI_B r:W24,r:W29,i:1	srai.b\t$w24, $w29, 1	srai.b\t$w24, $w29, 1
+78f3684a ok 4 SAT_U_B r:W1,r:W13,i:3	sat_u.b\t$w1, $w13, 3	sat_u.b\t$w1, $w13, 3
+78f4d792 ok 4 MADDV_D r:W30,r:W30,r:W26,r:W20	maddv.d\t$w30, $w26, $w20	maddv.d\t$w30, $w26, $w20
+78f7478d ok 4 SRA_D r:W30,r:W8,r:W23	sra.d\t$w30, $w8, $w23	sra.d\t$w30, $w8, $w23
+78f924db ok 4 FDIV_D r:W19,r:W4,r:W25	fdiv.d\t$w19, $w4, $w25	fdiv.d\t$w19, $w4, $w25
+78fa8113 ok 4 DOTP_U_D r:W4,r:W16,r:W26	dotp_u.d\t$w4, $w16, $w26	dotp_u.d\t$w4, $w16, $w26
+78fa93d0 ok 4 ADDS_A_D r:W15,r:W18,r:W26	adds_a.d\t$w15, $w18, $w26	adds_a.d\t$w15, $w18, $w26
+7903edd9 ok 4 INSERT_B r:W23,r:W23,r:SP,i:3	insert.b\t$w23[3], $sp	insert.b\t$w23[3], $sp
+7905cd4a ok 4 SRARI_D r:W21,r:W25,i:5	srari.d\t$w21, $w25, 5	srari.d\t$w21, $w25, 5
+7905d6c9 ok 4 SRLI_D r:W27,r:W26,i:5	srli.d\t$w27, $w26, 5	srli.d\t$w27, $w26, 5
+7907d954 ok 4 PCKEV_B r:W5,r:W27,r:W7	pckev.b\t$w5, $w27, $w7	pckev.b\t$w5, $w27, $w7
+7908471a ok 4 FCLT_W r:W28,r:W8,r:W8	fclt.w\t$w28, $w8, $w8	fclt.w\t$w28, $w8, $w8
+790babd5 ok 4 SRLR_B r:W15,r:W21,r:W11	srlr.b\t$w15, $w21, $w11	srlr.b\t$w15, $w21, $w11
+790c2b92 ok 4 MSUBV_B r:W14,r:W14,r:W5,r:W12	msubv.b\t$w14, $w5, $w12	msubv.b\t$w14, $w5, $w12
+790c3991 ok 4 SUBSUS_U_B r:W6,r:W7,r:W12	subsus_u.b\t$w6, $w7, $w12	subsus_u.b\t$w6, $w7, $w12
+79130a8e ok 4 MAX_S_B r:W10,r:W1,r:W19	max_s.b\t$w10, $w1, $w19	max_s.b\t$w10, $w1, $w19
+79131b0d ok 4 SRL_B r:W12,r:W3,r:W19	srl.b\t$w12, $w3, $w19	srl.b\t$w12, $w3, $w19
+79135f50 ok 4 ADDS_S_B r:W29,r:W11,r:W19	adds_s.b\t$w29, $w11, $w19	adds_s.b\t$w29, $w11, $w19
+7915164f ok 4 CLT_S_B r:W25,r:W2,r:W21	clt_s.b\t$w25, $w2, $w21	clt_s.b\t$w25, $w2, $w21
+7917375b ok 4 FMADD_W r:W29,r:W29,r:W6,r:W23	fmadd.w\t$w29, $w6, $w23	fmadd.w\t$w29, $w6, $w23
+791e819c ok 4 MUL_Q_H r:W6,r:W16,r:W30	mul_q.h\t$w6, $w16, $w30	mul_q.h\t$w6, $w16, $w30
+79222d19 ok 4 INSERT_H r:W20,r:W20,r:A1,i:2	insert.h\t$w20[2], $5	insert.h\t$w20[2], $5
+79240c1c ok 4 MUL_Q_W r:W16,r:W1,r:W4	mul_q.w\t$w16, $w1, $w4	mul_q.w\t$w16, $w1, $w4
+7929988f ok 4 CLT_S_H r:W2,r:W19,r:W9	clt_s.h\t$w2, $w19, $w9	clt_s.h\t$w2, $w19, $w9
+792bcf9a ok 4 FCLT_D r:W30,r:W25,r:W11	fclt.d\t$w30, $w25, $w11	fclt.d\t$w30, $w25, $w11
+7931ebce ok 4 MAX_S_H r:W15,r:W29,r:W17	max_s.h\t$w15, $w29, $w17	max_s.h\t$w15, $w29, $w17
+79327a19 ok 4 INSERT_W r:W8,r:W8,r:T7,i:2	insert.w\t$w8[2], $15	insert.w\t$w8[2], $15
+79336d55 ok 4 SRLR_H r:W21,r:W13,r:W19	srlr.h\t$w21, $w13, $w19	srlr.h\t$w21, $w13, $w19
+7933e991 ok 4 SUBSUS_U_H r:W6,r:W29,r:W19	subsus_u.h\t$w6, $w29, $w19	subsus_u.h\t$w6, $w29, $w19
+7934fdcd ok 4 SRL_H r:W23,r:W31,r:W20	srl.h\t$w23, $w31, $w20	srl.h\t$w23, $w31, $w20
+7935e2db ok 4 FMADD_D r:W11,r:W11,r:W28,r:W21	fmadd.d\t$w11, $w28, $w21	fmadd.d\t$w11, $w28, $w21
+7936e053 ok 4 DPADD_S_H r:W1,r:W1,r:W28,r:W22	dpadd_s.h\t$w1, $w28, $w22	dpadd_s.h\t$w1, $w28, $w22
+793ab950 ok 4 ADDS_S_H r:W5,r:W23,r:W26	adds_s.h\t$w5, $w23, $w26	adds_s.h\t$w5, $w23, $w26
+793b2054 ok 4 PCKEV_H r:W1,r:W4,r:W27	pckev.h\t$w1, $w4, $w27	pckev.h\t$w1, $w4, $w27
+793e3992 ok 4 MSUBV_H r:W6,r:W6,r:W7,r:W30	msubv.h\t$w6, $w7, $w30	msubv.h\t$w6, $w7, $w30
+7940a794 ok 4 PCKEV_W r:W30,r:W20,r:W0	pckev.w\t$w30, $w20, $w0	pckev.w\t$w30, $w20, $w0
+7940cc5b ok 4 FMSUB_W r:W17,r:W17,r:W25,r:W0	fmsub.w\t$w17, $w25, $w0	fmsub.w\t$w17, $w25, $w0
+79434e59 ok 4 INSVE_B r:W25,r:W25,i:3,r:W9,i:0	insve.b\t$w25[3], $w9[0]	insve.b\t$w25[3], $w9[0]
+7943f195 ok 4 SRLR_W r:W6,r:W30,r:W3	srlr.w\t$w6, $w30, $w3	srlr.w\t$w6, $w30, $w3
+79444949 ok 4 SRLI_W r:W5,r:W9,i:4	srli.w\t$w5, $w9, 4	srli.w\t$w5, $w9, 4
+79455c4a ok 4 SRARI_W r:W17,r:W11,i:5	srari.w\t$w17, $w11, 5	srari.w\t$w17, $w11, 5
+794779d1 ok 4 SUBSUS_U_W r:W7,r:W15,r:W7	subsus_u.w\t$w7, $w15, $w7	subsus_u.w\t$w7, $w15, $w7
+7949c99a ok 4 FCULT_W r:W6,r:W25,r:W9	fcult.w\t$w6, $w25, $w9	fcult.w\t$w6, $w25, $w9
+794aa41c ok 4 MADD_Q_H r:W16,r:W16,r:W20,r:W10	madd_q.h\t$w16, $w20, $w10	madd_q.h\t$w16, $w20, $w10
+794bdc8d ok 4 SRL_W r:W18,r:W27,r:W11	srl.w\t$w18, $w27, $w11	srl.w\t$w18, $w27, $w11
+794c0a93 ok 4 DPADD_S_W r:W10,r:W10,r:W1,r:W12	dpadd_s.w\t$w10, $w1, $w12	dpadd_s.w\t$w10, $w1, $w12
+794d7410 ok 4 ADDS_S_W r:W16,r:W14,r:W13	adds_s.w\t$w16, $w14, $w13	adds_s.w\t$w16, $w14, $w13
+794eebce ok 4 MAX_S_W r:W15,r:W29,r:W14	max_s.w\t$w15, $w29, $w14	max_s.w\t$w15, $w29, $w14
+795045cf ok 4 CLT_S_W r:W23,r:W8,r:W16	clt_s.w\t$w23, $w8, $w16	clt_s.w\t$w23, $w8, $w16
+79551352 ok 4 MSUBV_W r:W13,r:W13,r:W2,r:W21	msubv.w\t$w13, $w2, $w21	msubv.w\t$w13, $w2, $w21
+79621619 ok 4 INSVE_H r:W24,r:W24,i:2,r:W2,i:0	insve.h\t$w24[2], $w2[0]	insve.h\t$w24[2], $w2[0]
+7962ffc9 ok 4 SRLI_H r:W31,r:W31,i:2	srli.h\t$w31, $w31, 2	srli.h\t$w31, $w31, 2
+7963c64e ok 4 MAX_S_D r:W25,r:W24,r:W3	max_s.d\t$w25, $w24, $w3	max_s.d\t$w25, $w24, $w3
+796431ca ok 4 SRARI_H r:W7,r:W6,i:4	srari.h\t$w7, $w6, 4	srari.h\t$w7, $w6, 4
+7969171c ok 4 MADD_Q_W r:W28,r:W28,r:W2,r:W9	madd_q.w\t$w28, $w2, $w9	madd_q.w\t$w28, $w2, $w9
+796cf1cf ok 4 CLT_S_D r:W7,r:W30,r:W12	clt_s.d\t$w7, $w30, $w12	clt_s.d\t$w7, $w30, $w12
+796e1055 ok 4 SRLR_D r:W1,r:W2,r:W14	srlr.d\t$w1, $w2, $w14	srlr.d\t$w1, $w2, $w14
+796f0994 ok 4 PCKEV_D r:W6,r:W1,r:W15	pckev.d\t$w6, $w1, $w15	pckev.d\t$w6, $w1, $w15
+796f1a51 ok 4 SUBSUS_U_D r:W9,r:W3,r:W15	subsus_u.d\t$w9, $w3, $w15	subsus_u.d\t$w9, $w3, $w15
+7970921b ok 4 FMSUB_D r:W8,r:W8,r:W18,r:W16	fmsub.d\t$w8, $w18, $w16	fmsub.d\t$w8, $w18, $w16
+7970c94a ok 4 SRARI_B r:W5,r:W25,i:0	srari.b\t$w5, $w25, 0	srari.b\t$w5, $w25, 0
+797146da ok 4 FCULT_D r:W27,r:W8,r:W17	fcult.d\t$w27, $w8, $w17	fcult.d\t$w27, $w8, $w17
+79720089 ok 4 SRLI_B r:W2,r:W0,i:2	srli.b\t$w2, $w0, 2	srli.b\t$w2, $w0, 2
+79726819 ok 4 INSVE_W r:W0,r:W0,i:2,r:W13,i:0	insve.w\t$w0[2], $w13[0]	insve.w\t$w0[2], $w13[0]
+797890d9 ok 4 INSVE_D r:W3,r:W3,i:0,r:W18,i:0	insve.d\t$w3[0], $w18[0]	insve.d\t$w3[0], $w18[0]
+797a60cd ok 4 SRL_D r:W3,r:W12,r:W26	srl.d\t$w3, $w12, $w26	srl.d\t$w3, $w12, $w26
+797b7412 ok 4 MSUBV_D r:W16,r:W16,r:W14,r:W27	msubv.d\t$w16, $w14, $w27	msubv.d\t$w16, $w14, $w27
+797ba8d3 ok 4 DPADD_S_D r:W3,r:W3,r:W21,r:W27	dpadd_s.d\t$w3, $w21, $w27	dpadd_s.d\t$w3, $w21, $w27
+797c7090 ok 4 ADDS_S_D r:W2,r:W14,r:W28	adds_s.d\t$w2, $w14, $w28	adds_s.d\t$w2, $w14, $w28
+79805a49 ok 4 BCLRI_D r:W9,r:W11,i:0	bclri.d\t$w9, $w11, 0	bclri.d\t$w9, $w11, 0
+7985c30e ok 4 MAX_U_B r:W12,r:W24,r:W5	max_u.b\t$w12, $w24, $w5	max_u.b\t$w12, $w24, $w5
+7986560a ok 4 SRLRI_D r:W24,r:W10,i:6	srlri.d\t$w24, $w10, 6	srlri.d\t$w24, $w10, 6
+798ad61c ok 4 MSUB_Q_H r:W24,r:W24,r:W26,r:W10	msub_q.h\t$w24, $w26, $w10	msub_q.h\t$w24, $w26, $w10
+798df88f ok 4 CLT_U_B r:W2,r:W31,r:W13	clt_u.b\t$w2, $w31, $w13	clt_u.b\t$w2, $w31, $w13
+798e88d0 ok 4 ADDS_U_B r:W3,r:W17,r:W14	adds_u.b\t$w3, $w17, $w14	adds_u.b\t$w3, $w17, $w14
+79984c1a ok 4 FCLE_W r:W16,r:W9,r:W24	fcle.w\t$w16, $w9, $w24	fcle.w\t$w16, $w9, $w24
+799d788d ok 4 BCLR_B r:W2,r:W15,r:W29	bclr.b\t$w2, $w15, $w29	bclr.b\t$w2, $w15, $w29
+799ee494 ok 4 PCKOD_B r:W18,r:W28,r:W30	pckod.b\t$w18, $w28, $w30	pckod.b\t$w18, $w28, $w30
+799f1d91 ok 4 SUBSUU_S_B r:W22,r:W3,r:W31	subsuu_s.b\t$w22, $w3, $w31	subsuu_s.b\t$w22, $w3, $w31
+79a176da ok 4 FCLE_D r:W27,r:W14,r:W1	fcle.d\t$w27, $w14, $w1	fcle.d\t$w27, $w14, $w1
+79a4f290 ok 4 ADDS_U_H r:W10,r:W30,r:W4	adds_u.h\t$w10, $w30, $w4	adds_u.h\t$w10, $w30, $w4
+79a7314e ok 4 MAX_U_H r:W5,r:W6,r:W7	max_u.h\t$w5, $w6, $w7	max_u.h\t$w5, $w6, $w7
+79a82e94 ok 4 PCKOD_H r:W26,r:W5,r:W8	pckod.h\t$w26, $w5, $w8	pckod.h\t$w26, $w5, $w8
+79b42c53 ok 4 DPADD_U_H r:W17,r:W17,r:W5,r:W20	dpadd_u.h\t$w17, $w5, $w20	dpadd_u.h\t$w17, $w5, $w20
+79b6bcd1 ok 4 SUBSUU_S_H r:W19,r:W23,r:W22	subsuu_s.h\t$w19, $w23, $w22	subsuu_s.h\t$w19, $w23, $w22
+79b7fc0f ok 4 CLT_U_H r:W16,r:W31,r:W23	clt_u.h\t$w16, $w31, $w23	clt_u.h\t$w16, $w31, $w23
+79bcac0d ok 4 BCLR_H r:W16,r:W21,r:W28	bclr.h\t$w16, $w21, $w28	bclr.h\t$w16, $w21, $w28
+79bcf35c ok 4 MSUB_Q_W r:W13,r:W13,r:W30,r:W28	msub_q.w\t$w13, $w30, $w28	msub_q.w\t$w13, $w30, $w28
+79c22254 ok 4 PCKOD_W r:W9,r:W4,r:W2	pckod.w\t$w9, $w4, $w2	pckod.w\t$w9, $w4, $w2
+79c2b2ca ok 4 SRLRI_W r:W11,r:W22,i:2	srlri.w\t$w11, $w22, 2	srlri.w\t$w11, $w22, 2
+79c3045b ok 4 FEXP2_W r:W17,r:W0,r:W3	fexp2.w\t$w17, $w0, $w3	fexp2.w\t$w17, $w0, $w3
+79c32c5a ok 4 FCULE_W r:W17,r:W5,r:W3	fcule.w\t$w17, $w5, $w3	fcule.w\t$w17, $w5, $w3
+79c3f5c9 ok 4 BCLRI_W r:W23,r:W30,i:3	bclri.w\t$w23, $w30, 3	bclri.w\t$w23, $w30, 3
+79c7240e ok 4 MAX_U_W r:W16,r:W4,r:W7	max_u.w\t$w16, $w4, $w7	max_u.w\t$w16, $w4, $w7
+79c914cd ok 4 BCLR_W r:W19,r:W2,r:W9	bclr.w\t$w19, $w2, $w9	bclr.w\t$w19, $w2, $w9
+79c9c0cf ok 4 CLT_U_W r:W3,r:W24,r:W9	clt_u.w\t$w3, $w24, $w9	clt_u.w\t$w3, $w24, $w9
+79cd5251 ok 4 SUBSUU_S_W r:W9,r:W10,r:W13	subsuu_s.w\t$w9, $w10, $w13	subsuu_s.w\t$w9, $w10, $w13
+79d04613 ok 4 DPADD_U_W r:W24,r:W24,r:W8,r:W16	dpadd_u.w\t$w24, $w8, $w16	dpadd_u.w\t$w24, $w8, $w16
+79d493d0 ok 4 ADDS_U_W r:W15,r:W18,r:W20	adds_u.w\t$w15, $w18, $w20	adds_u.w\t$w15, $w18, $w20
+79e03151 ok 4 SUBSUU_S_D r:W5,r:W6,r:W0	subsuu_s.d\t$w5, $w6, $w0	subsuu_s.d\t$w5, $w6, $w0
+79e0ae09 ok 4 BCLRI_H r:W24,r:W21,i:0	bclri.h\t$w24, $w21, 0	bclri.h\t$w24, $w21, 0
+79e101cf ok 4 CLT_U_D r:W7,r:W0,r:W1	clt_u.d\t$w7, $w0, $w1	clt_u.d\t$w7, $w0, $w1
+79e3104a ok 4 SRLRI_H r:W1,r:W2,i:3	srlri.h\t$w1, $w2, 3	srlri.h\t$w1, $w2, 3
+79e4fecd ok 4 BCLR_D r:W27,r:W31,r:W4	bclr.d\t$w27, $w31, $w4	bclr.d\t$w27, $w31, $w4
+79e95790 ok 4 ADDS_U_D r:W30,r:W10,r:W9	adds_u.d\t$w30, $w10, $w9	adds_u.d\t$w30, $w10, $w9
+79ea059b ok 4 FEXP2_D r:W22,r:W0,r:W10	fexp2.d\t$w22, $w0, $w10	fexp2.d\t$w22, $w0, $w10
+79f01c8a ok 4 SRLRI_B r:W18,r:W3,i:0	srlri.b\t$w18, $w3, 0	srlri.b\t$w18, $w3, 0
+79f0ebd3 ok 4 DPADD_U_D r:W15,r:W15,r:W29,r:W16	dpadd_u.d\t$w15, $w29, $w16	dpadd_u.d\t$w15, $w29, $w16
+79f2f549 ok 4 BCLRI_B r:W21,r:W30,i:2	bclri.b\t$w21, $w30, 2	bclri.b\t$w21, $w30, 2
+79f4b794 ok 4 PCKOD_D r:W30,r:W22,r:W20	pckod.d\t$w30, $w22, $w20	pckod.d\t$w30, $w22, $w20
+79f8668e ok 4 MAX_U_D r:W26,r:W12,r:W24	max_u.d\t$w26, $w12, $w24	max_u.d\t$w26, $w12, $w24
+79fe0fda ok 4 FCULE_D r:W31,r:W1,r:W30	fcule.d\t$w31, $w1, $w30	fcule.d\t$w31, $w1, $w30
+7a012890 ok 4 AVE_S_B r:W2,r:W5,r:W1	ave_s.b\t$w2, $w5, $w1	ave_s.b\t$w2, $w5, $w1
+7a0179c9 ok 4 BSETI_D r:W7,r:W15,i:1	bseti.d\t$w7, $w15, 1	bseti.d\t$w7, $w15, 1
+7a0385d1 ok 4 ASUB_S_B r:W23,r:W16,r:W3	asub_s.b\t$w23, $w16, $w3	asub_s.b\t$w23, $w16, $w3
+7a0925cf ok 4 CLE_S_B r:W23,r:W4,r:W9	cle_s.b\t$w23, $w4, $w9	cle_s.b\t$w23, $w4, $w9
+7a0a2e5a ok 4 FSAF_W r:W25,r:W5,r:W10	fsaf.w\t$w25, $w5, $w10	fsaf.w\t$w25, $w5, $w10
+7a0e1cce ok 4 MIN_S_B r:W19,r:W3,r:W14	min_s.b\t$w19, $w3, $w14	min_s.b\t$w19, $w3, $w14
+7a10021b ok 4 FEXDO_H r:W8,r:W0,r:W16	fexdo.h\t$w8, $w0, $w16	fexdo.h\t$w8, $w0, $w16
+7a121f52 ok 4 DIV_S_B r:W29,r:W3,r:W18	div_s.b\t$w29, $w3, $w18	div_s.b\t$w29, $w3, $w18
+7a151f54 ok 4 ILVL_B r:W29,r:W3,r:W21	ilvl.b\t$w29, $w3, $w21	ilvl.b\t$w29, $w3, $w21
+7a1f2fcd ok 4 BSET_B r:W31,r:W5,r:W31	bset.b\t$w31, $w5, $w31	bset.b\t$w31, $w5, $w31
+7a22c715 ok 4 HADD_S_H r:W28,r:W24,r:W2	hadd_s.h\t$w28, $w24, $w2	hadd_s.h\t$w28, $w24, $w2
+7a26638d ok 4 BSET_H r:W14,r:W12,r:W6	bset.h\t$w14, $w12, $w6	bset.h\t$w14, $w12, $w6
+7a28aece ok 4 MIN_S_H r:W27,r:W21,r:W8	min_s.h\t$w27, $w21, $w8	min_s.h\t$w27, $w21, $w8
+7a299c10 ok 4 AVE_S_H r:W16,r:W19,r:W9	ave_s.h\t$w16, $w19, $w9	ave_s.h\t$w16, $w19, $w9
+7a2c5913 ok 4 DPSUB_S_H r:W4,r:W4,r:W11,r:W12	dpsub_s.h\t$w4, $w11, $w12	dpsub_s.h\t$w4, $w11, $w12
+7a2d8452 ok 4 DIV_S_H r:W17,r:W16,r:W13	div_s.h\t$w17, $w16, $w13	div_s.h\t$w17, $w16, $w13
+7a3156d4 ok 4 ILVL_H r:W27,r:W10,r:W17	ilvl.h\t$w27, $w10, $w17	ilvl.h\t$w27, $w10, $w17
+7a33dd8f ok 4 CLE_S_H r:W22,r:W27,r:W19	cle_s.h\t$w22, $w27, $w19	cle_s.h\t$w22, $w27, $w19
+7a398d91 ok 4 ASUB_S_H r:W22,r:W17,r:W25	asub_s.h\t$w22, $w17, $w25	asub_s.h\t$w22, $w17, $w25
+7a3b681b ok 4 FEXDO_W r:W0,r:W13,r:W27	fexdo.w\t$w0, $w13, $w27	fexdo.w\t$w0, $w13, $w27
+7a3d1e5a ok 4 FSAF_D r:W25,r:W3,r:W29	fsaf.d\t$w25, $w3, $w29	fsaf.d\t$w25, $w3, $w29
+7a400994 ok 4 ILVL_W r:W6,r:W1,r:W0	ilvl.w\t$w6, $w1, $w0	ilvl.w\t$w6, $w1, $w0
+7a449249 ok 4 BSETI_W r:W9,r:W18,i:4	bseti.w\t$w9, $w18, 4	bseti.w\t$w9, $w18, 4
+7a45fc50 ok 4 AVE_S_W r:W17,r:W31,r:W5	ave_s.w\t$w17, $w31, $w5	ave_s.w\t$w17, $w31, $w5
+7a463913 ok 4 DPSUB_S_W r:W4,r:W4,r:W7,r:W6	dpsub_s.w\t$w4, $w7, $w6	dpsub_s.w\t$w4, $w7, $w6
+7a490e11 ok 4 ASUB_S_W r:W24,r:W1,r:W9	asub_s.w\t$w24, $w1, $w9	asub_s.w\t$w24, $w1, $w9
+7a4ad78f ok 4 CLE_S_W r:W30,r:W26,r:W10	cle_s.w\t$w30, $w26, $w10	cle_s.w\t$w30, $w26, $w10
+7a4b8e15 ok 4 HADD_S_W r:W24,r:W17,r:W11	hadd_s.w\t$w24, $w17, $w11	hadd_s.w\t$w24, $w17, $w11
+7a4c4fcd ok 4 BSET_W r:W31,r:W9,r:W12	bset.w\t$w31, $w9, $w12	bset.w\t$w31, $w9, $w12
+7a5b6edc ok 4 FSOR_W r:W27,r:W13,r:W27	fsor.w\t$w27, $w13, $w27	fsor.w\t$w27, $w13, $w27
+7a5c90da ok 4 FSUN_W r:W3,r:W18,r:W28	fsun.w\t$w3, $w18, $w28	fsun.w\t$w3, $w18, $w28
+7a5e700e ok 4 MIN_S_W r:W0,r:W14,r:W30	min_s.w\t$w0, $w14, $w30	min_s.w\t$w0, $w14, $w30
+7a5ec912 ok 4 DIV_S_W r:W4,r:W25,r:W30	div_s.w\t$w4, $w25, $w30	div_s.w\t$w4, $w25, $w30
+7a627609 ok 4 BSETI_H r:W24,r:W14,i:2	bseti.h\t$w24, $w14, 2	bseti.h\t$w24, $w14, 2
+7a65b14d ok 4 BSET_D r:W5,r:W22,r:W5	bset.d\t$w5, $w22, $w5	bset.d\t$w5, $w22, $w5
+7a6a2c8f ok 4 CLE_S_D r:W18,r:W5,r:W10	cle_s.d\t$w18, $w5, $w10	cle_s.d\t$w18, $w5, $w10
+7a6aced0 ok 4 AVE_S_D r:W27,r:W25,r:W10	ave_s.d\t$w27, $w25, $w10	ave_s.d\t$w27, $w25, $w10
+7a6bc31c ok 4 FSOR_D r:W12,r:W24,r:W11	fsor.d\t$w12, $w24, $w11	fsor.d\t$w12, $w24, $w11
+7a6c6351 ok 4 ASUB_S_D r:W13,r:W12,r:W12	asub_s.d\t$w13, $w12, $w12	asub_s.d\t$w13, $w12, $w12
+7a704489 ok 4 BSETI_B r:W18,r:W8,i:0	bseti.b\t$w18, $w8, 0	bseti.b\t$w18, $w8, 0
+7a735c9a ok 4 FSUN_D r:W18,r:W11,r:W19	fsun.d\t$w18, $w11, $w19	fsun.d\t$w18, $w11, $w19
+7a744fd2 ok 4 DIV_S_D r:W31,r:W9,r:W20	div_s.d\t$w31, $w9, $w20	div_s.d\t$w31, $w9, $w20
+7a747c55 ok 4 HADD_S_D r:W17,r:W15,r:W20	hadd_s.d\t$w17, $w15, $w20	hadd_s.d\t$w17, $w15, $w20
+7a75418e ok 4 MIN_S_D r:W6,r:W8,r:W21	min_s.d\t$w6, $w8, $w21	min_s.d\t$w6, $w8, $w21
+7a7880d4 ok 4 ILVL_D r:W3,r:W16,r:W24	ilvl.d\t$w3, $w16, $w24	ilvl.d\t$w3, $w16, $w24
+7a7c67d3 ok 4 DPSUB_S_D r:W31,r:W31,r:W12,r:W28	dpsub_s.d\t$w31, $w12, $w28	dpsub_s.d\t$w31, $w12, $w28
+7a80c84f ok 4 CLE_U_B r:W1,r:W25,r:W0	cle_u.b\t$w1, $w25, $w0	cle_u.b\t$w1, $w25, $w0
+7a81a909 ok 4 BNEGI_D r:W4,r:W21,i:1	bnegi.d\t$w4, $w21, 1	bnegi.d\t$w4, $w21, 1
+7a82fc1c ok 4 FSUNE_W r:W16,r:W31,r:W2	fsune.w\t$w16, $w31, $w2	fsune.w\t$w16, $w31, $w2
+7a86f114 ok 4 ILVR_B r:W4,r:W30,r:W6	ilvr.b\t$w4, $w30, $w6	ilvr.b\t$w4, $w30, $w6
+7a88d58e ok 4 MIN_U_B r:W22,r:W26,r:W8	min_u.b\t$w22, $w26, $w8	min_u.b\t$w22, $w26, $w8
+7a899c10 ok 4 AVE_U_B r:W16,r:W19,r:W9	ave_u.b\t$w16, $w19, $w9	ave_u.b\t$w16, $w19, $w9
+7a8ae992 ok 4 DIV_U_B r:W6,r:W29,r:W10	div_u.b\t$w6, $w29, $w10	div_u.b\t$w6, $w29, $w10
+7a8bea91 ok 4 ASUB_U_B r:W10,r:W29,r:W11	asub_u.b\t$w10, $w29, $w11	asub_u.b\t$w10, $w29, $w11
+7a8d8ada ok 4 FSEQ_W r:W11,r:W17,r:W13	fseq.w\t$w11, $w17, $w13	fseq.w\t$w11, $w17, $w13
+7a98241b ok 4 FTQ_H r:W16,r:W4,r:W24	ftq.h\t$w16, $w4, $w24	ftq.h\t$w16, $w4, $w24
+7a98580d ok 4 BNEG_B r:W0,r:W11,r:W24	bneg.b\t$w0, $w11, $w24	bneg.b\t$w0, $w11, $w24
+7aa4870d ok 4 BNEG_H r:W28,r:W16,r:W4	bneg.h\t$w28, $w16, $w4	bneg.h\t$w28, $w16, $w4
+7aabe710 ok 4 AVE_U_H r:W28,r:W28,r:W11	ave_u.h\t$w28, $w28, $w11	ave_u.h\t$w28, $w28, $w11
+7aacd9ce ok 4 MIN_U_H r:W7,r:W27,r:W12	min_u.h\t$w7, $w27, $w12	min_u.h\t$w7, $w27, $w12
+7aaeae12 ok 4 DIV_U_H r:W24,r:W21,r:W14	div_u.h\t$w24, $w21, $w14	div_u.h\t$w24, $w21, $w14
+7aaf4c91 ok 4 ASUB_U_H r:W18,r:W9,r:W15	asub_u.h\t$w18, $w9, $w15	asub_u.h\t$w18, $w9, $w15
+7ab1c913 ok 4 DPSUB_U_H r:W4,r:W4,r:W25,r:W17	dpsub_u.h\t$w4, $w25, $w17	dpsub_u.h\t$w4, $w25, $w17
+7ab1d0dc ok 4 FSUNE_D r:W3,r:W26,r:W17	fsune.d\t$w3, $w26, $w17	fsune.d\t$w3, $w26, $w17
+7ab1eb15 ok 4 HADD_U_H r:W12,r:W29,r:W17	hadd_u.h\t$w12, $w29, $w17	hadd_u.h\t$w12, $w29, $w17
+7ab9295b ok 4 FTQ_W r:W5,r:W5,r:W25	ftq.w\t$w5, $w5, $w25	ftq.w\t$w5, $w5, $w25
+7abd01cf ok 4 CLE_U_H r:W7,r:W0,r:W29	cle_u.h\t$w7, $w0, $w29	cle_u.h\t$w7, $w0, $w29
+7abd9f14 ok 4 ILVR_H r:W28,r:W19,r:W29	ilvr.h\t$w28, $w19, $w29	ilvr.h\t$w28, $w19, $w29
+7abf075a ok 4 FSEQ_D r:W29,r:W0,r:W31	fseq.d\t$w29, $w0, $w31	fseq.d\t$w29, $w0, $w31
+7ac1964f ok 4 CLE_U_W r:W25,r:W18,r:W1	cle_u.w\t$w25, $w18, $w1	cle_u.w\t$w25, $w18, $w1
+7ac5d849 ok 4 BNEGI_W r:W1,r:W27,i:5	bnegi.w\t$w1, $w27, 5	bnegi.w\t$w1, $w27, 5
+7ac62a55 ok 4 HADD_U_W r:W9,r:W5,r:W6	hadd_u.w\t$w9, $w5, $w6	hadd_u.w\t$w9, $w5, $w6
+7acb62d0 ok 4 AVE_U_W r:W11,r:W12,r:W11	ave_u.w\t$w11, $w12, $w11	ave_u.w\t$w11, $w12, $w11
+7acc0f9c ok 4 FSNE_W r:W30,r:W1,r:W12	fsne.w\t$w30, $w1, $w12	fsne.w\t$w30, $w1, $w12
+7acea20e ok 4 MIN_U_W r:W8,r:W20,r:W14	min_u.w\t$w8, $w20, $w14	min_u.w\t$w8, $w20, $w14
+7ad0ccd3 ok 4 DPSUB_U_W r:W19,r:W19,r:W25,r:W16	dpsub_u.w\t$w19, $w25, $w16	dpsub_u.w\t$w19, $w25, $w16
+7ad3d0cd ok 4 BNEG_W r:W3,r:W26,r:W19	bneg.w\t$w3, $w26, $w19	bneg.w\t$w3, $w26, $w19
+7ad5a494 ok 4 ILVR_W r:W18,r:W20,r:W21	ilvr.w\t$w18, $w20, $w21	ilvr.w\t$w18, $w20, $w21
+7ad97752 ok 4 DIV_U_W r:W29,r:W14,r:W25	div_u.w\t$w29, $w14, $w25	div_u.w\t$w29, $w14, $w25
+7ad9c41a ok 4 FSUEQ_W r:W16,r:W24,r:W25	fsueq.w\t$w16, $w24, $w25	fsueq.w\t$w16, $w24, $w25
+7adf9a91 ok 4 ASUB_U_W r:W10,r:W19,r:W31	asub_u.w\t$w10, $w19, $w31	asub_u.w\t$w10, $w19, $w31
+7ae05451 ok 4 ASUB_U_D r:W17,r:W10,r:W0	asub_u.d\t$w17, $w10, $w0	asub_u.d\t$w17, $w10, $w0
+7ae35f09 ok 4 BNEGI_H r:W28,r:W11,i:3	bnegi.h\t$w28, $w11, 3	bnegi.h\t$w28, $w11, 3
+7ae6a055 ok 4 HADD_U_D r:W1,r:W20,r:W6	hadd_u.d\t$w1, $w20, $w6	hadd_u.d\t$w1, $w20, $w6
+7aecf5d4 ok 4 ILVR_D r:W23,r:W30,r:W12	ilvr.d\t$w23, $w30, $w12	ilvr.d\t$w23, $w30, $w12
+7aee749a ok 4 FSUEQ_D r:W18,r:W14,r:W14	fsueq.d\t$w18, $w14, $w14	fsueq.d\t$w18, $w14, $w14
+7aef768e ok 4 MIN_U_D r:W26,r:W14,r:W15	min_u.d\t$w26, $w14, $w15	min_u.d\t$w26, $w14, $w15
+7aefeb4d ok 4 BNEG_D r:W13,r:W29,r:W15	bneg.d\t$w13, $w29, $w15	bneg.d\t$w13, $w29, $w15
+7af09e09 ok 4 BNEGI_B r:W24,r:W19,i:0	bnegi.b\t$w24, $w19, 0	bnegi.b\t$w24, $w19, 0
+7af50fd2 ok 4 DIV_U_D r:W31,r:W1,r:W21	div_u.d\t$w31, $w1, $w21	div_u.d\t$w31, $w1, $w21
+7af76b9c ok 4 FSNE_D r:W14,r:W13,r:W23	fsne.d\t$w14, $w13, $w23	fsne.d\t$w14, $w13, $w23
+7afa51d3 ok 4 DPSUB_U_D r:W7,r:W7,r:W10,r:W26	dpsub_u.d\t$w7, $w10, $w26	dpsub_u.d\t$w7, $w10, $w26
+7afc9f90 ok 4 AVE_U_D r:W30,r:W19,r:W28	ave_u.d\t$w30, $w19, $w28	ave_u.d\t$w30, $w19, $w28
+7afe018f ok 4 CLE_U_D r:W6,r:W0,r:W30	cle_u.d\t$w6, $w0, $w30	cle_u.d\t$w6, $w0, $w30
+7b004f9e ok 4 FILL_B r:W30,r:T1	fill.b\t$w30, $9	fill.b\t$w30, $9
+7b01bfde ok 4 FILL_H r:W31,r:S7	fill.h\t$w31, $23	fill.h\t$w31, $23
+7b028690 ok 4 AVER_S_B r:W26,r:W16,r:W2	aver_s.b\t$w26, $w16, $w2	aver_s.b\t$w26, $w16, $w2
+7b02c41e ok 4 FILL_W r:W16,r:T8	fill.w\t$w16, $24	fill.w\t$w16, $24
+7b04951e ok 4 PCNT_B r:W20,r:W18	pcnt.b\t$w20, $w18	pcnt.b\t$w20, $w18
+7b05401e ok 4 PCNT_H r:W0,r:W8	pcnt.h\t$w0, $w8	pcnt.h\t$w0, $w8
+7b061189 ok 4 BINSLI_D r:W6,r:W6,r:W2,i:6	binsli.d\t$w6, $w2, 6	binsli.d\t$w6, $w2, 6
+7b062b1a ok 4 FSLT_W r:W12,r:W5,r:W6	fslt.w\t$w12, $w5, $w6	fslt.w\t$w12, $w5, $w6
+7b064dde ok 4 PCNT_W r:W23,r:W9	pcnt.w\t$w23, $w9	pcnt.w\t$w23, $w9
+7b07c55e ok 4 PCNT_D r:W21,r:W24	pcnt.d\t$w21, $w24	pcnt.d\t$w21, $w24
+7b08055e ok 4 NLOC_B r:W21,r:W0	nloc.b\t$w21, $w0	nloc.b\t$w21, $w0
+7b09fc9e ok 4 NLOC_H r:W18,r:W31	nloc.h\t$w18, $w31	nloc.h\t$w18, $w31
+7b0ab89e ok 4 NLOC_W r:W2,r:W23	nloc.w\t$w2, $w23	nloc.w\t$w2, $w23
+7b0b511e ok 4 NLOC_D r:W4,r:W10	nloc.d\t$w4, $w10	nloc.d\t$w4, $w10
+7b0c17de ok 4 NLZC_B r:W31,r:W2	nlzc.b\t$w31, $w2	nlzc.b\t$w31, $w2
+7b0db6de ok 4 NLZC_H r:W27,r:W22	nlzc.h\t$w27, $w22	nlzc.h\t$w27, $w22
+7b0eea9e ok 4 NLZC_W r:W10,r:W29	nlzc.w\t$w10, $w29	nlzc.w\t$w10, $w29
+7b0f4e5e ok 4 NLZC_D r:W25,r:W9	nlzc.d\t$w25, $w9	nlzc.d\t$w25, $w9
+7b13a19c ok 4 MULR_Q_H r:W6,r:W20,r:W19	mulr_q.h\t$w6, $w20, $w19	mulr_q.h\t$w6, $w20, $w19
+7b175dce ok 4 MAX_A_B r:W23,r:W11,r:W23	max_a.b\t$w23, $w11, $w23	max_a.b\t$w23, $w11, $w23
+7b18814d ok 4 BINSL_B r:W5,r:W5,r:W16,r:W24	binsl.b\t$w5, $w16, $w24	binsl.b\t$w5, $w16, $w24
+7b1a0c92 ok 4 MOD_S_B r:W18,r:W1,r:W26	mod_s.b\t$w18, $w1, $w26	mod_s.b\t$w18, $w1, $w26
+7b1e0e1b ok 4 FMIN_W r:W24,r:W1,r:W30	fmin.w\t$w24, $w1, $w30	fmin.w\t$w24, $w1, $w30
+7b1e8494 ok 4 ILVEV_B r:W18,r:W16,r:W30	ilvev.b\t$w18, $w16, $w30	ilvev.b\t$w18, $w16, $w30
+7b20669e ok 4 FCLASS_W r:W26,r:W12	fclass.w\t$w26, $w12	fclass.w\t$w26, $w12
+7b218e1e ok 4 FCLASS_D r:W24,r:W17	fclass.d\t$w24, $w17	fclass.d\t$w24, $w17
+7b228f5e ok 4 FTRUNC_S_W r:W29,r:W17	ftrunc_s.w\t$w29, $w17	ftrunc_s.w\t$w29, $w17
+7b23db1e ok 4 FTRUNC_S_D r:W12,r:W27	ftrunc_s.d\t$w12, $w27	ftrunc_s.d\t$w12, $w27
+7b247c5e ok 4 FTRUNC_U_W r:W17,r:W15	ftrunc_u.w\t$w17, $w15	ftrunc_u.w\t$w17, $w15
+7b25d95e ok 4 FTRUNC_U_D r:W5,r:W27	ftrunc_u.d\t$w5, $w27	ftrunc_u.d\t$w5, $w27
+7b26581e ok 4 FSQRT_W r:W0,r:W11	fsqrt.w\t$w0, $w11	fsqrt.w\t$w0, $w11
+7b2763de ok 4 FSQRT_D r:W15,r:W12	fsqrt.d\t$w15, $w12	fsqrt.d\t$w15, $w12
+7b288b1e ok 4 FRSQRT_W r:W12,r:W17	frsqrt.w\t$w12, $w17	frsqrt.w\t$w12, $w17
+7b295dde ok 4 FRSQRT_D r:W23,r:W11	frsqrt.d\t$w23, $w11	frsqrt.d\t$w23, $w11
+7b2a04de ok 4 FRCP_W r:W19,r:W0	frcp.w\t$w19, $w0	frcp.w\t$w19, $w0
+7b2a2f8d ok 4 BINSL_H r:W30,r:W30,r:W5,r:W10	binsl.h\t$w30, $w5, $w10	binsl.h\t$w30, $w5, $w10
+7b2adedb ok 4 FMIN_D r:W27,r:W27,r:W10	fmin.d\t$w27, $w27, $w10	fmin.d\t$w27, $w27, $w10
+7b2b711e ok 4 FRCP_D r:W4,r:W14	frcp.d\t$w4, $w14	frcp.d\t$w4, $w14
+7b2c79de ok 4 FRINT_W r:W7,r:W15	frint.w\t$w7, $w15	frint.w\t$w7, $w15
+7b2d0394 ok 4 ILVEV_H r:W14,r:W0,r:W13	ilvev.h\t$w14, $w0, $w13	ilvev.h\t$w14, $w0, $w13
+7b2db55e ok 4 FRINT_D r:W21,r:W22	frint.d\t$w21, $w22	frint.d\t$w21, $w22
+7b2efe5e ok 4 FLOG2_W r:W25,r:W31	flog2.w\t$w25, $w31	flog2.w\t$w25, $w31
+7b2f549e ok 4 FLOG2_D r:W18,r:W10	flog2.d\t$w18, $w10	flog2.d\t$w18, $w10
+7b30021e ok 4 FEXUPL_W r:W8,r:W0	fexupl.w\t$w8, $w0	fexupl.w\t$w8, $w0
+7b31ec5e ok 4 FEXUPL_D r:W17,r:W29	fexupl.d\t$w17, $w29	fexupl.d\t$w17, $w29
+7b32235e ok 4 FEXUPR_W r:W13,r:W4	fexupr.w\t$w13, $w4	fexupr.w\t$w13, $w4
+7b33115e ok 4 FEXUPR_D r:W5,r:W2	fexupr.d\t$w5, $w2	fexupr.d\t$w5, $w2
+7b340edc ok 4 MULR_Q_W r:W27,r:W1,r:W20	mulr_q.w\t$w27, $w1, $w20	mulr_q.w\t$w27, $w1, $w20
+7b346fde ok 4 FFQL_W r:W31,r:W13	ffql.w\t$w31, $w13	ffql.w\t$w31, $w13
+7b356b1e ok 4 FFQL_D r:W12,r:W13	ffql.d\t$w12, $w13	ffql.d\t$w12, $w13
+7b35d41a ok 4 FSLT_D r:W16,r:W26,r:W21	fslt.d\t$w16, $w26, $w21	fslt.d\t$w16, $w26, $w21
+7b36f6de ok 4 FFQR_W r:W27,r:W30	ffqr.w\t$w27, $w30	ffqr.w\t$w27, $w30
+7b377f9e ok 4 FFQR_D r:W30,r:W15	ffqr.d\t$w30, $w15	ffqr.d\t$w30, $w15
+7b382f9e ok 4 FTINT_S_W r:W30,r:W5	ftint_s.w\t$w30, $w5	ftint_s.w\t$w30, $w5
+7b39b95e ok 4 FTINT_S_D r:W5,r:W23	ftint_s.d\t$w5, $w23	ftint_s.d\t$w5, $w23
+7b3a751e ok 4 FTINT_U_W r:W20,r:W14	ftint_u.w\t$w20, $w14	ftint_u.w\t$w20, $w14
+7b3badde ok 4 FTINT_U_D r:W23,r:W21	ftint_u.d\t$w23, $w21	ftint_u.d\t$w23, $w21
+7b3bdfd0 ok 4 AVER_S_H r:W31,r:W27,r:W27	aver_s.h\t$w31, $w27, $w27	aver_s.h\t$w31, $w27, $w27
+7b3ced1e ok 4 FFINT_S_W r:W20,r:W29	ffint_s.w\t$w20, $w29	ffint_s.w\t$w20, $w29
+7b3cf7d2 ok 4 MOD_S_H r:W31,r:W30,r:W28	mod_s.h\t$w31, $w30, $w28	mod_s.h\t$w31, $w30, $w28
+7b3d7415 ok 4 HSUB_S_H r:W16,r:W14,r:W29	hsub_s.h\t$w16, $w14, $w29	hsub_s.h\t$w16, $w14, $w29
+7b3d7b1e ok 4 FFINT_S_D r:W12,r:W15	ffint_s.d\t$w12, $w15	ffint_s.d\t$w12, $w15
+7b3e2d0e ok 4 MAX_A_H r:W20,r:W5,r:W30	max_a.h\t$w20, $w5, $w30	max_a.h\t$w20, $w5, $w30
+7b3ed9de ok 4 FFINT_U_W r:W7,r:W27	ffint_u.w\t$w7, $w27	ffint_u.w\t$w7, $w27
+7b3f84de ok 4 FFINT_U_D r:W19,r:W16	ffint_u.d\t$w19, $w16	ffint_u.d\t$w19, $w16
+7b402589 ok 4 BINSLI_W r:W22,r:W22,r:W4,i:0	binsli.w\t$w22, $w4, 0	binsli.w\t$w22, $w4, 0
+7b49921c ok 4 MADDR_Q_H r:W8,r:W8,r:W18,r:W9	maddr_q.h\t$w8, $w18, $w9	maddr_q.h\t$w8, $w18, $w9
+7b4b6a55 ok 4 HSUB_S_W r:W9,r:W13,r:W11	hsub_s.w\t$w9, $w13, $w11	hsub_s.w\t$w9, $w13, $w11
+7b4d3092 ok 4 MOD_S_W r:W2,r:W6,r:W13	mod_s.w\t$w2, $w6, $w13	mod_s.w\t$w2, $w6, $w13
+7b4d7b8d ok 4 BINSL_W r:W14,r:W14,r:W15,r:W13	binsl.w\t$w14, $w15, $w13	binsl.w\t$w14, $w15, $w13
+7b54ea9b ok 4 FMIN_A_W r:W10,r:W29,r:W20	fmin_a.w\t$w10, $w29, $w20	fmin_a.w\t$w10, $w29, $w20
+7b56cb14 ok 4 ILVEV_W r:W12,r:W25,r:W22	ilvev.w\t$w12, $w25, $w22	ilvev.w\t$w12, $w25, $w22
+7b56d2da ok 4 FSULT_W r:W11,r:W26,r:W22	fsult.w\t$w11, $w26, $w22	fsult.w\t$w11, $w26, $w22
+7b599710 ok 4 AVER_S_W r:W28,r:W18,r:W25	aver_s.w\t$w28, $w18, $w25	aver_s.w\t$w28, $w18, $w25
+7b5e91ce ok 4 MAX_A_W r:W7,r:W18,r:W30	max_a.w\t$w7, $w18, $w30	max_a.w\t$w7, $w18, $w30
+7b60b549 ok 4 BINSLI_H r:W21,r:W21,r:W22,i:0	binsli.h\t$w21, $w22, 0	binsli.h\t$w21, $w22, 0
+7b63df94 ok 4 ILVEV_D r:W30,r:W27,r:W3	ilvev.d\t$w30, $w27, $w3	ilvev.d\t$w30, $w27, $w3
+7b6ca5cd ok 4 BINSL_D r:W23,r:W23,r:W20,r:W12	binsl.d\t$w23, $w20, $w12	binsl.d\t$w23, $w20, $w12
+7b6e9795 ok 4 HSUB_S_D r:W30,r:W18,r:W14	hsub_s.d\t$w30, $w18, $w14	hsub_s.d\t$w30, $w18, $w14
+7b70675c ok 4 MADDR_Q_W r:W29,r:W29,r:W12,r:W16	maddr_q.w\t$w29, $w12, $w16	maddr_q.w\t$w29, $w12, $w16
+7b716649 ok 4 BINSLI_B r:W25,r:W25,r:W12,i:1	binsli.b\t$w25, $w12, 1	binsli.b\t$w25, $w12, 1
+7b76dd52 ok 4 MOD_S_D r:W21,r:W27,r:W22	mod_s.d\t$w21, $w27, $w22	mod_s.d\t$w21, $w27, $w22
+7b78f35b ok 4 FMIN_A_D r:W13,r:W30,r:W24	fmin_a.d\t$w13, $w30, $w24	fmin_a.d\t$w13, $w30, $w24
+7b7baf50 ok 4 AVER_S_D r:W29,r:W21,r:W27	aver_s.d\t$w29, $w21, $w27	aver_s.d\t$w29, $w21, $w27
+7b7eb99a ok 4 FSULT_D r:W6,r:W23,r:W30	fsult.d\t$w6, $w23, $w30	fsult.d\t$w6, $w23, $w30
+7b7f420e ok 4 MAX_A_D r:W8,r:W8,r:W31	max_a.d\t$w8, $w8, $w31	max_a.d\t$w8, $w8, $w31
+7b81a489 ok 4 BINSRI_D r:W18,r:W18,r:W20,i:1	binsri.d\t$w18, $w20, 1	binsri.d\t$w18, $w20, 1
+7b81d10e ok 4 MIN_A_B r:W4,r:W26,r:W1	min_a.b\t$w4, $w26, $w1	min_a.b\t$w4, $w26, $w1
+7b825d8d ok 4 BINSR_B r:W22,r:W22,r:W11,r:W2	binsr.b\t$w22, $w11, $w2	binsr.b\t$w22, $w11, $w2
+7b83d750 ok 4 AVER_U_B r:W29,r:W26,r:W3	aver_u.b\t$w29, $w26, $w3	aver_u.b\t$w29, $w26, $w3
+7b8bab1c ok 4 MSUBR_Q_H r:W12,r:W12,r:W21,r:W11	msubr_q.h\t$w12, $w21, $w11	msubr_q.h\t$w12, $w21, $w11
+7b8d3c12 ok 4 MOD_U_B r:W16,r:W7,r:W13	mod_u.b\t$w16, $w7, $w13	mod_u.b\t$w16, $w7, $w13
+7b8db81b ok 4 FMAX_W r:W0,r:W23,r:W13	fmax.w\t$w0, $w23, $w13	fmax.w\t$w0, $w23, $w13
+7b942ad4 ok 4 ILVOD_B r:W11,r:W5,r:W20	ilvod.b\t$w11, $w5, $w20	ilvod.b\t$w11, $w5, $w20
+7b9fff9a ok 4 FSLE_W r:W30,r:W31,r:W31	fsle.w\t$w30, $w31, $w31	fsle.w\t$w30, $w31, $w31
+7ba6d00d ok 4 BINSR_H r:W0,r:W0,r:W26,r:W6	binsr.h\t$w0, $w26, $w6	binsr.h\t$w0, $w26, $w6
+7ba74612 ok 4 MOD_U_H r:W24,r:W8,r:W7	mod_u.h\t$w24, $w8, $w7	mod_u.h\t$w24, $w8, $w7
+7ba8969b ok 4 FMAX_D r:W26,r:W18,r:W8	fmax.d\t$w26, $w18, $w8	fmax.d\t$w26, $w18, $w8
+7ba99490 ok 4 AVER_U_H r:W18,r:W18,r:W9	aver_u.h\t$w18, $w18, $w9	aver_u.h\t$w18, $w18, $w9
+7bae61d5 ok 4 HSUB_U_H r:W7,r:W12,r:W14	hsub_u.h\t$w7, $w12, $w14	hsub_u.h\t$w7, $w12, $w14
+7bb4705c ok 4 MSUBR_Q_W r:W1,r:W1,r:W14,r:W20	msubr_q.w\t$w1, $w14, $w20	msubr_q.w\t$w1, $w14, $w20
+7bb8bc9a ok 4 FSLE_D r:W18,r:W23,r:W24	fsle.d\t$w18, $w23, $w24	fsle.d\t$w18, $w23, $w24
+7bbf6b0e ok 4 MIN_A_H r:W12,r:W13,r:W31	min_a.h\t$w12, $w13, $w31	min_a.h\t$w12, $w13, $w31
+7bbf6c94 ok 4 ILVOD_H r:W18,r:W13,r:W31	ilvod.h\t$w18, $w13, $w31	ilvod.h\t$w18, $w13, $w31
+7bc0a70e ok 4 MIN_A_W r:W28,r:W20,r:W0	min_a.w\t$w28, $w20, $w0	min_a.w\t$w28, $w20, $w0
+7bc52d55 ok 4 HSUB_U_W r:W21,r:W5,r:W5	hsub_u.w\t$w21, $w5, $w5	hsub_u.w\t$w21, $w5, $w5
+7bc59889 ok 4 BINSRI_W r:W2,r:W2,r:W19,i:5	binsri.w\t$w2, $w19, 5	binsri.w\t$w2, $w19, 5
+7bca829b ok 4 FMAX_A_W r:W10,r:W16,r:W10	fmax_a.w\t$w10, $w16, $w10	fmax_a.w\t$w10, $w16, $w10
+7bcdf5da ok 4 FSULE_W r:W23,r:W30,r:W13	fsule.w\t$w23, $w30, $w13	fsule.w\t$w23, $w30, $w13
+7bd11792 ok 4 MOD_U_W r:W30,r:W2,r:W17	mod_u.w\t$w30, $w2, $w17	mod_u.w\t$w30, $w2, $w17
+7bd88754 ok 4 ILVOD_W r:W29,r:W16,r:W24	ilvod.w\t$w29, $w16, $w24	ilvod.w\t$w29, $w16, $w24
+7bdc1e8d ok 4 BINSR_W r:W26,r:W26,r:W3,r:W28	binsr.w\t$w26, $w3, $w28	binsr.w\t$w26, $w3, $w28
+7bddcc50 ok 4 AVER_U_W r:W17,r:W25,r:W29	aver_u.w\t$w17, $w25, $w29	aver_u.w\t$w17, $w25, $w29
+7be1f209 ok 4 BINSRI_H r:W8,r:W8,r:W30,i:1	binsri.h\t$w8, $w30, 1	binsri.h\t$w8, $w30, 1
+7bf09bc9 ok 4 BINSRI_B r:W15,r:W15,r:W19,i:0	binsri.b\t$w15, $w19, 0	binsri.b\t$w15, $w19, 0
+7bf3a30e ok 4 MIN_A_D r:W12,r:W20,r:W19	min_a.d\t$w12, $w20, $w19	min_a.d\t$w12, $w20, $w19
+7bf3b590 ok 4 AVER_U_D r:W22,r:W22,r:W19	aver_u.d\t$w22, $w22, $w19	aver_u.d\t$w22, $w22, $w19
+7bf5000d ok 4 BINSR_D r:W0,r:W0,r:W0,r:W21	binsr.d\t$w0, $w0, $w21	binsr.d\t$w0, $w0, $w21
+7bf64f9b ok 4 FMAX_A_D r:W30,r:W9,r:W22	fmax_a.d\t$w30, $w9, $w22	fmax_a.d\t$w30, $w9, $w22
+7bf917d2 ok 4 MOD_U_D r:W31,r:W2,r:W25	mod_u.d\t$w31, $w2, $w25	mod_u.d\t$w31, $w2, $w25
+7bfa589a ok 4 FSULE_D r:W2,r:W11,r:W26	fsule.d\t$w2, $w11, $w26	fsule.d\t$w2, $w11, $w26
+7bfd6594 ok 4 ILVOD_D r:W22,r:W12,r:W29	ilvod.d\t$w22, $w12, $w29	ilvod.d\t$w22, $w12, $w29
+7bff62d5 ok 4 HSUB_U_D r:W11,r:W12,r:W31	hsub_u.d\t$w11, $w12, $w31	hsub_u.d\t$w11, $w12, $w31

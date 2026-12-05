@@ -1,0 +1,17 @@
+# llvm-mc -triple mips-unknown-unknown -mcpu mips32 -mattr -
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00000000 ok 4 SLL r:ZERO,r:ZERO,i:0	nop	sll\t$zero, $zero, 0
+00264fba fail 4 -	-
+0062182c fail 4 -	-
+0800014c ok 4 J i:1328	j\t1328	j\t1328
+0c00014c ok 4 JAL i:1328	jal\t1328	jal\t1328
+1000014d ok 4 BEQ r:ZERO,r:ZERO,i:1336	b\t1336	beq\t$zero, $zero, 1336
+46003985 ok 4 FABS_S r:F6,r:F7	abs.s\t$f6, $f7	abs.s\t$f6, $f7
+4ca00001 fail 4 -	-
+4ca20180 fail 4 -	-
+4ca60005 fail 4 -	-
+7cc51c31 fail 4 -	-
+7ce6290a fail 4 -	-
+7d471031 fail 4 -	-
+7d6a398a fail 4 -	-

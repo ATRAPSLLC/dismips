@@ -1,0 +1,26 @@
+# llvm-mc -triple mipsel-unknown-linux -mcpu mips32 -mattr +use-tcc-in-div
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00000000 ok 4 SLL r:ZERO,r:ZERO,i:0	nop	sll\t$zero, $zero, 0
+00800124 ok 4 ADDiu r:AT,r:ZERO,i:-32768	addiu\t$1, $zero, -32768	addiu\t$1, $zero, -32768
+00800134 ok 4 ORi r:AT,r:ZERO,i:32768	ori\t$1, $zero, 32768	ori\t$1, $zero, 32768
+0100013c ok 4 LUi r:AT,i:1	lui\t$1, 1	lui\t$1, 1
+02000124 ok 4 ADDiu r:AT,r:ZERO,i:2	addiu\t$1, $zero, 2	addiu\t$1, $zero, 2
+0d000700 ok 4 BREAK i:7,i:0	break\t7	break\t7, 0
+10200000 ok 4 MFHI r:A0	mfhi\t$4	mfhi\t$4
+1a008100 ok 4 SDIV r:A0,r:AT	div\t$zero, $4, $1	div\t$zero, $4, $1
+1a008500 ok 4 SDIV r:A0,r:A1	div\t$zero, $4, $5	div\t$zero, $4, $5
+1a00a100 ok 4 SDIV r:A1,r:AT	div\t$zero, $5, $1	div\t$zero, $5, $1
+1a00a400 ok 4 SDIV r:A1,r:A0	div\t$zero, $5, $4	div\t$zero, $5, $4
+1a00a600 ok 4 SDIV r:A1,r:A2	div\t$zero, $5, $6	div\t$zero, $5, $6
+1b008100 ok 4 UDIV r:A0,r:AT	divu\t$zero, $4, $1	divu\t$zero, $4, $1
+1b008500 ok 4 UDIV r:A0,r:A1	divu\t$zero, $4, $5	divu\t$zero, $4, $5
+1b00a100 ok 4 UDIV r:A1,r:AT	divu\t$zero, $5, $1	divu\t$zero, $5, $1
+1b00a400 ok 4 UDIV r:A1,r:A0	divu\t$zero, $5, $4	divu\t$zero, $5, $4
+1b00a600 ok 4 UDIV r:A1,r:A2	divu\t$zero, $5, $6	divu\t$zero, $5, $6
+25200000 ok 4 OR r:A0,r:ZERO,r:ZERO	move\t$4, $zero	or\t$4, $zero, $zero
+a5a52134 ok 4 ORi r:AT,r:AT,i:42405	ori\t$1, $1, 42405	ori\t$1, $1, 42405
+f4010000 ok 4 TEQ r:ZERO,r:ZERO,i:7	teq\t$zero, $zero, 7	teq\t$zero, $zero, 7
+f401a000 ok 4 TEQ r:A1,r:ZERO,i:7	teq\t$5, $zero, 7	teq\t$5, $zero, 7
+f401c000 ok 4 TEQ r:A2,r:ZERO,i:7	teq\t$6, $zero, 7	teq\t$6, $zero, 7
+ffff0124 ok 4 ADDiu r:AT,r:ZERO,i:-1	addiu\t$1, $zero, -1	addiu\t$1, $zero, -1

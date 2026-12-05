@@ -1,0 +1,13 @@
+# llvm-mc -triple mips64-unknown-linux -mcpu mips3 -mattr +xgot
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+0026302d ok 4 DADDu r:A2_64,r:AT_64,r:A2_64	daddu\t$6, $1, $6	daddu\t$6, $1, $6
+0039c82d ok 4 DADDu r:T9_64,r:AT_64,r:T9_64	daddu\t$25, $1, $25	daddu\t$25, $1, $25
+003c082d ok 4 DADDu r:AT_64,r:AT_64,r:GP_64	daddu\t$1, $1, $gp	daddu\t$1, $1, $gp
+00a6282d ok 4 DADDu r:A1_64,r:A1_64,r:A2_64	daddu\t$5, $5, $6	daddu\t$5, $5, $6
+00bc282d ok 4 DADDu r:A1_64,r:A1_64,r:GP_64	daddu\t$5, $5, $gp	daddu\t$5, $5, $gp
+0326c82d ok 4 DADDu r:T9_64,r:T9_64,r:A2_64	daddu\t$25, $25, $6	daddu\t$25, $25, $6
+033cc82d ok 4 DADDu r:T9_64,r:T9_64,r:GP_64	daddu\t$25, $25, $gp	daddu\t$25, $25, $gp
+64210008 ok 4 DADDiu r:AT_64,r:AT_64,i:8	daddiu\t$1, $1, 8	daddiu\t$1, $1, 8
+64a50008 ok 4 DADDiu r:A1_64,r:A1_64,i:8	daddiu\t$5, $5, 8	daddiu\t$5, $5, 8
+67390008 ok 4 DADDiu r:T9_64,r:T9_64,i:8	daddiu\t$25, $25, 8	daddiu\t$25, $25, 8

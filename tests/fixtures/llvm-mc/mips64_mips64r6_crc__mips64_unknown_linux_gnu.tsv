@@ -1,0 +1,11 @@
+# llvm-mc -triple mips64-unknown-linux-gnu -mcpu mips64r6 -mattr +crc
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+7c41000f ok 4 CRC32B r:AT,r:V0,r:AT	crc32b\t$1, $2, $1	crc32b\t$1, $2, $1
+7c41010f ok 4 CRC32CB r:AT,r:V0,r:AT	crc32cb\t$1, $2, $1	crc32cb\t$1, $2, $1
+7ca4004f ok 4 CRC32H r:A0,r:A1,r:A0	crc32h\t$4, $5, $4	crc32h\t$4, $5, $4
+7ca4014f ok 4 CRC32CH r:A0,r:A1,r:A0	crc32ch\t$4, $5, $4	crc32ch\t$4, $5, $4
+7d07008f ok 4 CRC32W r:A3,r:T0,r:A3	crc32w\t$7, $8, $7	crc32w\t$7, $8, $7
+7d07018f ok 4 CRC32CW r:A3,r:T0,r:A3	crc32cw\t$7, $8, $7	crc32cw\t$7, $8, $7
+7d6a00cf ok 4 CRC32D r:T2,r:T3,r:T2	crc32d\t$10, $11, $10	crc32d\t$10, $11, $10
+7d6a01cf ok 4 CRC32CD r:T2,r:T3,r:T2	crc32cd\t$10, $11, $10	crc32cd\t$10, $11, $10

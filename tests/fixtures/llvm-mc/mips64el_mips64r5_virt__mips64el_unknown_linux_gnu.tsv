@@ -1,0 +1,7 @@
+# llvm-mc -triple mips64el-unknown-linux-gnu -mcpu mips64r5 -mattr +virt
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00236540 ok 4 DMTGC0 r:COP04,r:A1_64,i:0	dmtgc0\t$5, $4, 0	dmtgc0\t$5, $4, 0
+00296440 ok 4 DMFGC0 r:A0_64,r:COP05,i:0	dmfgc0\t$4, $5, 0	dmfgc0\t$4, $5, 0
+04296440 ok 4 DMFGC0 r:A0_64,r:COP05,i:4	dmfgc0\t$4, $5, 4	dmfgc0\t$4, $5, 4
+042b6440 ok 4 DMTGC0 r:COP05,r:A0_64,i:4	dmtgc0\t$4, $5, 4	dmtgc0\t$4, $5, 4

@@ -1,0 +1,129 @@
+# llvm-mc -triple mips -mcpu mips64 -mattr -
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00010c78 ok 4 DSLL r:AT_64,r:AT_64,i:17	dsll\t$1, $1, 17	dsll\t$1, $1, 17
+00040840 ok 4 SLL r:AT,r:A0,i:1	sll\t$1, $4, 1	sll\t$1, $4, 1
+00040842 ok 4 SRL r:AT,r:A0,i:1	srl\t$1, $4, 1	srl\t$1, $4, 1
+00040878 ok 4 DSLL r:AT_64,r:A0_64,i:1	dsll\t$1, $4, 1	dsll\t$1, $4, 1
+0004087a ok 4 DSRL r:AT_64,r:A0_64,i:1	dsrl\t$1, $4, 1	dsrl\t$1, $4, 1
+00040880 ok 4 SLL r:AT,r:A0,i:2	sll\t$1, $4, 2	sll\t$1, $4, 2
+00040882 ok 4 SRL r:AT,r:A0,i:2	srl\t$1, $4, 2	srl\t$1, $4, 2
+00042002 ok 4 SRL r:A0,r:A0,i:0	srl\t$4, $4, 0	srl\t$4, $4, 0
+0004202b ok 4 SLTu r:A0,r:ZERO,r:A0	sltu\t$4, $zero, $4	sltu\t$4, $zero, $4
+00042478 ok 4 DSLL r:A0_64,r:A0_64,i:17	dsll\t$4, $4, 17	dsll\t$4, $4, 17
+00042780 ok 4 SLL r:A0,r:A0,i:30	sll\t$4, $4, 30	sll\t$4, $4, 30
+00042782 ok 4 SRL r:A0,r:A0,i:30	srl\t$4, $4, 30	srl\t$4, $4, 30
+000427c0 ok 4 SLL r:A0,r:A0,i:31	sll\t$4, $4, 31	sll\t$4, $4, 31
+000427c2 ok 4 SRL r:A0,r:A0,i:31	srl\t$4, $4, 31	srl\t$4, $4, 31
+000427fc ok 4 DSLL32 r:A0_64,r:A0_64,i:31	dsll32\t$4, $4, 31	dsll32\t$4, $4, 31
+000427fe ok 4 DSRL32 r:A0_64,r:A0_64,i:31	dsrl32\t$4, $4, 31	dsrl32\t$4, $4, 31
+00050823 ok 4 SUBu r:AT,r:ZERO,r:A1	negu\t$1, $5	subu\t$1, $zero, $5
+0005082f ok 4 DSUBu r:AT_64,r:ZERO_64,r:A1_64	dnegu\t$1, $5	dsubu\t$1, $zero, $5
+0005083c ok 4 DSLL32 r:AT_64,r:A1_64,i:0	dsll32\t$1, $5, 0	dsll32\t$1, $5, 0
+0005083e ok 4 DSRL32 r:AT_64,r:A1_64,i:0	dsrl32\t$1, $5, 0	dsrl32\t$1, $5, 0
+00050840 ok 4 SLL r:AT,r:A1,i:1	sll\t$1, $5, 1	sll\t$1, $5, 1
+00050842 ok 4 SRL r:AT,r:A1,i:1	srl\t$1, $5, 1	srl\t$1, $5, 1
+00050878 ok 4 DSLL r:AT_64,r:A1_64,i:1	dsll\t$1, $5, 1	dsll\t$1, $5, 1
+0005087a ok 4 DSRL r:AT_64,r:A1_64,i:1	dsrl\t$1, $5, 1	dsrl\t$1, $5, 1
+0005087c ok 4 DSLL32 r:AT_64,r:A1_64,i:1	dsll32\t$1, $5, 1	dsll32\t$1, $5, 1
+0005087e ok 4 DSRL32 r:AT_64,r:A1_64,i:1	dsrl32\t$1, $5, 1	dsrl32\t$1, $5, 1
+00050880 ok 4 SLL r:AT,r:A1,i:2	sll\t$1, $5, 2	sll\t$1, $5, 2
+00050882 ok 4 SRL r:AT,r:A1,i:2	srl\t$1, $5, 2	srl\t$1, $5, 2
+00050ff8 ok 4 DSLL r:AT_64,r:A1_64,i:31	dsll\t$1, $5, 31	dsll\t$1, $5, 31
+00050ffa ok 4 DSRL r:AT_64,r:A1_64,i:31	dsrl\t$1, $5, 31	dsrl\t$1, $5, 31
+00050ffc ok 4 DSLL32 r:AT_64,r:A1_64,i:31	dsll32\t$1, $5, 31	dsll32\t$1, $5, 31
+00050ffe ok 4 DSRL32 r:AT_64,r:A1_64,i:31	dsrl32\t$1, $5, 31	dsrl32\t$1, $5, 31
+00052002 ok 4 SRL r:A0,r:A1,i:0	srl\t$4, $5, 0	srl\t$4, $5, 0
+0005202b ok 4 SLTu r:A0,r:ZERO,r:A1	sltu\t$4, $zero, $5	sltu\t$4, $zero, $5
+0005203a ok 4 DSRL r:A0_64,r:A1_64,i:0	dsrl\t$4, $5, 0	dsrl\t$4, $5, 0
+0005203c ok 4 DSLL32 r:A0_64,r:A1_64,i:0	dsll32\t$4, $5, 0	dsll32\t$4, $5, 0
+0005203e ok 4 DSRL32 r:A0_64,r:A1_64,i:0	dsrl32\t$4, $5, 0	dsrl32\t$4, $5, 0
+00052078 ok 4 DSLL r:A0_64,r:A1_64,i:1	dsll\t$4, $5, 1	dsll\t$4, $5, 1
+0005207a ok 4 DSRL r:A0_64,r:A1_64,i:1	dsrl\t$4, $5, 1	dsrl\t$4, $5, 1
+0005207c ok 4 DSLL32 r:A0_64,r:A1_64,i:1	dsll32\t$4, $5, 1	dsll32\t$4, $5, 1
+0005207e ok 4 DSRL32 r:A0_64,r:A1_64,i:1	dsrl32\t$4, $5, 1	dsrl32\t$4, $5, 1
+00052780 ok 4 SLL r:A0,r:A1,i:30	sll\t$4, $5, 30	sll\t$4, $5, 30
+00052782 ok 4 SRL r:A0,r:A1,i:30	srl\t$4, $5, 30	srl\t$4, $5, 30
+000527c0 ok 4 SLL r:A0,r:A1,i:31	sll\t$4, $5, 31	sll\t$4, $5, 31
+000527c2 ok 4 SRL r:A0,r:A1,i:31	srl\t$4, $5, 31	srl\t$4, $5, 31
+000527f8 ok 4 DSLL r:A0_64,r:A1_64,i:31	dsll\t$4, $5, 31	dsll\t$4, $5, 31
+000527fa ok 4 DSRL r:A0_64,r:A1_64,i:31	dsrl\t$4, $5, 31	dsrl\t$4, $5, 31
+000527fc ok 4 DSLL32 r:A0_64,r:A1_64,i:31	dsll32\t$4, $5, 31	dsll32\t$4, $5, 31
+000527fe ok 4 DSRL32 r:A0_64,r:A1_64,i:31	dsrl32\t$4, $5, 31	dsrl32\t$4, $5, 31
+00060823 ok 4 SUBu r:AT,r:ZERO,r:A2	negu\t$1, $6	subu\t$1, $zero, $6
+0006082f ok 4 DSUBu r:AT_64,r:ZERO_64,r:A2_64	dnegu\t$1, $6	dsubu\t$1, $zero, $6
+00062023 ok 4 SUBu r:A0,r:ZERO,r:A2	negu\t$4, $6	subu\t$4, $zero, $6
+0006202b ok 4 SLTu r:A0,r:ZERO,r:A2	sltu\t$4, $zero, $6	sltu\t$4, $zero, $6
+0006202f ok 4 DSUBu r:A0_64,r:ZERO_64,r:A2_64	dnegu\t$4, $6	dsubu\t$4, $zero, $6
+00240804 ok 4 SLLV r:AT,r:A0,r:AT	sllv\t$1, $4, $1	sllv\t$1, $4, $1
+00240806 ok 4 SRLV r:AT,r:A0,r:AT	srlv\t$1, $4, $1	srlv\t$1, $4, $1
+00240814 ok 4 DSLLV r:AT_64,r:A0_64,r:AT	dsllv\t$1, $4, $1	dsllv\t$1, $4, $1
+00240816 ok 4 DSRLV r:AT_64,r:A0_64,r:AT	dsrlv\t$1, $4, $1	dsrlv\t$1, $4, $1
+00242002 fail 4 -	-
+0024202a ok 4 SLT r:A0,r:AT,r:A0	slt\t$4, $1, $4	slt\t$4, $1, $4
+0024202b ok 4 SLTu r:A0,r:AT,r:A0	sltu\t$4, $1, $4	sltu\t$4, $1, $4
+00242042 fail 4 -	-
+00242046 fail 4 -	-
+00242056 fail 4 -	-
+0024207a fail 4 -	-
+00242082 fail 4 -	-
+00242782 fail 4 -	-
+002427c2 fail 4 -	-
+002427fe fail 4 -	-
+00250804 ok 4 SLLV r:AT,r:A1,r:AT	sllv\t$1, $5, $1	sllv\t$1, $5, $1
+00250806 ok 4 SRLV r:AT,r:A1,r:AT	srlv\t$1, $5, $1	srlv\t$1, $5, $1
+00250814 ok 4 DSLLV r:AT_64,r:A1_64,r:AT	dsllv\t$1, $5, $1	dsllv\t$1, $5, $1
+00250816 ok 4 DSRLV r:AT_64,r:A1_64,r:AT	dsrlv\t$1, $5, $1	dsrlv\t$1, $5, $1
+00252002 fail 4 -	-
+0025203a fail 4 -	-
+0025203e fail 4 -	-
+00252042 fail 4 -	-
+0025207a fail 4 -	-
+0025207e fail 4 -	-
+00252082 fail 4 -	-
+00252782 fail 4 -	-
+002527c2 fail 4 -	-
+002527fa fail 4 -	-
+002527fe fail 4 -	-
+00812025 ok 4 OR r:A0,r:A0,r:AT	or\t$4, $4, $1	or\t$4, $4, $1
+0081202a ok 4 SLT r:A0,r:A0,r:AT	slt\t$4, $4, $1	slt\t$4, $4, $1
+0081202b ok 4 SLTu r:A0,r:A0,r:AT	sltu\t$4, $4, $1	sltu\t$4, $4, $1
+0085202a ok 4 SLT r:A0,r:A0,r:A1	slt\t$4, $4, $5	slt\t$4, $4, $5
+0085202b ok 4 SLTu r:A0,r:A0,r:A1	sltu\t$4, $4, $5	sltu\t$4, $4, $5
+00852046 fail 4 -	-
+00852056 fail 4 -	-
+00a12026 ok 4 XOR r:A0,r:A1,r:AT	xor\t$4, $5, $1	xor\t$4, $5, $1
+00a42004 ok 4 SLLV r:A0,r:A0,r:A1	sllv\t$4, $4, $5	sllv\t$4, $4, $5
+00a42006 ok 4 SRLV r:A0,r:A0,r:A1	srlv\t$4, $4, $5	srlv\t$4, $4, $5
+00a42014 ok 4 DSLLV r:A0_64,r:A0_64,r:A1	dsllv\t$4, $4, $5	dsllv\t$4, $4, $5
+00a42016 ok 4 DSRLV r:A0_64,r:A0_64,r:A1	dsrlv\t$4, $4, $5	dsrlv\t$4, $4, $5
+00a4202a ok 4 SLT r:A0,r:A1,r:A0	slt\t$4, $5, $4	slt\t$4, $5, $4
+00a4202b ok 4 SLTu r:A0,r:A1,r:A0	sltu\t$4, $5, $4	sltu\t$4, $5, $4
+00a42046 fail 4 -	-
+00a42056 fail 4 -	-
+00a62026 ok 4 XOR r:A0,r:A1,r:A2	xor\t$4, $5, $6	xor\t$4, $5, $6
+00a6202a ok 4 SLT r:A0,r:A1,r:A2	slt\t$4, $5, $6	slt\t$4, $5, $6
+00a6202b ok 4 SLTu r:A0,r:A1,r:A2	sltu\t$4, $5, $6	sltu\t$4, $5, $6
+00c52004 ok 4 SLLV r:A0,r:A1,r:A2	sllv\t$4, $5, $6	sllv\t$4, $5, $6
+00c52006 ok 4 SRLV r:A0,r:A1,r:A2	srlv\t$4, $5, $6	srlv\t$4, $5, $6
+00c52014 ok 4 DSLLV r:A0_64,r:A1_64,r:A2	dsllv\t$4, $5, $6	dsllv\t$4, $5, $6
+00c52016 ok 4 DSRLV r:A0_64,r:A1_64,r:A2	dsrlv\t$4, $5, $6	dsrlv\t$4, $5, $6
+00c5202a ok 4 SLT r:A0,r:A2,r:A1	slt\t$4, $6, $5	slt\t$4, $6, $5
+00c5202b ok 4 SLTu r:A0,r:A2,r:A1	sltu\t$4, $6, $5	sltu\t$4, $6, $5
+00c52046 fail 4 -	-
+00c52056 fail 4 -	-
+24010010 ok 4 ADDiu r:AT,r:ZERO,i:16	addiu\t$1, $zero, 16	addiu\t$1, $zero, 16
+24040001 ok 4 ADDiu r:A0,r:ZERO,i:1	addiu\t$4, $zero, 1	addiu\t$4, $zero, 1
+24040010 ok 4 ADDiu r:A0,r:ZERO,i:16	addiu\t$4, $zero, 16	addiu\t$4, $zero, 16
+24a40001 ok 4 ADDiu r:A0,r:A1,i:1	addiu\t$4, $5, 1	addiu\t$4, $5, 1
+28840010 ok 4 SLTi r:A0,r:A0,i:16	slti\t$4, $4, 16	slti\t$4, $4, 16
+28a40010 ok 4 SLTi r:A0,r:A1,i:16	slti\t$4, $5, 16	slti\t$4, $5, 16
+2c840010 ok 4 SLTiu r:A0,r:A0,i:16	sltiu\t$4, $4, 16	sltiu\t$4, $4, 16
+2ca40010 ok 4 SLTiu r:A0,r:A1,i:16	sltiu\t$4, $5, 16	sltiu\t$4, $5, 16
+34018000 ok 4 ORi r:AT,r:ZERO,i:32768	ori\t$1, $zero, 32768	ori\t$1, $zero, 32768
+34048000 ok 4 ORi r:A0,r:ZERO,i:32768	ori\t$4, $zero, 32768	ori\t$4, $zero, 32768
+38840001 ok 4 XORi r:A0,r:A0,i:1	xori\t$4, $4, 1	xori\t$4, $4, 1
+38a40001 ok 4 XORi r:A0,r:A1,i:1	xori\t$4, $5, 1	xori\t$4, $5, 1
+3c010001 ok 4 LUi r:AT,i:1	lui\t$1, 1	lui\t$1, 1
+3c040001 ok 4 LUi r:A0,i:1	lui\t$4, 1	lui\t$4, 1
+64a40001 ok 4 DADDiu r:A0_64,r:A1_64,i:1	daddiu\t$4, $5, 1	daddiu\t$4, $5, 1

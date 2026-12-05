@@ -1,0 +1,7 @@
+# llvm-mc -triple mips-unknown-linux-gnu -mcpu mips32r6 -mattr +micromips,+ginv
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+0002617c ok 4 GINVI_MMR6 r:V0	ginvi\t$2	ginvi\t$2
+0002757c ok 4 GINVT_MMR6 r:V0,i:2	ginvt\t$2, 2	ginvt\t$2, 2
+0004617c ok 4 GINVI_MMR6 r:A0	ginvi\t$4	ginvi\t$4
+0004757c ok 4 GINVT_MMR6 r:A0,i:2	ginvt\t$4, 2	ginvt\t$4, 2

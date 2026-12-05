@@ -1,0 +1,4 @@
+# llvm-mc -triple mips-unknown-linux-gnu -mcpu mips32r6 -mattr -
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+7c41000f fail 4 -	-

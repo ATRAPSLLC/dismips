@@ -1,0 +1,37 @@
+# llvm-mc -triple mips -mcpu mips1 -mattr -
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00010c78 fail 4 -	-
+0004202b ok 4 SLTu r:A0,r:ZERO,r:A0	sltu\t$4, $zero, $4	sltu\t$4, $zero, $4
+00042478 fail 4 -	-
+0005202b ok 4 SLTu r:A0,r:ZERO,r:A1	sltu\t$4, $zero, $5	sltu\t$4, $zero, $5
+0006202b ok 4 SLTu r:A0,r:ZERO,r:A2	sltu\t$4, $zero, $6	sltu\t$4, $zero, $6
+0024202a ok 4 SLT r:A0,r:AT,r:A0	slt\t$4, $1, $4	slt\t$4, $1, $4
+0024202b ok 4 SLTu r:A0,r:AT,r:A0	sltu\t$4, $1, $4	sltu\t$4, $1, $4
+0081202a ok 4 SLT r:A0,r:A0,r:AT	slt\t$4, $4, $1	slt\t$4, $4, $1
+0081202b ok 4 SLTu r:A0,r:A0,r:AT	sltu\t$4, $4, $1	sltu\t$4, $4, $1
+0085202a ok 4 SLT r:A0,r:A0,r:A1	slt\t$4, $4, $5	slt\t$4, $4, $5
+0085202b ok 4 SLTu r:A0,r:A0,r:A1	sltu\t$4, $4, $5	sltu\t$4, $4, $5
+00a12026 ok 4 XOR r:A0,r:A1,r:AT	xor\t$4, $5, $1	xor\t$4, $5, $1
+00a4202a ok 4 SLT r:A0,r:A1,r:A0	slt\t$4, $5, $4	slt\t$4, $5, $4
+00a4202b ok 4 SLTu r:A0,r:A1,r:A0	sltu\t$4, $5, $4	sltu\t$4, $5, $4
+00a62026 ok 4 XOR r:A0,r:A1,r:A2	xor\t$4, $5, $6	xor\t$4, $5, $6
+00a6202a ok 4 SLT r:A0,r:A1,r:A2	slt\t$4, $5, $6	slt\t$4, $5, $6
+00a6202b ok 4 SLTu r:A0,r:A1,r:A2	sltu\t$4, $5, $6	sltu\t$4, $5, $6
+00c5202a ok 4 SLT r:A0,r:A2,r:A1	slt\t$4, $6, $5	slt\t$4, $6, $5
+00c5202b ok 4 SLTu r:A0,r:A2,r:A1	sltu\t$4, $6, $5	sltu\t$4, $6, $5
+24010010 ok 4 ADDiu r:AT,r:ZERO,i:16	addiu\t$1, $zero, 16	addiu\t$1, $zero, 16
+24040001 ok 4 ADDiu r:A0,r:ZERO,i:1	addiu\t$4, $zero, 1	addiu\t$4, $zero, 1
+24040010 ok 4 ADDiu r:A0,r:ZERO,i:16	addiu\t$4, $zero, 16	addiu\t$4, $zero, 16
+24a40001 ok 4 ADDiu r:A0,r:A1,i:1	addiu\t$4, $5, 1	addiu\t$4, $5, 1
+28840010 ok 4 SLTi r:A0,r:A0,i:16	slti\t$4, $4, 16	slti\t$4, $4, 16
+28a40010 ok 4 SLTi r:A0,r:A1,i:16	slti\t$4, $5, 16	slti\t$4, $5, 16
+2c840010 ok 4 SLTiu r:A0,r:A0,i:16	sltiu\t$4, $4, 16	sltiu\t$4, $4, 16
+2ca40010 ok 4 SLTiu r:A0,r:A1,i:16	sltiu\t$4, $5, 16	sltiu\t$4, $5, 16
+34018000 ok 4 ORi r:AT,r:ZERO,i:32768	ori\t$1, $zero, 32768	ori\t$1, $zero, 32768
+34048000 ok 4 ORi r:A0,r:ZERO,i:32768	ori\t$4, $zero, 32768	ori\t$4, $zero, 32768
+38840001 ok 4 XORi r:A0,r:A0,i:1	xori\t$4, $4, 1	xori\t$4, $4, 1
+38a40001 ok 4 XORi r:A0,r:A1,i:1	xori\t$4, $5, 1	xori\t$4, $5, 1
+3c010001 ok 4 LUi r:AT,i:1	lui\t$1, 1	lui\t$1, 1
+3c040001 ok 4 LUi r:A0,i:1	lui\t$4, 1	lui\t$4, 1
+64a40001 fail 4 -	-

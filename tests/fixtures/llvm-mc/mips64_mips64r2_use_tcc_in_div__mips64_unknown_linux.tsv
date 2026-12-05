@@ -1,0 +1,47 @@
+# llvm-mc -triple mips64-unknown-linux -mcpu mips64r2 -mattr +use-tcc-in-div
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00000000 ok 4 SLL r:ZERO,r:ZERO,i:0	nop	sll\t$zero, $zero, 0
+00000012 ok 4 MFLO r:ZERO	mflo\t$zero	mflo\t$zero
+000001f4 ok 4 TEQ r:ZERO,r:ZERO,i:7	teq\t$zero, $zero, 7	teq\t$zero, $zero, 7
+00002012 ok 4 MFLO r:A0	mflo\t$4	mflo\t$4
+0000c012 ok 4 MFLO r:T8	mflo\t$24	mflo\t$24
+0000c812 ok 4 MFLO r:T9	mflo\t$25	mflo\t$25
+0001083e ok 4 DSRL32 r:AT_64,r:AT_64,i:0	dsrl32\t$1, $1, 0	dsrl32\t$1, $1, 0
+00010c38 ok 4 DSLL r:AT_64,r:AT_64,i:16	dsll\t$1, $1, 16	dsll\t$1, $1, 16
+0004202e ok 4 DSUB r:A0_64,r:ZERO_64,r:A0_64	dneg\t$4, $4	dsub\t$4, $zero, $4
+0005202e ok 4 DSUB r:A0_64,r:ZERO_64,r:A1_64	dneg\t$4, $5	dsub\t$4, $zero, $5
+0007000d ok 4 BREAK i:7,i:0	break\t7	break\t7, 0
+0009001e ok 4 DSDIV r:ZERO_64,r:T1_64	ddiv\t$zero, $zero, $9	ddiv\t$zero, $zero, $9
+0009001f ok 4 DUDIV r:ZERO_64,r:T1_64	ddivu\t$zero, $zero, $9	ddivu\t$zero, $zero, $9
+00802025 ok 4 OR r:A0,r:A0,r:ZERO	move\t$4, $4	or\t$4, $4, $zero
+0081001e ok 4 DSDIV r:A0_64,r:AT_64	ddiv\t$zero, $4, $1	ddiv\t$zero, $4, $1
+0081001f ok 4 DUDIV r:A0_64,r:AT_64	ddivu\t$zero, $4, $1	ddivu\t$zero, $4, $1
+0085001e ok 4 DSDIV r:A0_64,r:A1_64	ddiv\t$zero, $4, $5	ddiv\t$zero, $4, $5
+0085001f ok 4 DUDIV r:A0_64,r:A1_64	ddivu\t$zero, $4, $5	ddivu\t$zero, $4, $5
+00a02025 ok 4 OR r:A0,r:A1,r:ZERO	move\t$4, $5	or\t$4, $5, $zero
+00a1001e ok 4 DSDIV r:A1_64,r:AT_64	ddiv\t$zero, $5, $1	ddiv\t$zero, $5, $1
+00a1001f ok 4 DUDIV r:A1_64,r:AT_64	ddivu\t$zero, $5, $1	ddivu\t$zero, $5, $1
+00a6001e ok 4 DSDIV r:A1_64,r:A2_64	ddiv\t$zero, $5, $6	ddiv\t$zero, $5, $6
+00a6001f ok 4 DUDIV r:A1_64,r:A2_64	ddivu\t$zero, $5, $6	ddivu\t$zero, $5, $6
+00c001f4 ok 4 TEQ r:A2,r:ZERO,i:7	teq\t$6, $zero, 7	teq\t$6, $zero, 7
+012001f4 ok 4 TEQ r:T1,r:ZERO,i:7	teq\t$9, $zero, 7	teq\t$9, $zero, 7
+016001f4 ok 4 TEQ r:T3,r:ZERO,i:7	teq\t$11, $zero, 7	teq\t$11, $zero, 7
+018001f4 ok 4 TEQ r:T4,r:ZERO,i:7	teq\t$12, $zero, 7	teq\t$12, $zero, 7
+030c001e ok 4 DSDIV r:T8_64,r:T4_64	ddiv\t$zero, $24, $12	ddiv\t$zero, $24, $12
+030c001f ok 4 DUDIV r:T8_64,r:T4_64	ddivu\t$zero, $24, $12	ddivu\t$zero, $24, $12
+032b001e ok 4 DSDIV r:T9_64,r:T3_64	ddiv\t$zero, $25, $11	ddiv\t$zero, $25, $11
+032b001f ok 4 DUDIV r:T9_64,r:T3_64	ddivu\t$zero, $25, $11	ddivu\t$zero, $25, $11
+24010002 ok 4 ADDiu r:AT,r:ZERO,i:2	addiu\t$1, $zero, 2	addiu\t$1, $zero, 2
+2401000f ok 4 ADDiu r:AT,r:ZERO,i:15	addiu\t$1, $zero, 15	addiu\t$1, $zero, 15
+24018000 ok 4 ADDiu r:AT,r:ZERO,i:-32768	addiu\t$1, $zero, -32768	addiu\t$1, $zero, -32768
+2401ffff ok 4 ADDiu r:AT,r:ZERO,i:-1	addiu\t$1, $zero, -1	addiu\t$1, $zero, -1
+34018000 ok 4 ORi r:AT,r:ZERO,i:32768	ori\t$1, $zero, 32768	ori\t$1, $zero, 32768
+3401ffff ok 4 ORi r:AT,r:ZERO,i:65535	ori\t$1, $zero, 65535	ori\t$1, $zero, 65535
+3421a5a5 ok 4 ORi r:AT,r:AT,i:42405	ori\t$1, $1, 42405	ori\t$1, $1, 42405
+3421fffe ok 4 ORi r:AT,r:AT,i:65534	ori\t$1, $1, 65534	ori\t$1, $1, 65534
+3421ffff ok 4 ORi r:AT,r:AT,i:65535	ori\t$1, $1, 65535	ori\t$1, $1, 65535
+3c010001 ok 4 LUi r:AT,i:1	lui\t$1, 1	lui\t$1, 1
+3c010fff ok 4 LUi r:AT,i:4095	lui\t$1, 4095	lui\t$1, 4095
+3c011000 ok 4 LUi r:AT,i:4096	lui\t$1, 4096	lui\t$1, 4096
+3c01ffff ok 4 LUi r:AT,i:65535	lui\t$1, 65535	lui\t$1, 65535

@@ -1,0 +1,13 @@
+# llvm-mc -triple mipsel-unknown-linux -mcpu - -mattr +dsp
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+0a59757f ok 4 LHX r:T3,r:K1,r:S5	lhx\t$11, $21($27)	lhx\t$11, $21($27)
+0a60967f ok 4 LWX r:T4,r:GP,r:S6	lwx\t$12, $22($gp)	lwx\t$12, $22($gp)
+10a86000 ok 4 MFHI_DSP r:S5,r:AC3	mfhi\t$21, $ac3	mfhi\t$21, $ac3
+1118a002 ok 4 MTHI_DSP r:HI3,r:S5	mthi\t$21, $ac3	mthi\t$21, $ac3
+12a86000 ok 4 MFLO_DSP r:S5,r:AC3	mflo\t$21, $ac3	mflo\t$21, $ac3
+1318a002 ok 4 MTLO_DSP r:LO3,r:S5	mtlo\t$21, $ac3	mtlo\t$21, $ac3
+8a51547f ok 4 LBUX r:T2,r:K0,r:S4	lbux\t$10, $20($26)	lbux\t$10, $20($26)
+b80e307c ok 4 SHILO r:AC1,i:3,r:AC1	shilo\t$ac1, 3	shilo\t$ac1, 3
+f814a07c ok 4 WRDSP r:A1,i:2	wrdsp\t$5, 2	wrdsp\t$5, 2
+f8fca07c ok 4 WRDSP r:A1,i:31	wrdsp\t$5	wrdsp\t$5, 31

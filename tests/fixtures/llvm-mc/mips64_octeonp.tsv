@@ -1,0 +1,8 @@
+# llvm-mc -triple mips64 -mcpu octeon+ -mattr -
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00010c38 ok 4 DSLL r:AT_64,r:AT_64,i:16	dsll\t$1, $1, 16	dsll\t$1, $1, 16
+24a10008 ok 4 ADDiu r:AT,r:A1,i:8	addiu\t$1, $5, 8	addiu\t$1, $5, 8
+64a10008 ok 4 DADDiu r:AT_64,r:A1_64,i:8	daddiu\t$1, $5, 8	daddiu\t$1, $5, 8
+70220018 ok 4 SAA r:V0_64,r:AT_64	saa\t$2, ($1)	saa\t$2, ($1)
+70220019 ok 4 SAAD r:V0_64,r:AT_64	saad\t$2, ($1)	saad\t$2, ($1)

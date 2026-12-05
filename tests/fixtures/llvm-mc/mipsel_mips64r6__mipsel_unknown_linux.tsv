@@ -1,0 +1,202 @@
+# llvm-mc -triple mipsel-unknown-linux -mcpu mips64r6 -mattr -
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+000019f8 ok 4 JIALC64 r:T9_64,i:0	jalrc\t$25	jialc\t$25, 0
+00001bd8 ok 4 JIC64 r:K1_64,i:0	jrc\t$27	jic\t$27, 0
+000105d8 ok 4 JIC64 r:A1_64,i:256	jic\t$5, 256	jic\t$5, 256
+000105f8 ok 4 JIALC64 r:A1_64,i:256	jialc\t$5, 256	jialc\t$5, 256
+00503840 ok 4 DMFC0 r:T8_64,r:COP010,i:0	dmfc0\t$24, $10, 0	dmfc0\t$24, $10, 0
+0050a440 ok 4 DMTC0 r:COP010,r:A0_64,i:0	dmtc0\t$4, $10, 0	dmtc0\t$4, $10, 0
+00606041 ok 4 DI r:ZERO	di	di\t$zero
+00607e41 ok 4 DI r:FP	di\t$fp	di\t$fp
+01000020 ok 4 BOVC r:ZERO,r:ZERO,i:8	bovc\t$zero, $zero, 8	bovc\t$zero, $zero, 8
+01000060 ok 4 BNVC r:ZERO,r:ZERO,i:8	bnvc\t$zero, $zero, 8	bnvc\t$zero, $zero, 8
+01002045 ok 4 BC1EQZ r:D0_64,i:8	bc1eqz $f0, 8	bc1eqz $f0, 8
+01003f45 ok 4 BC1EQZ r:D31_64,i:8	bc1eqz $f31, 8	bc1eqz $f31, 8
+01004020 ok 4 BOVC r:V0,r:ZERO,i:8	bovc\t$2, $zero, 8	bovc\t$2, $zero, 8
+01004060 ok 4 BNVC r:V0,r:ZERO,i:8	bnvc\t$2, $zero, 8	bnvc\t$2, $zero, 8
+01008220 ok 4 BOVC r:A0,r:V0,i:8	bovc\t$4, $2, 8	bovc\t$4, $2, 8
+01008260 ok 4 BNVC r:A0,r:V0,i:8	bnvc\t$4, $2, 8	bnvc\t$4, $2, 8
+0100a045 ok 4 BC1NEZ r:D0_64,i:8	bc1nez $f0, 8	bc1nez $f0, 8
+0100bf45 ok 4 BC1NEZ r:D31_64,i:8	bc1nez $f31, 8	bc1nez $f31, 8
+01780840 ok 4 MFC0 r:T0,r:COP015,i:1	mfc0\t$8, $15, 1	mfc0\t$8, $15, 1
+01788940 ok 4 MTC0 r:COP015,r:T1,i:1	mtc0\t$9, $15, 1	mtc0\t$9, $15, 1
+02002049 ok 4 BC2EQZ r:COP20,i:12	bc2eqz $0, 12	bc2eqz $0, 12
+02003f49 ok 4 BC2EQZ r:COP231,i:12	bc2eqz $31, 12	bc2eqz $31, 12
+0200a049 ok 4 BC2NEZ r:COP20,i:12	bc2nez $0, 12	bc2nez $0, 12
+0200bf49 ok 4 BC2NEZ r:COP231,i:12	bc2nez $31, 12	bc2nez $31, 12
+04004230 ok 4 ANDi r:V0,r:V0,i:4	andi\t$2, $2, 4	andi\t$2, $2, 4
+04004234 ok 4 ORi r:V0,r:V0,i:4	ori\t$2, $2, 4	ori\t$2, $2, 4
+04006041 ok 4 EVP r:ZERO	evp\t$zero	evp\t$zero
+04007041 ok 4 EVP r:S0	evp\t$16	evp\t$16
+05001704 ok 4 SIGRIE i:5	sigrie\t5	sigrie\t5
+09048000 ok 4 JR_HB64_R6 r:A0_64	jr.hb\t$4	jr.hb\t$4
+0924a000 ok 4 JALR_HB64 r:A0_64,r:A1_64	jalr.hb\t$4, $5	jalr.hb\t$4, $5
+09fc8000 ok 4 JALR_HB64 r:RA_64,r:A0_64	jalr.hb\t$4	jalr.hb\t$ra, $4
+0a002925 ok 4 ADDiu r:T1,r:T1,i:10	addiu\t$9, $9, 10	addiu\t$9, $9, 10
+0e000000 ok 4 SDBBP_R6 i:0	sdbbp	sdbbp\t0
+0f000000 ok 4 SYNC i:0	sync	sync 0
+10080246 ok 4 SEL_S r:F0,r:F0,r:F1,r:F2	sel.s\t$f0, $f1, $f2	sel.s\t$f0, $f1, $f2
+10082246 ok 4 SEL_D r:D0_64,r:D0_64,r:D1_64,r:D2_64	sel.d\t$f0, $f1, $f2	sel.d\t$f0, $f1, $f2
+14100446 ok 4 SELEQZ_S r:F0,r:F2,r:F4	seleqz.s\t$f0, $f2, $f4	seleqz.s\t$f0, $f2, $f4
+14102446 ok 4 SELEQZ_D r:D0_64,r:D2_64,r:D4_64	seleqz.d\t$f0, $f2, $f4	seleqz.d\t$f0, $f2, $f4
+16410046 ok 4 RSQRT_S r:F4,r:F8	rsqrt.s\t$f4, $f8	rsqrt.s\t$f4, $f8
+17100446 ok 4 SELNEZ_S r:F0,r:F2,r:F4	selnez.s\t$f0, $f2, $f4	selnez.s\t$f0, $f2, $f4
+17102446 ok 4 SELNEZ_D r:D0_64,r:D2_64,r:D4_64	selnez.d\t$f0, $f2, $f4	selnez.d\t$f0, $f2, $f4
+190080ec ok 4 ADDIUPC r:A0,i:100	lapc\t$4, 100	addiupc\t$4, 100
+1c100446 ok 4 MIN_S r:F0,r:F2,r:F4	min.s\t$f0, $f2, $f4	min.s\t$f0, $f2, $f4
+1c102446 ok 4 MIN_D r:D0_64,r:D2_64,r:D4_64	min.d\t$f0, $f2, $f4	min.d\t$f0, $f2, $f4
+1d100446 ok 4 MINA_S r:F0,r:F2,r:F4	mina.s\t$f0, $f2, $f4	mina.s\t$f0, $f2, $f4
+1d102446 ok 4 MINA_D r:D0_64,r:D2_64,r:D4_64	mina.d\t$f0, $f2, $f4	mina.d\t$f0, $f2, $f4
+1e100446 ok 4 MAX_S r:F0,r:F2,r:F4	max.s\t$f0, $f2, $f4	max.s\t$f0, $f2, $f4
+1e102446 ok 4 MAX_D r:D0_64,r:D2_64,r:D4_64	max.d\t$f0, $f2, $f4	max.d\t$f0, $f2, $f4
+1f100446 ok 4 MAXA_S r:F0,r:F2,r:F4	maxa.s\t$f0, $f2, $f4	maxa.s\t$f0, $f2, $f4
+1f102446 ok 4 MAXA_D r:D0_64,r:D2_64,r:D4_64	maxa.d\t$f0, $f2, $f4	maxa.d\t$f0, $f2, $f4
+2020027c ok 4 BITSWAP r:A0,r:V0	bitswap\t$4, $2	bitswap\t$4, $2
+20606041 ok 4 EI r:ZERO	ei	ei\t$zero
+20606e41 ok 4 EI r:T6	ei\t$14	ei\t$14
+24006041 ok 4 DVP r:ZERO	dvp\t$zero	dvp\t$zero
+24007141 ok 4 DVP r:S1	dvp\t$17	dvp\t$17
+2420027c ok 4 DBITSWAP r:A0_64,r:V0_64	dbitswap\t$4, $2	dbitswap\t$4, $2
+2504a17c ok 4 CACHE_R6 r:A1,i:8,i:1	cache\t1, 8($5)	cache\t1, 8($5)
+2578e003 ok 4 OR r:T7,r:RA,r:ZERO	move\t$15, $ra	or\t$15, $ra, $zero
+26ec6f7e ok 4 SC_R6 r:T7,r:T7,r:S3,i:-40	sc\t$15, -40($19)	sc\t$15, -40($19)
+2d78e003 ok 4 DADDu r:T7_64,r:RA_64,r:ZERO_64	move\t$15, $ra	daddu\t$15, $ra, $zero
+3000ea00 ok 4 TGE r:A3,r:T2,i:0	tge\t$7, $10	tge\t$7, $10, 0
+3055b300 ok 4 TGE r:A1,r:S3,i:340	tge\t$5, $19, 340	tge\t$5, $19, 340
+30817949 ok 4 SWC2_R6 r:COP225,r:S0,i:304	swc2\t$25, 304($16)	swc2\t$25, 304($16)
+3100dc02 ok 4 TGEU r:S6,r:GP,i:0	tgeu\t$22, $gp	tgeu\t$22, $gp, 0
+3200ed01 ok 4 TLT r:T7,r:T5,i:0	tlt\t$15, $13	tlt\t$15, $13, 0
+33007001 ok 4 TLTU r:T3,r:S0,i:0	tltu\t$11, $16	tltu\t$11, $16, 0
+33fe1d02 ok 4 TLTU r:S0,r:SP,i:1016	tltu\t$16, $sp, 1016	tltu\t$16, $sp, 1016
+34000300 ok 4 TEQ r:ZERO,r:V1,i:0	teq\t$zero, $3	teq\t$zero, $3, 0
+34124374 ok 4 DAUI r:V1_64,r:V0_64,i:4660	daui\t$3, $2, 4660	daui\t$3, $2, 4660
+349ba700 ok 4 TEQ r:A1,r:A3,i:620	teq\t$5, $7, 620	teq\t$5, $7, 620
+3504a17c ok 4 PREF_R6 r:A1,i:8,i:1	pref\t1, 8($5)	pref\t1, 8($5)
+35106400 ok 4 SELEQZ64 r:V0_64,r:V1_64,r:A0_64	seleqz\t$2, $3, $4	seleqz\t$2, $3, $4
+3600d100 ok 4 TNE r:A2,r:S1,i:0	tne\t$6, $17	tne\t$6, $17, 0
+37106400 ok 4 SELNEZ64 r:V0_64,r:V1_64,r:A0_64	selnez\t$2, $3, $4	selnez\t$2, $3, $4
+3738e07f ok 4 LLD_R6 r:ZERO,r:RA,i:112	lld\t$zero, 112($ra)	lld\t$zero, 112($ra)
+38007fec ok 4 ALUIPC r:V1,i:56	aluipc\t$3, 56	aluipc\t$3, 56
+40000000 ok 4 SSNOP 	ssnop	ssnop
+40000558 ok 4 BLEZC r:A1,i:260	blezc\t$5, 260	blezc\t$5, 260
+4000055c ok 4 BGTZC r:A1,i:260	bgtzc\t$5, 260	bgtzc\t$5, 260
+40004318 ok 4 BGEUC r:V0,r:V1,i:260	bgeuc\t$2, $3, 260	bgeuc\t$2, $3, 260
+40004358 ok 4 BGEC r:V0,r:V1,i:260	bgec\t$2, $3, 260	bgec\t$2, $3, 260
+4000a558 ok 4 BGEZC r:A1,i:260	bgezc\t$5, 260	bgezc\t$5, 260
+4000a55c ok 4 BLTZC r:A1,i:260	bltzc\t$5, 260	bltzc\t$5, 260
+4000a61c ok 4 BLTUC r:A1,r:A2,i:260	bltuc\t$5, $6, 260	bltuc\t$5, $6, 260
+4000a620 ok 4 BEQC r:A1,r:A2,i:260	beqc\t$5, $6, 260	beqc\t$5, $6, 260
+4000a65c ok 4 BLTC r:A1,r:A2,i:260	bltc\t$5, $6, 260	bltc\t$5, $6, 260
+4000a660 ok 4 BNEC r:A1,r:A2,i:260	bnec\t$5, $6, 260	bnec\t$5, $6, 260
+40010000 ok 4 PAUSE 	pause	pause
+430048ec ok 4 LWPC r:V0,i:268	lwpc\t$2, 268	lwpc\t$2, 268
+430050ec ok 4 LWUPC r:V0,i:268	lwupc\t$2, 268	lwupc\t$2, 268
+430dc849 ok 4 LDC2_R6 r:COP28,r:AT,i:-701	ldc2\t$8, -701($1)	ldc2\t$8, -701($1)
+483c58ec ok 4 LDPC r:V0_64,i:123456	ldpc\t$2, 123456	ldpc\t$2, 123456
+4d010218 ok 4 BLEZALC r:V0,i:1336	blezalc\t$2, 1336	blezalc\t$2, 1336
+4d01021c ok 4 BGTZALC r:V0,i:1336	bgtzalc\t$2, 1336	bgtzalc\t$2, 1336
+4d010220 ok 4 BEQZALC r:V0,i:1336	beqzalc\t$2, 1336	beqzalc\t$2, 1336
+4d010260 ok 4 BNEZALC r:V0,i:1336	bnezalc\t$2, 1336	bnezalc\t$2, 1336
+4d014218 ok 4 BGEZALC r:V0,i:1336	bgezalc\t$2, 1336	bgezalc\t$2, 1336
+4d01421c ok 4 BLTZALC r:V0,i:1336	bltzalc\t$2, 1336	bltzalc\t$2, 1336
+4f000000 ok 4 SYNC i:1	sync 1	sync 1
+50e88003 ok 4 CLZ_R6 r:SP,r:GP	clz\t$sp, $gp	clz\t$sp, $gp
+5158a000 ok 4 CLO_R6 r:T3,r:A1	clo\t$11, $5	clo\t$11, $5
+52802003 ok 4 DCLZ_R6 r:S0_64,r:T9_64	dclz\t$16, $25	dclz\t$16, $25
+5390c000 ok 4 DCLO_R6 r:S2_64,r:A2_64	dclo\t$18, $6	dclo\t$18, $6
+6423437c ok 4 DALIGN r:A0_64,r:V0_64,r:V1_64,i:5	dalign\t$4, $2, $3, 5	dalign\t$4, $2, $3, 5
+72215300 ok 4 TLT r:V0,r:S3,i:133	tlt\t$2, $19, 133	tlt\t$2, $19, 133
+7592f449 ok 4 SDC2_R6 r:COP220,r:S2,i:629	sdc2\t$20, 629($18)	sdc2\t$20, 629($18)
+76dde800 ok 4 TNE r:A3,r:T0,i:885	tne\t$7, $8, 885	tne\t$7, $8, 885
+78566604 ok 4 DAHI r:V1_64,r:V1_64,i:22136	dahi\t$3, $3, 22136	dahi\t$3, $3, 22136
+80188446 ok 4 CMP_F_S r:F2,r:F3,r:F4	cmp.af.s\t$f2, $f3, $f4	cmp.af.s\t$f2, $f3, $f4
+8018a446 ok 4 CMP_F_D r:D2_64,r:D3_64,r:D4_64	cmp.af.d\t$f2, $f3, $f4	cmp.af.d\t$f2, $f3, $f4
+81188446 ok 4 CMP_UN_S r:F2,r:F3,r:F4	cmp.un.s\t$f2, $f3, $f4	cmp.un.s\t$f2, $f3, $f4
+8118a446 ok 4 CMP_UN_D r:D2_64,r:D3_64,r:D4_64	cmp.un.d\t$f2, $f3, $f4	cmp.un.d\t$f2, $f3, $f4
+82188446 ok 4 CMP_EQ_S r:F2,r:F3,r:F4	cmp.eq.s\t$f2, $f3, $f4	cmp.eq.s\t$f2, $f3, $f4
+8218a446 ok 4 CMP_EQ_D r:D2_64,r:D3_64,r:D4_64	cmp.eq.d\t$f2, $f3, $f4	cmp.eq.d\t$f2, $f3, $f4
+83188446 ok 4 CMP_UEQ_S r:F2,r:F3,r:F4	cmp.ueq.s\t$f2, $f3, $f4	cmp.ueq.s\t$f2, $f3, $f4
+8318a446 ok 4 CMP_UEQ_D r:D2_64,r:D3_64,r:D4_64	cmp.ueq.d\t$f2, $f3, $f4	cmp.ueq.d\t$f2, $f3, $f4
+84188446 ok 4 CMP_LT_S r:F2,r:F3,r:F4	cmp.lt.s\t$f2, $f3, $f4	cmp.lt.s\t$f2, $f3, $f4
+8418a446 ok 4 CMP_LT_D r:D2_64,r:D3_64,r:D4_64	cmp.lt.d\t$f2, $f3, $f4	cmp.lt.d\t$f2, $f3, $f4
+85188446 ok 4 CMP_ULT_S r:F2,r:F3,r:F4	cmp.ult.s\t$f2, $f3, $f4	cmp.ult.s\t$f2, $f3, $f4
+8518a446 ok 4 CMP_ULT_D r:D2_64,r:D3_64,r:D4_64	cmp.ult.d\t$f2, $f3, $f4	cmp.ult.d\t$f2, $f3, $f4
+86188446 ok 4 CMP_LE_S r:F2,r:F3,r:F4	cmp.le.s\t$f2, $f3, $f4	cmp.le.s\t$f2, $f3, $f4
+8618a446 ok 4 CMP_LE_D r:D2_64,r:D3_64,r:D4_64	cmp.le.d\t$f2, $f3, $f4	cmp.le.d\t$f2, $f3, $f4
+87188446 ok 4 CMP_ULE_S r:F2,r:F3,r:F4	cmp.ule.s\t$f2, $f3, $f4	cmp.ule.s\t$f2, $f3, $f4
+8718a446 ok 4 CMP_ULE_D r:D2_64,r:D3_64,r:D4_64	cmp.ule.d\t$f2, $f3, $f4	cmp.ule.d\t$f2, $f3, $f4
+88188446 ok 4 CMP_SAF_S r:F2,r:F3,r:F4	cmp.saf.s\t$f2, $f3, $f4	cmp.saf.s\t$f2, $f3, $f4
+8818a446 ok 4 CMP_SAF_D r:D2_64,r:D3_64,r:D4_64	cmp.saf.d\t$f2, $f3, $f4	cmp.saf.d\t$f2, $f3, $f4
+89188446 ok 4 CMP_SUN_S r:F2,r:F3,r:F4	cmp.sun.s\t$f2, $f3, $f4	cmp.sun.s\t$f2, $f3, $f4
+8918a446 ok 4 CMP_SUN_D r:D2_64,r:D3_64,r:D4_64	cmp.sun.d\t$f2, $f3, $f4	cmp.sun.d\t$f2, $f3, $f4
+8a188446 ok 4 CMP_SEQ_S r:F2,r:F3,r:F4	cmp.seq.s\t$f2, $f3, $f4	cmp.seq.s\t$f2, $f3, $f4
+8a18a446 ok 4 CMP_SEQ_D r:D2_64,r:D3_64,r:D4_64	cmp.seq.d\t$f2, $f3, $f4	cmp.seq.d\t$f2, $f3, $f4
+8b188446 ok 4 CMP_SUEQ_S r:F2,r:F3,r:F4	cmp.sueq.s\t$f2, $f3, $f4	cmp.sueq.s\t$f2, $f3, $f4
+8b18a446 ok 4 CMP_SUEQ_D r:D2_64,r:D3_64,r:D4_64	cmp.sueq.d\t$f2, $f3, $f4	cmp.sueq.d\t$f2, $f3, $f4
+8c188446 ok 4 CMP_SLT_S r:F2,r:F3,r:F4	cmp.slt.s\t$f2, $f3, $f4	cmp.slt.s\t$f2, $f3, $f4
+8c18a446 ok 4 CMP_SLT_D r:D2_64,r:D3_64,r:D4_64	cmp.slt.d\t$f2, $f3, $f4	cmp.slt.d\t$f2, $f3, $f4
+8d188446 ok 4 CMP_SULT_S r:F2,r:F3,r:F4	cmp.sult.s\t$f2, $f3, $f4	cmp.sult.s\t$f2, $f3, $f4
+8d18a446 ok 4 CMP_SULT_D r:D2_64,r:D3_64,r:D4_64	cmp.sult.d\t$f2, $f3, $f4	cmp.sult.d\t$f2, $f3, $f4
+8e080000 ok 4 SDBBP_R6 i:34	sdbbp\t34	sdbbp\t34
+8e188446 ok 4 CMP_SLE_S r:F2,r:F3,r:F4	cmp.sle.s\t$f2, $f3, $f4	cmp.sle.s\t$f2, $f3, $f4
+8e18a446 ok 4 CMP_SLE_D r:D2_64,r:D3_64,r:D4_64	cmp.sle.d\t$f2, $f3, $f4	cmp.sle.d\t$f2, $f3, $f4
+8f188446 ok 4 CMP_SULE_S r:F2,r:F3,r:F4	cmp.sule.s\t$f2, $f3, $f4	cmp.sule.s\t$f2, $f3, $f4
+8f18a446 ok 4 CMP_SULE_D r:D2_64,r:D3_64,r:D4_64	cmp.sule.d\t$f2, $f3, $f4	cmp.sule.d\t$f2, $f3, $f4
+9046a0d8 ok 4 BEQZC64 r:A1_64,i:72260	beqzc\t$5, 72260	beqzc\t$5, 72260
+9046a0f8 ok 4 BNEZC64 r:A1_64,i:72260	bnezc\t$5, 72260	bnezc\t$5, 72260
+95342046 ok 4 RECIP_D64 r:D18_64,r:D6_64	recip.d\t$f18, $f6	recip.d\t$f18, $f6
+96e02046 ok 4 RSQRT_D64 r:D2_64,r:D28_64	rsqrt.d\t$f2, $f28	rsqrt.d\t$f2, $f28
+98106400 ok 4 MUL_R6 r:V0,r:V1,r:A0	mul\t$2, $3, $4	mul\t$2, $3, $4
+98180446 ok 4 MADDF_S r:F2,r:F2,r:F3,r:F4	maddf.s\t$f2, $f3, $f4	maddf.s\t$f2, $f3, $f4
+98182446 ok 4 MADDF_D r:D2_64,r:D2_64,r:D3_64,r:D4_64	maddf.d\t$f2, $f3, $f4	maddf.d\t$f2, $f3, $f4
+99106400 ok 4 MULU r:V0,r:V1,r:A0	mulu\t$2, $3, $4	mulu\t$2, $3, $4
+99180446 ok 4 MSUBF_S r:F2,r:F2,r:F3,r:F4	msubf.s\t$f2, $f3, $f4	msubf.s\t$f2, $f3, $f4
+99182446 ok 4 MSUBF_D r:D2_64,r:D2_64,r:D3_64,r:D4_64	msubf.d\t$f2, $f3, $f4	msubf.d\t$f2, $f3, $f4
+9a106400 ok 4 DIV r:V0,r:V1,r:A0	div\t$2, $3, $4	div\t$2, $3, $4
+9a200046 ok 4 RINT_S r:F2,r:F4	rint.s\t$f2, $f4	rint.s\t$f2, $f4
+9a202046 ok 4 RINT_D r:D2_64,r:D4_64	rint.d\t$f2, $f4	rint.d\t$f2, $f4
+9b106400 ok 4 DIVU r:V0,r:V1,r:A0	divu\t$2, $3, $4	divu\t$2, $3, $4
+9b141104 ok 4 BAL i:21104	bal\t21104	bal\t21104
+9b200046 ok 4 CLASS_S r:F2,r:F4	class.s\t$f2, $f4	class.s\t$f2, $f4
+9b202046 ok 4 CLASS_D r:D2_64,r:D4_64	class.d\t$f2, $f4	class.d\t$f2, $f4
+9c106400 ok 4 DMUL_R6 r:V0_64,r:V1_64,r:A0_64	dmul\t$2, $3, $4	dmul\t$2, $3, $4
+9d106400 ok 4 DMULU r:V0_64,r:V1_64,r:A0_64	dmulu\t$2, $3, $4	dmulu\t$2, $3, $4
+9e106400 ok 4 DDIV r:V0_64,r:V1_64,r:A0_64	ddiv\t$2, $3, $4	ddiv\t$2, $3, $4
+9f106400 ok 4 DDIVU r:V0_64,r:V1_64,r:A0_64	ddivu\t$2, $3, $4	ddivu\t$2, $3, $4
+a022437c ok 4 ALIGN r:A0,r:V0,r:V1,i:2	align\t$4, $2, $3, 2	align\t$4, $2, $3, 2
+a7e6af7f ok 4 SCD_R6 r:T7,r:T7,r:SP,i:-51	scd\t$15, -51($sp)	scd\t$15, -51($sp)
+b6b3427e ok 4 LL_R6 r:V0,r:S2,i:-153	ll\t$2, -153($18)	ll\t$2, -153($18)
+b7345249 ok 4 LWC2_R6 r:COP218,r:A2,i:-841	lwc2\t$18, -841($6)	lwc2\t$18, -841($6)
+b89637c8 ok 4 BC i:14572260	bc\t14572260	bc\t14572260
+b89637e8 ok 4 BALC i:14572260	balc\t14572260	balc\t14572260
+c5106400 ok 4 LSA_R6 r:V0,r:V1,r:A0,i:4	lsa\t$2, $3, $4, 4	lsa\t$2, $3, $4, 4
+cdab7e04 ok 4 DATI r:V1_64,r:V1_64,i:43981	dati\t$3, $3, 43981	dati\t$3, $3, 43981
+d5106400 ok 4 DLSA_R6 r:V0_64,r:V1_64,r:A0_64,i:4	dlsa\t$2, $3, $4, 4	dlsa\t$2, $3, $4, 4
+d5f00046 ok 4 RECIP_S r:F3,r:F30	recip.s\t$f3, $f30	recip.s\t$f3, $f30
+d8106400 ok 4 MUH r:V0,r:V1,r:A0	muh\t$2, $3, $4	muh\t$2, $3, $4
+d9106400 ok 4 MUHU r:V0,r:V1,r:A0	muhu\t$2, $3, $4	muhu\t$2, $3, $4
+da106400 ok 4 MOD r:V0,r:V1,r:A0	mod\t$2, $3, $4	mod\t$2, $3, $4
+db106400 ok 4 MODU r:V0,r:V1,r:A0	modu\t$2, $3, $4	modu\t$2, $3, $4
+dc106400 ok 4 DMUH r:V0_64,r:V1_64,r:A0_64	dmuh\t$2, $3, $4	dmuh\t$2, $3, $4
+dd106400 ok 4 DMUHU r:V0_64,r:V1_64,r:A0_64	dmuhu\t$2, $3, $4	dmuhu\t$2, $3, $4
+de106400 ok 4 DMOD r:V0_64,r:V1_64,r:A0_64	dmod\t$2, $3, $4	dmod\t$2, $3, $4
+df106400 ok 4 DMODU r:V0_64,r:V1_64,r:A0_64	dmodu\t$2, $3, $4	dmodu\t$2, $3, $4
+e9ff433c ok 4 AUI r:V1,r:V0,i:65513	aui\t$3, $2, 65513	aui\t$3, $2, 65513
+f15e8e02 ok 4 TGEU r:S4,r:T6,i:379	tgeu\t$20, $14, 379	tgeu\t$20, $14, 379
+faff0218 ok 4 BLEZALC r:V0,i:-20	blezalc\t$2, -20	blezalc\t$2, -20
+faff021c ok 4 BGTZALC r:V0,i:-20	bgtzalc\t$2, -20	bgtzalc\t$2, -20
+faff0558 ok 4 BLEZC r:A1,i:-20	blezc\t$5, -20	blezc\t$5, -20
+faff055c ok 4 BGTZC r:A1,i:-20	bgtzc\t$5, -20	bgtzc\t$5, -20
+faff4218 ok 4 BGEZALC r:V0,i:-20	bgezalc\t$2, -20	bgezalc\t$2, -20
+faff421c ok 4 BLTZALC r:V0,i:-20	bltzalc\t$2, -20	bltzalc\t$2, -20
+faff4318 ok 4 BGEUC r:V0,r:V1,i:-20	bgeuc\t$2, $3, -20	bgeuc\t$2, $3, -20
+faff4358 ok 4 BGEC r:V0,r:V1,i:-20	bgec\t$2, $3, -20	bgec\t$2, $3, -20
+faff4360 ok 4 BNEC r:V0,r:V1,i:-20	bnec\t$2, $3, -20	bnec\t$2, $3, -20
+faff5fd8 ok 4 BEQZC64 r:V0_64,i:-20	beqzc\t$2, -20	beqzc\t$2, -20
+faff5ff8 ok 4 BNEZC64 r:V0_64,i:-20	bnezc\t$2, -20	bnezc\t$2, -20
+faffa558 ok 4 BGEZC r:A1,i:-20	bgezc\t$5, -20	bgezc\t$5, -20
+faffa55c ok 4 BLTZC r:A1,i:-20	bltzc\t$5, -20	bltzc\t$5, -20
+faffa61c ok 4 BLTUC r:A1,r:A2,i:-20	bltuc\t$5, $6, -20	bltuc\t$5, $6, -20
+faffa65c ok 4 BLTC r:A1,r:A2,i:-20	bltc\t$5, $6, -20	bltc\t$5, $6, -20
+ffff7eec ok 4 AUIPC r:V1,i:-1	auipc\t$3, -1	auipc\t$3, -1

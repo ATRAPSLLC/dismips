@@ -1,0 +1,22 @@
+# llvm-mc -triple mips-unknown-linux-gnu -mcpu mips32r5 -mattr +micromips,+virt
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+0000017c ok 4 TLBGP_MM 	tlbgp	tlbgp
+0000117c ok 4 TLBGR_MM 	tlbgr	tlbgr
+0000217c ok 4 TLBGWI_MM 	tlbgwi	tlbgwi
+0000317c ok 4 TLBGWR_MM 	tlbgwr	tlbgwr
+0000417c ok 4 TLBGINV_MM 	tlbginv	tlbginv
+0000517c ok 4 TLBGINVF_MM 	tlbginvf	tlbginvf
+0000c37c ok 4 HYPCALL_MM i:0	hypcall	hypcall\t0
+000ac37c ok 4 HYPCALL_MM i:10	hypcall\t10	hypcall\t10
+008504f4 ok 4 MFHGC0_MM r:A0,r:COP05,i:0	mfhgc0\t$4, $5, 0	mfhgc0\t$4, $5, 0
+008504fc ok 4 MFGC0_MM r:A0,r:COP05,i:0	mfgc0\t$4, $5, 0	mfgc0\t$4, $5, 0
+008514f4 ok 4 MFHGC0_MM r:A0,r:COP05,i:2	mfhgc0\t$4, $5, 2	mfhgc0\t$4, $5, 2
+008514fc ok 4 MFGC0_MM r:A0,r:COP05,i:2	mfgc0\t$4, $5, 2	mfgc0\t$4, $5, 2
+00a404f4 ok 4 MFHGC0_MM r:A1,r:COP04,i:0	mfhgc0\t$5, $4, 0	mfhgc0\t$5, $4, 0
+00a406f4 ok 4 MTHGC0_MM r:COP04,r:A1,i:0	mthgc0\t$5, $4, 0	mthgc0\t$5, $4, 0
+00a406fc ok 4 MTGC0_MM r:COP04,r:A1,i:0	mtgc0\t$5, $4, 0	mtgc0\t$5, $4, 0
+00a40ef4 ok 4 MTHGC0_MM r:COP04,r:A1,i:1	mthgc0\t$5, $4, 1	mthgc0\t$5, $4, 1
+00a416f4 ok 4 MTHGC0_MM r:COP04,r:A1,i:2	mthgc0\t$5, $4, 2	mthgc0\t$5, $4, 2
+00a416fc ok 4 MTGC0_MM r:COP04,r:A1,i:2	mtgc0\t$5, $4, 2	mtgc0\t$5, $4, 2
+00a43cf4 ok 4 MFHGC0_MM r:A1,r:COP04,i:7	mfhgc0\t$5, $4, 7	mfhgc0\t$5, $4, 7

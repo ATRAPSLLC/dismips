@@ -1,0 +1,35 @@
+# llvm-mc -triple mips-unknown-freebsd -mcpu - -mattr -
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+24000000 ok 4 ADDiu r:ZERO,r:ZERO,i:0	addiu\t$zero, $zero, 0	addiu\t$zero, $zero, 0
+24010000 ok 4 ADDiu r:AT,r:ZERO,i:0	addiu\t$1, $zero, 0	addiu\t$1, $zero, 0
+24020000 ok 4 ADDiu r:V0,r:ZERO,i:0	addiu\t$2, $zero, 0	addiu\t$2, $zero, 0
+24030000 ok 4 ADDiu r:V1,r:ZERO,i:0	addiu\t$3, $zero, 0	addiu\t$3, $zero, 0
+24040000 ok 4 ADDiu r:A0,r:ZERO,i:0	addiu\t$4, $zero, 0	addiu\t$4, $zero, 0
+24050000 ok 4 ADDiu r:A1,r:ZERO,i:0	addiu\t$5, $zero, 0	addiu\t$5, $zero, 0
+24060000 ok 4 ADDiu r:A2,r:ZERO,i:0	addiu\t$6, $zero, 0	addiu\t$6, $zero, 0
+24070000 ok 4 ADDiu r:A3,r:ZERO,i:0	addiu\t$7, $zero, 0	addiu\t$7, $zero, 0
+24080000 ok 4 ADDiu r:T0,r:ZERO,i:0	addiu\t$8, $zero, 0	addiu\t$8, $zero, 0
+24090000 ok 4 ADDiu r:T1,r:ZERO,i:0	addiu\t$9, $zero, 0	addiu\t$9, $zero, 0
+240a0000 ok 4 ADDiu r:T2,r:ZERO,i:0	addiu\t$10, $zero, 0	addiu\t$10, $zero, 0
+240b0000 ok 4 ADDiu r:T3,r:ZERO,i:0	addiu\t$11, $zero, 0	addiu\t$11, $zero, 0
+240c0000 ok 4 ADDiu r:T4,r:ZERO,i:0	addiu\t$12, $zero, 0	addiu\t$12, $zero, 0
+240d0000 ok 4 ADDiu r:T5,r:ZERO,i:0	addiu\t$13, $zero, 0	addiu\t$13, $zero, 0
+240e0000 ok 4 ADDiu r:T6,r:ZERO,i:0	addiu\t$14, $zero, 0	addiu\t$14, $zero, 0
+240f0000 ok 4 ADDiu r:T7,r:ZERO,i:0	addiu\t$15, $zero, 0	addiu\t$15, $zero, 0
+24100000 ok 4 ADDiu r:S0,r:ZERO,i:0	addiu\t$16, $zero, 0	addiu\t$16, $zero, 0
+24110000 ok 4 ADDiu r:S1,r:ZERO,i:0	addiu\t$17, $zero, 0	addiu\t$17, $zero, 0
+24120000 ok 4 ADDiu r:S2,r:ZERO,i:0	addiu\t$18, $zero, 0	addiu\t$18, $zero, 0
+24130000 ok 4 ADDiu r:S3,r:ZERO,i:0	addiu\t$19, $zero, 0	addiu\t$19, $zero, 0
+24140000 ok 4 ADDiu r:S4,r:ZERO,i:0	addiu\t$20, $zero, 0	addiu\t$20, $zero, 0
+24150000 ok 4 ADDiu r:S5,r:ZERO,i:0	addiu\t$21, $zero, 0	addiu\t$21, $zero, 0
+24160000 ok 4 ADDiu r:S6,r:ZERO,i:0	addiu\t$22, $zero, 0	addiu\t$22, $zero, 0
+24170000 ok 4 ADDiu r:S7,r:ZERO,i:0	addiu\t$23, $zero, 0	addiu\t$23, $zero, 0
+24180000 ok 4 ADDiu r:T8,r:ZERO,i:0	addiu\t$24, $zero, 0	addiu\t$24, $zero, 0
+24190000 ok 4 ADDiu r:T9,r:ZERO,i:0	addiu\t$25, $zero, 0	addiu\t$25, $zero, 0
+241a0000 ok 4 ADDiu r:K0,r:ZERO,i:0	addiu\t$26, $zero, 0	addiu\t$26, $zero, 0
+241b0000 ok 4 ADDiu r:K1,r:ZERO,i:0	addiu\t$27, $zero, 0	addiu\t$27, $zero, 0
+241c0000 ok 4 ADDiu r:GP,r:ZERO,i:0	addiu\t$gp, $zero, 0	addiu\t$gp, $zero, 0
+241d0000 ok 4 ADDiu r:SP,r:ZERO,i:0	addiu\t$sp, $zero, 0	addiu\t$sp, $zero, 0
+241e0000 ok 4 ADDiu r:FP,r:ZERO,i:0	addiu\t$fp, $zero, 0	addiu\t$fp, $zero, 0
+241f0000 ok 4 ADDiu r:RA,r:ZERO,i:0	addiu\t$ra, $zero, 0	addiu\t$ra, $zero, 0

@@ -1,0 +1,20 @@
+# llvm-mc -triple mips-unknown-linux-gnu -mcpu - -mattr +micromips
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00000000 ok 4 SLL_MM r:ZERO,r:ZERO,i:0	nop	sll\t$zero, $zero, 0
+00994f3c ok 4 JALRS_MM r:A0,r:T9	jalrs\t$4, $25	jalrs\t$4, $25
+03202009 fail 2 -	-
+0320f809 fail 2 -	-
+033cc821 fail 2 -	-
+033cc82d fail 2 -	-
+03f90f3c ok 4 JALR_MM r:RA,r:T9	jalr\t$ra, $25	jalr\t$ra, $25
+03f94f3c ok 4 JALRS_MM r:RA,r:T9	jalrs\t$ra, $25	jalrs\t$ra, $25
+0c00 ok 2 MOVE16_MM r:ZERO,r:ZERO	nop	move\t$zero, $zero
+10000001 ok 4 ADDi_MM r:ZERO,r:ZERO,i:1	addi\t$zero, $zero, 1	addi\t$zero, $zero, 1
+27390008 ok 2 SRL16_MM r:A2,r:V1,i:4	srl16\t$6, $3, 4	srl16\t$6, $3, 4
+33390008 ok 4 ADDiu_MM r:T9,r:T9,i:8	addiu\t$25, $25, 8	addiu\t$25, $25, 8
+45f9 ok 2 JALRS16_MM r:T9	jalrs16\t$25	jalrs16\t$25
+67390008 ok 2 LWGP_MM r:A2,r:GP,i:228	lw\t$6, 228($gp)	lw\t$6, 228($gp)
+8fbc0008 ok 2 BEQZ16_MM r:A3,i:120	beqz16\t$7, 120	beqz16\t$7, 120
+94000002 ok 4 BEQ_MM r:ZERO,r:ZERO,i:8	b\t8	beq\t$zero, $zero, 8
+ff9d0008 ok 4 LW_MM r:GP,r:SP,i:8	lw\t$gp, 8($sp)	lw\t$gp, 8($sp)

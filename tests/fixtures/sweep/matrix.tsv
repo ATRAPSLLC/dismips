@@ -1,0 +1,26 @@
+# The sweep configurations: llvm-mc triple, -mcpu and -mattr ("-" for none).
+# Byte order is covered by unit tests; each row is swept over all 2^32 words.
+mips	mips1	-
+mips	mips2	-
+mips64	mips3	-
+mips64	mips4	-
+mips64	mips5	-
+mips	mips32	-
+mips	mips32r2	+dsp,+dspr2,+mt,+virt,+mips3d,+eva
+mips	mips32r2	+fp64
+mips	mips32r5	+msa,+virt,+eva
+mips	mips32r6	+crc,+ginv,+msa,+virt,+eva,+dspr3
+mips64	mips64	-
+mips64	mips64	+ptr64
+mips64	mips64r2	+dsp,+dspr2,+mt,+virt,+mips3d
+mips64	mips64r5	+msa,+virt
+mips64	mips64r6	+crc,+ginv,+msa,+virt
+mips64	mips64r6	+crc,+ginv,+msa,+virt,+ptr64
+mips64	octeon	-
+mips64	octeon+	-
+mips64	r5900	-
+mips	mips32r3	+micromips,+dsp,+dspr2,+eva,+mt
+mips	mips32r3	+micromips,+fp64
+mips	mips32r6	+micromips,+dspr3
+mips	mips32r2	+soft-float
+mips	mips32r2	+nomadd4

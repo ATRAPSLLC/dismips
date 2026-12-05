@@ -1,0 +1,24 @@
+# llvm-mc -triple mips-unknown-linux -mcpu mips4 -mattr -
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00000000 ok 4 SLL r:ZERO,r:ZERO,i:0	nop	sll\t$zero, $zero, 0
+10000002 ok 4 BEQ r:ZERO,r:ZERO,i:12	b\t12	beq\t$zero, $zero, 12
+10000005 ok 4 BEQ r:ZERO,r:ZERO,i:24	b\t24	beq\t$zero, $zero, 24
+10002809 ok 4 BEQ r:ZERO,r:ZERO,i:41000	b\t41000	beq\t$zero, $zero, 41000
+100414e1 ok 4 BEQ r:ZERO,r:A0,i:21384	beq\t$zero, $4, 21384	beq\t$zero, $4, 21384
+110000c3 ok 4 BEQ r:T0,r:ZERO,i:784	beqz\t$8, 784	beq\t$8, $zero, 784
+12880016 ok 4 BEQ r:S4,r:T0,i:92	beq\t$20, $8, 92	beq\t$20, $8, 92
+15008813 ok 4 BNE r:T0,r:ZERO,i:-122800	bnez\t$8, -122800	bne\t$8, $zero, -122800
+158a9f89 ok 4 BNE r:T4,r:T2,i:-98776	bne\t$12, $10, -98776	bne\t$12, $10, -98776
+45060082 ok 4 BC1FL r:FCC1,i:524	bc1fl\t$fcc1, 524	bc1fl\t$fcc1, 524
+4507d801 ok 4 BC1TL r:FCC1,i:-40952	bc1tl\t$fcc1, -40952	bc1tl\t$fcc1, -40952
+45081402 ok 4 BC1F r:FCC2,i:20492	bc1f\t$fcc2, 20492	bc1f\t$fcc2, 20492
+45090101 ok 4 BC1T r:FCC2,i:1032	bc1t\t$fcc2, 1032	bc1t\t$fcc2, 1032
+48000001 ok 4 MFC2 r:ZERO,r:COP20,i:1	mfc2\t$zero, $0, 1	mfc2\t$zero, $0, 1
+48860004 ok 4 MTC2 r:COP20,r:A2,i:4	mtc2\t$6, $0, 4	mtc2\t$6, $0, 4
+5027c7f2 ok 4 BEQL r:AT,r:A3,i:-57396	beql\t$1, $7, -57396	beql\t$1, $7, -57396
+50c707f2 ok 4 BEQL r:A2,r:A3,i:8140	beql\t$6, $7, 8140	beql\t$6, $7, 8140
+532a021e ok 4 BEQL r:T9,r:T2,i:2172	beql\t$25, $10, 2172	beql\t$25, $10, 2172
+53802173 ok 4 BEQL r:GP,r:ZERO,i:34256	beqzl\t$gp, 34256	beql\t$gp, $zero, 34256
+c244e367 ok 4 LL r:A0,r:S2,i:-7321	ll\t$4, -7321($18)	ll\t$4, -7321($18)
+e26449d8 ok 4 SC r:A0,r:A0,r:S3,i:18904	sc\t$4, 18904($19)	sc\t$4, 18904($19)

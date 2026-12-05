@@ -1,0 +1,20 @@
+# llvm-mc -triple mips64-unknown-linux-gnu -mcpu - -mattr -
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00000000 ok 4 SLL r:ZERO,r:ZERO,i:0	nop	sll\t$zero, $zero, 0
+00994f3c fail 4 -	-
+03202009 ok 4 JALR r:A0,r:T9	jalr\t$4, $25	jalr\t$4, $25
+0320f809 ok 4 JALR r:RA,r:T9	jalr\t$25	jalr\t$ra, $25
+033cc821 ok 4 ADDu r:T9,r:T9,r:GP	addu\t$25, $25, $gp	addu\t$25, $25, $gp
+033cc82d ok 4 DADDu r:T9_64,r:T9_64,r:GP_64	daddu\t$25, $25, $gp	daddu\t$25, $25, $gp
+03f90f3c fail 4 -	-
+03f94f3c fail 4 -	-
+0c00 fail 0 -	-
+10000001 ok 4 BEQ r:ZERO,r:ZERO,i:8	b\t8	beq\t$zero, $zero, 8
+27390008 ok 4 ADDiu r:T9,r:T9,i:8	addiu\t$25, $25, 8	addiu\t$25, $25, 8
+33390008 ok 4 ANDi r:T9,r:T9,i:8	andi\t$25, $25, 8	andi\t$25, $25, 8
+45f9 fail 0 -	-
+67390008 ok 4 DADDiu r:T9_64,r:T9_64,i:8	daddiu\t$25, $25, 8	daddiu\t$25, $25, 8
+8fbc0008 ok 4 LW r:GP,r:SP,i:8	lw\t$gp, 8($sp)	lw\t$gp, 8($sp)
+94000002 ok 4 LHu r:ZERO,r:ZERO,i:2	lhu\t$zero, 2($zero)	lhu\t$zero, 2($zero)
+ff9d0008 ok 4 SD r:SP,r:GP,i:8	sd\t$sp, 8($gp)	sd\t$sp, 8($gp)

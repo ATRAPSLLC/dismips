@@ -1,0 +1,37 @@
+# llvm-mc -triple mips64el-unknown-linux -mcpu r5900 -mattr -
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00004644 ok 4 CFC1 r:A2,r:FCR0	cfc1\t$6, $0	cfc1\t$6, $0
+00380644 ok 4 MFC1 r:A2,r:F7	mfc1\t$6, $f7	mfc1\t$6, $f7
+00388644 ok 4 MTC1 r:F7,r:A2	mtc1\t$6, $f7	mtc1\t$6, $f7
+00f8c644 ok 4 CTC1 r:FCR31,r:A2	ctc1\t$6, $31	ctc1\t$6, $31
+02000045 ok 4 BC1F r:FCC0,i:12	bc1f\t12	bc1f\t$fcc0, 12
+02000145 ok 4 BC1T r:FCC0,i:12	bc1t\t12	bc1t\t$fcc0, 12
+02000245 ok 4 BC1FL r:FCC0,i:12	bc1fl\t12	bc1fl\t$fcc0, 12
+02000345 ok 4 BC1TL r:FCC0,i:12	bc1tl\t12	bc1tl\t$fcc0, 12
+0400a6c4 ok 4 LWC1 r:D6_64,r:A1,i:4	lwc1\t$f6, 4($5)	lwc1\t$f6, 4($5)
+0400a6e4 ok 4 SWC1 r:D6_64,r:A1,i:4	swc1\t$f6, 4($5)	swc1\t$f6, 4($5)
+18080246 fail 4 -	-
+19180446 fail 4 -	-
+1a280646 fail 4 -	-
+1c080246 fail 4 -	-
+1e380846 fail 4 -	-
+1f480a46 fail 4 -	-
+28080246 fail 4 -	-
+30300746 ok 4 C_F_S r:FCC0,r:F6,r:F7	c.f.s\t$f6, $f7	c.f.s\t$fcc0, $f6, $f7
+32300746 ok 4 C_EQ_S r:FCC0,r:F6,r:F7	c.eq.s\t$f6, $f7	c.eq.s\t$fcc0, $f6, $f7
+34300746 ok 4 C_OLT_S r:FCC0,r:F6,r:F7	c.olt.s\t$f6, $f7	c.olt.s\t$fcc0, $f6, $f7
+36300746 ok 4 C_OLE_S r:FCC0,r:F6,r:F7	c.ole.s\t$f6, $f7	c.ole.s\t$fcc0, $f6, $f7
+40320746 ok 4 FADD_S r:F9,r:F6,r:F7	add.s\t$f9, $f6, $f7	add.s\t$f9, $f6, $f7
+41320746 ok 4 FSUB_S r:F9,r:F6,r:F7	sub.s\t$f9, $f6, $f7	sub.s\t$f9, $f6, $f7
+42320746 ok 4 FMUL_S r:F9,r:F6,r:F7	mul.s\t$f9, $f6, $f7	mul.s\t$f9, $f6, $f7
+43320746 ok 4 FDIV_S r:F9,r:F6,r:F7	div.s\t$f9, $f6, $f7	div.s\t$f9, $f6, $f7
+84390046 ok 4 FSQRT_S r:F6,r:F7	sqrt.s\t$f6, $f7	sqrt.s\t$f6, $f7
+85390046 ok 4 FABS_S r:F6,r:F7	abs.s\t$f6, $f7	abs.s\t$f6, $f7
+86390046 ok 4 FMOV_S r:F6,r:F7	mov.s\t$f6, $f7	mov.s\t$f6, $f7
+87390046 ok 4 FNEG_S r:F6,r:F7	neg.s\t$f6, $f7	neg.s\t$f6, $f7
+96390846 fail 4 -	-
+a0398046 ok 4 CVT_S_W r:F6,r:F7	cvt.s.w\t$f6, $f7	cvt.s.w\t$f6, $f7
+a4390046 ok 4 CVT_W_S r:F6,r:F7	cvt.w.s\t$f6, $f7	cvt.w.s\t$f6, $f7
+dd200546 fail 4 -	-
+e9200546 fail 4 -	-

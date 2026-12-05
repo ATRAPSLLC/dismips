@@ -1,0 +1,239 @@
+# llvm-mc -triple mipsel-unknown-linux -mcpu mips32r2 -mattr +xgot
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00000000 ok 4 SLL r:ZERO,r:ZERO,i:0	nop	sll\t$zero, $zero, 0
+00000199 ok 4 LWR r:AT,r:T0,i:0	lwr\t$1, 0($8)	lwr\t$1, 0($8)
+00000890 ok 4 LBu r:T0,r:ZERO,i:0	lbu\t$8, 0($zero)	lbu\t$8, 0($zero)
+00000898 ok 4 LWR r:T0,r:ZERO,i:0	lwr\t$8, 0($zero)	lwr\t$8, 0($zero)
+000008a0 ok 4 SB r:T0,r:ZERO,i:0	sb\t$8, 0($zero)	sb\t$8, 0($zero)
+000008a1 ok 4 SB r:T0,r:T0,i:0	sb\t$8, 0($8)	sb\t$8, 0($8)
+000008b8 ok 4 SWR r:T0,r:ZERO,i:0	swr\t$8, 0($zero)	swr\t$8, 0($zero)
+000008b9 ok 4 SWR r:T0,r:T0,i:0	swr\t$8, 0($8)	swr\t$8, 0($8)
+000020d4 ok 4 LDC1 r:D0_64,r:AT,i:0	ldc1\t$f0, 0($1)	ldc1\t$f0, 0($1)
+000020f4 ok 4 SDC1 r:D0_64,r:AT,i:0	sdc1\t$f0, 0($1)	sdc1\t$f0, 0($1)
+00002190 ok 4 LBu r:AT,r:AT,i:0	lbu\t$1, 0($1)	lbu\t$1, 0($1)
+00002891 ok 4 LBu r:T0,r:T1,i:0	lbu\t$8, 0($9)	lbu\t$8, 0($9)
+00002898 ok 4 LWR r:T0,r:AT,i:0	lwr\t$8, 0($1)	lwr\t$8, 0($1)
+00002899 ok 4 LWR r:T0,r:T1,i:0	lwr\t$8, 0($9)	lwr\t$8, 0($9)
+000028a0 ok 4 SB r:T0,r:AT,i:0	sb\t$8, 0($1)	sb\t$8, 0($1)
+000028a1 ok 4 SB r:T0,r:T1,i:0	sb\t$8, 0($9)	sb\t$8, 0($9)
+000028b8 ok 4 SWR r:T0,r:AT,i:0	swr\t$8, 0($1)	swr\t$8, 0($1)
+000028b9 ok 4 SWR r:T0,r:T1,i:0	swr\t$8, 0($9)	swr\t$8, 0($9)
+00002aac ok 4 SW r:T2,r:AT,i:0	sw\t$10, 0($1)	sw\t$10, 0($1)
+00004a8d ok 4 LW r:T2,r:T2,i:0	lw\t$10, 0($10)	lw\t$10, 0($10)
+00010a00 ok 4 SLL r:ZERO,r:T2,i:4	sll\t$zero, $10, 4	sll\t$zero, $10, 4
+00080a02 fail 4 -	-
+00084200 fail 4 -	-
+00084202 fail 4 -	-
+000a0100 ok 4 SLL r:AT,r:AT,i:8	sll\t$1, $1, 8	sll\t$1, $1, 8
+00200821 ok 4 ADDi r:T0,r:T0,i:8192	addi\t$8, $8, 8192	addi\t$8, $8, 8192
+00204025 ok 4 ADDiu r:ZERO,r:T2,i:8192	addiu\t$zero, $10, 8192	addiu\t$zero, $10, 8192
+00280821 ok 4 ADDi r:T0,r:T0,i:10240	addi\t$8, $8, 10240	addi\t$8, $8, 10240
+00290821 ok 4 ADDi r:T0,r:T0,i:10496	addi\t$8, $8, 10496	addi\t$8, $8, 10496
+00420800 ok 4 SLL r:T0,r:T0,i:8	sll\t$8, $8, 8	sll\t$8, $8, 8
+00800134 ok 4 ORi r:AT,r:ZERO,i:32768	ori\t$1, $zero, 32768	ori\t$1, $zero, 32768
+00800199 ok 4 LWR r:AT,r:T0,i:-32768	lwr\t$1, -32768($8)	lwr\t$1, -32768($8)
+00800890 ok 4 LBu r:T0,r:ZERO,i:-32768	lbu\t$8, -32768($zero)	lbu\t$8, -32768($zero)
+00800898 ok 4 LWR r:T0,r:ZERO,i:-32768	lwr\t$8, -32768($zero)	lwr\t$8, -32768($zero)
+008008a0 ok 4 SB r:T0,r:ZERO,i:-32768	sb\t$8, -32768($zero)	sb\t$8, -32768($zero)
+008008a1 ok 4 SB r:T0,r:T0,i:-32768	sb\t$8, -32768($8)	sb\t$8, -32768($8)
+008008b8 ok 4 SWR r:T0,r:ZERO,i:-32768	swr\t$8, -32768($zero)	swr\t$8, -32768($zero)
+008008b9 ok 4 SWR r:T0,r:T0,i:-32768	swr\t$8, -32768($8)	swr\t$8, -32768($8)
+00802891 ok 4 LBu r:T0,r:T1,i:-32768	lbu\t$8, -32768($9)	lbu\t$8, -32768($9)
+00802899 ok 4 LWR r:T0,r:T1,i:-32768	lwr\t$8, -32768($9)	lwr\t$8, -32768($9)
+008028a1 ok 4 SB r:T0,r:T1,i:-32768	sb\t$8, -32768($9)	sb\t$8, -32768($9)
+008028b9 ok 4 SWR r:T0,r:T1,i:-32768	swr\t$8, -32768($9)	swr\t$8, -32768($9)
+00808480 ok 4 LB r:A0,r:A0,i:-32768	lb\t$4, -32768($4)	lb\t$4, -32768($4)
+00808490 ok 4 LBu r:A0,r:A0,i:-32768	lbu\t$4, -32768($4)	lbu\t$4, -32768($4)
+0100013c ok 4 LUi r:AT,i:1	lui\t$1, 1	lui\t$1, 1
+01000180 ok 4 LB r:AT,r:ZERO,i:1	lb\t$1, 1($zero)	lb\t$1, 1($zero)
+01000190 ok 4 LBu r:AT,r:ZERO,i:1	lbu\t$1, 1($zero)	lbu\t$1, 1($zero)
+010001a0 ok 4 SB r:AT,r:ZERO,i:1	sb\t$1, 1($zero)	sb\t$1, 1($zero)
+010001a1 ok 4 SB r:AT,r:T0,i:1	sb\t$1, 1($8)	sb\t$1, 1($8)
+0100043c ok 4 LUi r:A0,i:1	lui\t$4, 1	lui\t$4, 1
+01002181 ok 4 LB r:AT,r:T1,i:1	lb\t$1, 1($9)	lb\t$1, 1($9)
+01002191 ok 4 LBu r:AT,r:T1,i:1	lbu\t$1, 1($9)	lbu\t$1, 1($9)
+010021a1 ok 4 SB r:AT,r:T1,i:1	sb\t$1, 1($9)	sb\t$1, 1($9)
+01002880 ok 4 LB r:T0,r:AT,i:1	lb\t$8, 1($1)	lb\t$8, 1($1)
+01002890 ok 4 LBu r:T0,r:AT,i:1	lbu\t$8, 1($1)	lbu\t$8, 1($1)
+010028a0 ok 4 SB r:T0,r:AT,i:1	sb\t$8, 1($1)	sb\t$8, 1($1)
+01014025 ok 4 ADDiu r:ZERO,r:T2,i:257	addiu\t$zero, $10, 257	addiu\t$zero, $10, 257
+01800180 ok 4 LB r:AT,r:ZERO,i:-32767	lb\t$1, -32767($zero)	lb\t$1, -32767($zero)
+01800190 ok 4 LBu r:AT,r:ZERO,i:-32767	lbu\t$1, -32767($zero)	lbu\t$1, -32767($zero)
+018001a0 ok 4 SB r:AT,r:ZERO,i:-32767	sb\t$1, -32767($zero)	sb\t$1, -32767($zero)
+018001a1 ok 4 SB r:AT,r:T0,i:-32767	sb\t$1, -32767($8)	sb\t$1, -32767($8)
+01802181 ok 4 LB r:AT,r:T1,i:-32767	lb\t$1, -32767($9)	lb\t$1, -32767($9)
+01802191 ok 4 LBu r:AT,r:T1,i:-32767	lbu\t$1, -32767($9)	lbu\t$1, -32767($9)
+018021a1 ok 4 SB r:AT,r:T1,i:-32767	sb\t$1, -32767($9)	sb\t$1, -32767($9)
+0200013c ok 4 LUi r:AT,i:2	lui\t$1, 2	lui\t$1, 2
+02000199 ok 4 LWR r:AT,r:T0,i:2	lwr\t$1, 2($8)	lwr\t$1, 2($8)
+0200043c ok 4 LUi r:A0,i:2	lui\t$4, 2	lui\t$4, 2
+02000890 ok 4 LBu r:T0,r:ZERO,i:2	lbu\t$8, 2($zero)	lbu\t$8, 2($zero)
+02000898 ok 4 LWR r:T0,r:ZERO,i:2	lwr\t$8, 2($zero)	lwr\t$8, 2($zero)
+020008a0 ok 4 SB r:T0,r:ZERO,i:2	sb\t$8, 2($zero)	sb\t$8, 2($zero)
+020008a1 ok 4 SB r:T0,r:T0,i:2	sb\t$8, 2($8)	sb\t$8, 2($8)
+020008b8 ok 4 SWR r:T0,r:ZERO,i:2	swr\t$8, 2($zero)	swr\t$8, 2($zero)
+020008b9 ok 4 SWR r:T0,r:T0,i:2	swr\t$8, 2($8)	swr\t$8, 2($8)
+02002134 ok 4 ORi r:AT,r:AT,i:2	ori\t$1, $1, 2	ori\t$1, $1, 2
+02002891 ok 4 LBu r:T0,r:T1,i:2	lbu\t$8, 2($9)	lbu\t$8, 2($9)
+02002899 ok 4 LWR r:T0,r:T1,i:2	lwr\t$8, 2($9)	lwr\t$8, 2($9)
+020028a1 ok 4 SB r:T0,r:T1,i:2	sb\t$8, 2($9)	sb\t$8, 2($9)
+020028b9 ok 4 SWR r:T0,r:T1,i:2	swr\t$8, 2($9)	swr\t$8, 2($9)
+020a0800 ok 4 SRL r:AT,r:T0,i:8	srl\t$1, $8, 8	srl\t$1, $8, 8
+02420800 ok 4 SRL r:T0,r:T0,i:8	srl\t$8, $8, 8	srl\t$8, $8, 8
+03000180 ok 4 LB r:AT,r:ZERO,i:3	lb\t$1, 3($zero)	lb\t$1, 3($zero)
+03000189 ok 4 LWL r:AT,r:T0,i:3	lwl\t$1, 3($8)	lwl\t$1, 3($8)
+03000190 ok 4 LBu r:AT,r:ZERO,i:3	lbu\t$1, 3($zero)	lbu\t$1, 3($zero)
+030001a0 ok 4 SB r:AT,r:ZERO,i:3	sb\t$1, 3($zero)	sb\t$1, 3($zero)
+030001a1 ok 4 SB r:AT,r:T0,i:3	sb\t$1, 3($8)	sb\t$1, 3($8)
+03000888 ok 4 LWL r:T0,r:ZERO,i:3	lwl\t$8, 3($zero)	lwl\t$8, 3($zero)
+030008a8 ok 4 SWL r:T0,r:ZERO,i:3	swl\t$8, 3($zero)	swl\t$8, 3($zero)
+030008a9 ok 4 SWL r:T0,r:T0,i:3	swl\t$8, 3($8)	swl\t$8, 3($8)
+03002181 ok 4 LB r:AT,r:T1,i:3	lb\t$1, 3($9)	lb\t$1, 3($9)
+03002191 ok 4 LBu r:AT,r:T1,i:3	lbu\t$1, 3($9)	lbu\t$1, 3($9)
+030021a1 ok 4 SB r:AT,r:T1,i:3	sb\t$1, 3($9)	sb\t$1, 3($9)
+03002888 ok 4 LWL r:T0,r:AT,i:3	lwl\t$8, 3($1)	lwl\t$8, 3($1)
+03002889 ok 4 LWL r:T0,r:T1,i:3	lwl\t$8, 3($9)	lwl\t$8, 3($9)
+030028a8 ok 4 SWL r:T0,r:AT,i:3	swl\t$8, 3($1)	swl\t$8, 3($1)
+030028a9 ok 4 SWL r:T0,r:T1,i:3	swl\t$8, 3($9)	swl\t$8, 3($9)
+03800189 ok 4 LWL r:AT,r:T0,i:-32765	lwl\t$1, -32765($8)	lwl\t$1, -32765($8)
+03800888 ok 4 LWL r:T0,r:ZERO,i:-32765	lwl\t$8, -32765($zero)	lwl\t$8, -32765($zero)
+038008a8 ok 4 SWL r:T0,r:ZERO,i:-32765	swl\t$8, -32765($zero)	swl\t$8, -32765($zero)
+038008a9 ok 4 SWL r:T0,r:T0,i:-32765	swl\t$8, -32765($8)	swl\t$8, -32765($8)
+03802889 ok 4 LWL r:T0,r:T1,i:-32765	lwl\t$8, -32765($9)	lwl\t$8, -32765($9)
+038028a9 ok 4 SWL r:T0,r:T1,i:-32765	swl\t$8, -32765($9)	swl\t$8, -32765($9)
+04008480 ok 4 LB r:A0,r:A0,i:4	lb\t$4, 4($4)	lb\t$4, 4($4)
+04008490 ok 4 LBu r:A0,r:A0,i:4	lbu\t$4, 4($4)	lbu\t$4, 4($4)
+05000189 ok 4 LWL r:AT,r:T0,i:5	lwl\t$1, 5($8)	lwl\t$1, 5($8)
+05000888 ok 4 LWL r:T0,r:ZERO,i:5	lwl\t$8, 5($zero)	lwl\t$8, 5($zero)
+050008a8 ok 4 SWL r:T0,r:ZERO,i:5	swl\t$8, 5($zero)	swl\t$8, 5($zero)
+050008a9 ok 4 SWL r:T0,r:T0,i:5	swl\t$8, 5($8)	swl\t$8, 5($8)
+05002889 ok 4 LWL r:T0,r:T1,i:5	lwl\t$8, 5($9)	lwl\t$8, 5($9)
+050028a9 ok 4 SWL r:T0,r:T1,i:5	swl\t$8, 5($9)	swl\t$8, 5($9)
+0800088d ok 4 LW r:T0,r:T0,i:8	lw\t$8, 8($8)	lw\t$8, 8($8)
+080028ac ok 4 SW r:T0,r:AT,i:8	sw\t$8, 8($1)	sw\t$8, 8($1)
+0a000a3c ok 4 LUi r:T2,i:10	lui\t$10, 10	lui\t$10, 10
+21082000 ok 4 ADDu r:AT,r:AT,r:ZERO	move\t$1, $1	addu\t$1, $1, $zero
+21082800 ok 4 ADDu r:AT,r:AT,r:T0	addu\t$1, $1, $8	addu\t$1, $1, $8
+21082900 ok 4 ADDu r:AT,r:AT,r:T1	addu\t$1, $1, $9	addu\t$1, $1, $9
+21083c00 ok 4 ADDu r:AT,r:AT,r:GP	addu\t$1, $1, $gp	addu\t$1, $1, $gp
+21208300 ok 4 ADDu r:A0,r:A0,r:V1	addu\t$4, $4, $3	addu\t$4, $4, $3
+21400001 ok 4 ADDu r:T0,r:T0,r:ZERO	move\t$8, $8	addu\t$8, $8, $zero
+21401c01 ok 4 ADDu r:T0,r:T0,r:GP	addu\t$8, $8, $gp	addu\t$8, $8, $gp
+21504401 ok 4 ADDu r:T2,r:T2,r:A0	addu\t$10, $10, $4	addu\t$10, $10, $4
+21505c01 ok 4 ADDu r:T2,r:T2,r:GP	addu\t$10, $10, $gp	addu\t$10, $10, $gp
+24017ffd fail 4 -	-
+24017fff fail 4 -	-
+25017ffd fail 4 -	-
+25017fff fail 4 -	-
+25217ffd fail 4 -	-
+25217fff fail 4 -	-
+25400101 ok 4 OR r:T0,r:T0,r:AT	or\t$8, $8, $1	or\t$8, $8, $1
+25402000 ok 4 OR r:T0,r:AT,r:ZERO	move\t$8, $1	or\t$8, $1, $zero
+34018000 ok 4 TEQ r:A0,r:ZERO,i:4	teq\t$4, $zero, 4	teq\t$4, $zero, 4
+34217ffd fail 4 -	-
+34217fff fail 4 -	-
+34218888 ok 4 LWL r:T0,r:A0,i:8500	lwl\t$8, 8500($4)	lwl\t$8, 8500($4)
+3c010001 fail 4 -	-
+3c01ffff fail 4 -	-
+40e22aac ok 4 SW r:T2,r:AT,i:-7616	sw\t$10, -7616($1)	sw\t$10, -7616($1)
+4d014010 ok 4 BEQ r:V0,r:ZERO,i:1336	beqz\t$2, 1336	beq\t$2, $zero, 1336
+4d014014 ok 4 BNE r:V0,r:ZERO,i:1336	bnez\t$2, 1336	bne\t$2, $zero, 1336
+4d014110 ok 4 BEQ r:V0,r:AT,i:1336	beq\t$2, $1, 1336	beq\t$2, $1, 1336
+4d014114 ok 4 BNE r:V0,r:AT,i:1336	bne\t$2, $1, 1336	bne\t$2, $1, 1336
+7b000124 ok 4 ADDiu r:AT,r:ZERO,i:123	addiu\t$1, $zero, 123	addiu\t$1, $zero, 123
+7b004a8d ok 4 LW r:T2,r:T2,i:123	lw\t$10, 123($10)	lw\t$10, 123($10)
+80010000 ok 4 SLL r:ZERO,r:ZERO,i:6	sll\t$zero, $zero, 6	sll\t$zero, $zero, 6
+80010002 fail 4 -	-
+80018000 fail 4 -	-
+80280000 ok 4 SLL r:A1,r:ZERO,i:2	sll\t$5, $zero, 2	sll\t$5, $zero, 2
+81210000 fail 4 -	-
+81210002 fail 4 -	-
+81218000 fail 4 -	-
+88080000 fail 4 -	-
+88080002 fail 4 -	-
+88088000 fail 4 -	-
+88280000 fail 4 -	-
+88882134 ok 4 ORi r:AT,r:AT,i:34952	ori\t$1, $1, 34952	ori\t$1, $1, 34952
+89010000 fail 4 -	-
+89010002 fail 4 -	-
+89018000 fail 4 -	-
+89280000 fail 4 -	-
+89280002 fail 4 -	-
+89288000 fail 4 -	-
+90010000 fail 4 -	-
+90010002 fail 4 -	-
+90018000 fail 4 -	-
+90080001 fail 4 -	-
+90080003 fail 4 -	-
+90088001 fail 4 -	-
+90210000 fail 4 -	-
+90210001 fail 4 -	-
+90280000 fail 4 -	-
+91210000 fail 4 -	-
+91210002 fail 4 -	-
+91218000 fail 4 -	-
+91280001 fail 4 -	-
+91280003 fail 4 -	-
+91288001 fail 4 -	-
+98080003 fail 4 -	-
+98080005 ok 4 BLTZ r:T0,i:8804	bltz\t$8, 8804	bltz\t$8, 8804
+98088003 fail 4 -	-
+98280003 fail 4 -	-
+99010003 fail 4 -	-
+99010005 ok 4 BLTZ r:T0,i:1640	bltz\t$8, 1640	bltz\t$8, 1640
+99018003 fail 4 -	-
+99280003 fail 4 -	-
+99280005 ok 4 BLTZ r:T0,i:41576	bltz\t$8, 41576	bltz\t$8, 41576
+99288003 fail 4 -	-
+a0010000 fail 4 -	-
+a0010002 fail 4 -	-
+a0018000 fail 4 -	-
+a0080001 fail 4 -	-
+a0080003 fail 4 -	-
+a0088001 fail 4 -	-
+a0280000 fail 4 -	-
+a0280001 fail 4 -	-
+a1010000 fail 4 -	-
+a1010002 fail 4 -	-
+a1018000 fail 4 -	-
+a1080001 fail 4 -	-
+a1080003 fail 4 -	-
+a1088001 fail 4 -	-
+a1210000 fail 4 -	-
+a1210002 fail 4 -	-
+a1218000 fail 4 -	-
+a1280001 fail 4 -	-
+a1280003 fail 4 -	-
+a1288001 fail 4 -	-
+a8080000 fail 4 -	-
+a8080002 fail 4 -	-
+a8088000 fail 4 -	-
+a8280000 fail 4 -	-
+a9080000 fail 4 -	-
+a9080002 fail 4 -	-
+a9088000 fail 4 -	-
+a9280000 fail 4 -	-
+a9280002 fail 4 -	-
+a9288000 fail 4 -	-
+b8080003 fail 4 -	-
+b8080005 ok 4 BLTZ r:T0,i:8932	bltz\t$8, 8932	bltz\t$8, 8932
+b8088003 fail 4 -	-
+b8280003 fail 4 -	-
+b9080003 fail 4 -	-
+b9080005 ok 4 BLTZ r:T0,i:8936	bltz\t$8, 8936	bltz\t$8, 8936
+b9088003 fail 4 -	-
+b9280003 fail 4 -	-
+b9280005 ok 4 BLTZ r:T0,i:41704	bltz\t$8, 41704	bltz\t$8, 41704
+b9288003 fail 4 -	-
+d7f60124 ok 4 ADDiu r:AT,r:ZERO,i:-2345	addiu\t$1, $zero, -2345	addiu\t$1, $zero, -2345
+f8ff0124 ok 4 ADDiu r:AT,r:ZERO,i:-8	addiu\t$1, $zero, -8	addiu\t$1, $zero, -8
+fd7f0124 ok 4 ADDiu r:AT,r:ZERO,i:32765	addiu\t$1, $zero, 32765	addiu\t$1, $zero, 32765
+fd7f0125 ok 4 ADDiu r:AT,r:T0,i:32765	addiu\t$1, $8, 32765	addiu\t$1, $8, 32765
+fd7f2125 ok 4 ADDiu r:AT,r:T1,i:32765	addiu\t$1, $9, 32765	addiu\t$1, $9, 32765
+fd7f2134 ok 4 ORi r:AT,r:AT,i:32765	ori\t$1, $1, 32765	ori\t$1, $1, 32765
+ff7f0124 ok 4 ADDiu r:AT,r:ZERO,i:32767	addiu\t$1, $zero, 32767	addiu\t$1, $zero, 32767
+ff7f0125 ok 4 ADDiu r:AT,r:T0,i:32767	addiu\t$1, $8, 32767	addiu\t$1, $8, 32767
+ff7f2125 ok 4 ADDiu r:AT,r:T1,i:32767	addiu\t$1, $9, 32767	addiu\t$1, $9, 32767
+ff7f2134 ok 4 ORi r:AT,r:AT,i:32767	ori\t$1, $1, 32767	ori\t$1, $1, 32767
+ffff013c ok 4 LUi r:AT,i:65535	lui\t$1, 65535	lui\t$1, 65535

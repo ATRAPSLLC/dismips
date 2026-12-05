@@ -1,0 +1,65 @@
+# llvm-mc -triple mips -mcpu mips32 -mattr -
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+00000000 ok 4 SLL r:ZERO,r:ZERO,i:0	nop	sll\t$zero, $zero, 0
+00040840 ok 4 SLL r:AT,r:A0,i:1	sll\t$1, $4, 1	sll\t$1, $4, 1
+00040842 ok 4 SRL r:AT,r:A0,i:1	srl\t$1, $4, 1	srl\t$1, $4, 1
+00040880 ok 4 SLL r:AT,r:A0,i:2	sll\t$1, $4, 2	sll\t$1, $4, 2
+00040882 ok 4 SRL r:AT,r:A0,i:2	srl\t$1, $4, 2	srl\t$1, $4, 2
+00042002 ok 4 SRL r:A0,r:A0,i:0	srl\t$4, $4, 0	srl\t$4, $4, 0
+00042780 ok 4 SLL r:A0,r:A0,i:30	sll\t$4, $4, 30	sll\t$4, $4, 30
+00042782 ok 4 SRL r:A0,r:A0,i:30	srl\t$4, $4, 30	srl\t$4, $4, 30
+000427c0 ok 4 SLL r:A0,r:A0,i:31	sll\t$4, $4, 31	sll\t$4, $4, 31
+000427c2 ok 4 SRL r:A0,r:A0,i:31	srl\t$4, $4, 31	srl\t$4, $4, 31
+00050823 ok 4 SUBu r:AT,r:ZERO,r:A1	negu\t$1, $5	subu\t$1, $zero, $5
+00050840 ok 4 SLL r:AT,r:A1,i:1	sll\t$1, $5, 1	sll\t$1, $5, 1
+00050842 ok 4 SRL r:AT,r:A1,i:1	srl\t$1, $5, 1	srl\t$1, $5, 1
+00050880 ok 4 SLL r:AT,r:A1,i:2	sll\t$1, $5, 2	sll\t$1, $5, 2
+00050882 ok 4 SRL r:AT,r:A1,i:2	srl\t$1, $5, 2	srl\t$1, $5, 2
+00052002 ok 4 SRL r:A0,r:A1,i:0	srl\t$4, $5, 0	srl\t$4, $5, 0
+00052780 ok 4 SLL r:A0,r:A1,i:30	sll\t$4, $5, 30	sll\t$4, $5, 30
+00052782 ok 4 SRL r:A0,r:A1,i:30	srl\t$4, $5, 30	srl\t$4, $5, 30
+000527c0 ok 4 SLL r:A0,r:A1,i:31	sll\t$4, $5, 31	sll\t$4, $5, 31
+000527c2 ok 4 SRL r:A0,r:A1,i:31	srl\t$4, $5, 31	srl\t$4, $5, 31
+00060823 ok 4 SUBu r:AT,r:ZERO,r:A2	negu\t$1, $6	subu\t$1, $zero, $6
+00062023 ok 4 SUBu r:A0,r:ZERO,r:A2	negu\t$4, $6	subu\t$4, $zero, $6
+00240804 ok 4 SLLV r:AT,r:A0,r:AT	sllv\t$1, $4, $1	sllv\t$1, $4, $1
+00240806 ok 4 SRLV r:AT,r:A0,r:AT	srlv\t$1, $4, $1	srlv\t$1, $4, $1
+00242002 fail 4 -	-
+00242042 fail 4 -	-
+00242046 fail 4 -	-
+00242082 fail 4 -	-
+00242782 fail 4 -	-
+002427c2 fail 4 -	-
+00250804 ok 4 SLLV r:AT,r:A1,r:AT	sllv\t$1, $5, $1	sllv\t$1, $5, $1
+00250806 ok 4 SRLV r:AT,r:A1,r:AT	srlv\t$1, $5, $1	srlv\t$1, $5, $1
+00252002 fail 4 -	-
+00252042 fail 4 -	-
+00252082 fail 4 -	-
+00252782 fail 4 -	-
+002527c2 fail 4 -	-
+00812025 ok 4 OR r:A0,r:A0,r:AT	or\t$4, $4, $1	or\t$4, $4, $1
+00852046 fail 4 -	-
+00a42004 ok 4 SLLV r:A0,r:A0,r:A1	sllv\t$4, $4, $5	sllv\t$4, $4, $5
+00a42006 ok 4 SRLV r:A0,r:A0,r:A1	srlv\t$4, $4, $5	srlv\t$4, $4, $5
+00a42046 fail 4 -	-
+00c52004 ok 4 SLLV r:A0,r:A1,r:A2	sllv\t$4, $5, $6	sllv\t$4, $5, $6
+00c52006 ok 4 SRLV r:A0,r:A1,r:A2	srlv\t$4, $5, $6	srlv\t$4, $5, $6
+00c52046 fail 4 -	-
+00e8082a ok 4 SLT r:AT,r:A3,r:T0	slt\t$1, $7, $8	slt\t$1, $7, $8
+00e8082b ok 4 SLTu r:AT,r:A3,r:T0	sltu\t$1, $7, $8	sltu\t$1, $7, $8
+0107082a ok 4 SLT r:AT,r:T0,r:A3	slt\t$1, $8, $7	slt\t$1, $8, $7
+0107082b ok 4 SLTu r:AT,r:T0,r:A3	sltu\t$1, $8, $7	sltu\t$1, $8, $7
+03fdf821 ok 4 ADDu r:RA,r:RA,r:SP	addu\t$ra, $ra, $sp	addu\t$ra, $ra, $sp
+8fbf0000 ok 4 LW r:RA,r:SP,i:0	lw\t$ra, 0($sp)	lw\t$ra, 0($sp)
+8fbf0001 ok 4 LW r:RA,r:SP,i:1	lw\t$ra, 1($sp)	lw\t$ra, 1($sp)
+8fbf0008 ok 4 LW r:RA,r:SP,i:8	lw\t$ra, 8($sp)	lw\t$ra, 8($sp)
+8fbf000c ok 4 LW r:RA,r:SP,i:12	lw\t$ra, 12($sp)	lw\t$ra, 12($sp)
+8fbf0010 ok 4 LW r:RA,r:SP,i:16	lw\t$ra, 16($sp)	lw\t$ra, 16($sp)
+8fbf0020 ok 4 LW r:RA,r:SP,i:32	lw\t$ra, 32($sp)	lw\t$ra, 32($sp)
+8fbf0023 ok 4 LW r:RA,r:SP,i:35	lw\t$ra, 35($sp)	lw\t$ra, 35($sp)
+8fbf0080 ok 4 LW r:RA,r:SP,i:128	lw\t$ra, 128($sp)	lw\t$ra, 128($sp)
+8fbf00d8 ok 4 LW r:RA,r:SP,i:216	lw\t$ra, 216($sp)	lw\t$ra, 216($sp)
+8fbf0118 ok 4 LW r:RA,r:SP,i:280	lw\t$ra, 280($sp)	lw\t$ra, 280($sp)
+8fbf2000 ok 4 LW r:RA,r:SP,i:8192	lw\t$ra, 8192($sp)	lw\t$ra, 8192($sp)
+8fbfffe4 ok 4 LW r:RA,r:SP,i:-28	lw\t$ra, -28($sp)	lw\t$ra, -28($sp)

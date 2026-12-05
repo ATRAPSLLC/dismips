@@ -1,0 +1,35 @@
+# llvm-mc -triple mips -mcpu mips32r2 -mattr +micromips,+eva
+# tools/oracle readings: the canonical line with text, then the text
+# without aliases (`-` when the unit does not decode).
+03630566 fail 2 -	-
+036305a0 fail 2 -	-
+036305a2 fail 2 -	-
+04630264 ok 2 SUBU16_MM r:S0,r:S1,r:A2	subu16\t$16, $17, $6	subu16\t$16, $17, $6
+256008a4 ok 2 SLL16_MM r:V0,r:A2,i:8	sll16\t$2, $6, 8	sll16\t$2, $6, 8
+256008a6 ok 2 SLL16_MM r:V0,r:A2,i:8	sll16\t$2, $6, 8	sll16\t$2, $6, 8
+4460086c ok 2 XOR16_MM r:A0,r:S0,r:A0	xor16\t$4, $16	xor16\t$4, $16
+446008ac ok 2 XOR16_MM r:A0,r:S0,r:A0	xor16\t$4, $16	xor16\t$4, $16
+6025a408 ok 4 PREFE_MM r:A1,i:8,i:1	prefe\t1, 8($5)	prefe\t1, 8($5)
+6025a608 ok 4 CACHEE_MM r:A1,i:8,i:1	cachee\t1, 8($5)	cachee\t1, 8($5)
+60446c08 ok 4 LLE_MM r:V0,r:A0,i:8	lle\t$2, 8($4)	lle\t$2, 8($4)
+6044ac08 ok 4 SCE_MM r:V0,r:V0,r:A0,i:8	sce\t$2, 8($4)	sce\t$2, 8($4)
+60826008 ok 4 LBuE_MM r:A0,r:V0,i:8	lbue\t$4, 8($2)	lbue\t$4, 8($2)
+60826208 ok 4 LHuE_MM r:A0,r:V0,i:8	lhue\t$4, 8($2)	lhue\t$4, 8($2)
+60826808 ok 4 LBE_MM r:A0,r:V0,i:8	lbe\t$4, 8($2)	lbe\t$4, 8($2)
+60826a08 ok 4 LHE_MM r:A0,r:V0,i:8	lhe\t$4, 8($2)	lhe\t$4, 8($2)
+60826e08 ok 4 LWE_MM r:A0,r:V0,i:8	lwe\t$4, 8($2)	lwe\t$4, 8($2)
+60a4a808 ok 4 SBE_MM r:A1,r:A0,i:8	sbe\t$5, 8($4)	sbe\t$5, 8($4)
+60a4aa08 ok 4 SHE_MM r:A1,r:A0,i:8	she\t$5, 8($4)	she\t$5, 8($4)
+60a4ae08 ok 4 SWE_MM r:A1,r:A0,i:8	swe\t$5, 8($4)	swe\t$5, 8($4)
+63036605 ok 4 LWRE_MM r:T8,r:V1,i:5	lwre\t$24, 5($3)	lwre\t$24, 5($3)
+6303a005 ok 4 SWLE_MM r:T8,r:V1,i:5	swle\t$24, 5($3)	swle\t$24, 5($3)
+6303a205 ok 4 SWRE_MM r:T8,r:V1,i:5	swre\t$24, 5($3)	swre\t$24, 5($3)
+63046402 ok 4 LWLE_MM r:T8,r:A0,i:2	lwle\t$24, 2($4)	lwle\t$24, 2($4)
+82600860 fail 2 -	-
+82600862 fail 2 -	-
+82600868 fail 2 -	-
+8260086a fail 2 -	-
+8260086e fail 2 -	-
+a46008a8 fail 2 -	-
+a46008aa fail 2 -	-
+a46008ae fail 2 -	-
