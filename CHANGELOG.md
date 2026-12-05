@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-05
+
 ### Added
 
 - The decoder: every encoding LLVM 23.1.6 disassembles for MIPS I to V,
@@ -32,3 +34,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `rdhwr` of every hardware register, and Release 6's paired `llwp`,
   `llwpe`, `scwp`, `scwpe`, `lldp` and `scdp`, which LLVM 23 lacks or reads
   as other instructions.
+
+[Unreleased]: https://github.com/ATRAPSLLC/dismips/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/ATRAPSLLC/dismips/releases/tag/v0.1.0

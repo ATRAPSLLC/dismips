@@ -26,13 +26,17 @@ pub struct Instruction {
 
 const _: () = assert!(size_of::<Instruction>() == 16);
 
-/// The mask of the entry in [`Instruction::meta`].
-const ENTRY_MASK: u16 = 0x0fff;
-
-const _: () = assert!(
-    ENTRY_COUNT as u32 <= ENTRY_MASK as u32 + 1,
-    "decode entries fit 12 bits"
-);
+/// The mask of the entry in [`Instruction::meta`], which every decode entry
+/// fits (checked where the mask is defined, so that Rust 1.88, which does not
+/// count a use in an anonymous `const _`, sees `ENTRY_COUNT` used).
+const ENTRY_MASK: u16 = {
+    let mask: u16 = 0x0fff;
+    assert!(
+        ENTRY_COUNT as u32 <= mask as u32 + 1,
+        "decode entries fit 12 bits"
+    );
+    mask
+};
 
 /// The instruction at `address` with unit `raw`, decoded to `opcode` by
 /// decode entry `entry` under `ctx`.
