@@ -324,10 +324,22 @@ pub enum Opcode {
     BC2EQZ,
     /// `bc2eqzc $rt, $offset`
     BC2EQZC_MMR6,
+    /// `bc2f $$cc$cc, $offset`
+    BC2F,
+    /// `bc2fl $$cc$cc, $offset`
+    BC2FL,
+    /// `bc2f $$cc$cc, $offset`
+    BC2F_MM,
     /// `bc2nez $ct, $offset`
     BC2NEZ,
     /// `bc2nezc $rt, $offset`
     BC2NEZC_MMR6,
+    /// `bc2t $$cc$cc, $offset`
+    BC2T,
+    /// `bc2tl $$cc$cc, $offset`
+    BC2TL,
+    /// `bc2t $$cc$cc, $offset`
+    BC2T_MM,
     /// `bclri.b $wd, $ws, $m`
     BCLRI_B,
     /// `bclri.d $wd, $ws, $m`
@@ -940,6 +952,10 @@ pub enum Opcode {
     CMP_UN_S,
     /// `cmp.un.s $fd, $fs, $ft`
     CMP_UN_S_MMR6,
+    /// `c2 $cofun`
+    COP2,
+    /// `c2 $cofun`
+    COP2_MM,
     /// `copy_s.b $rd, $ws[$n]`
     COPY_S_B,
     /// `copy_s.d $rd, $ws[$n]`
@@ -2214,12 +2230,22 @@ pub enum Opcode {
     LL64_R6,
     /// `lld $rt, $addr`
     LLD,
+    /// `lldp $rt, $rd, (${base})`
+    LLDP,
     /// `lld $rt, $addr`
     LLD_R6,
     /// `lle $rt, $addr`
     LLE,
     /// `lle $rt, $addr`
     LLE_MM,
+    /// `llwp $rt, $rd, (${base})`
+    LLWP,
+    /// `llwpe $rt, $rd, (${base})`
+    LLWPE,
+    /// `llwpe $rt, $rd, (${base})`
+    LLWPE_MMR6,
+    /// `llwp $rt, $rd, (${base})`
+    LLWP_MMR6,
     /// `ll $rt, $addr`
     LL_MM,
     /// `ll $rt, $addr`
@@ -3216,12 +3242,22 @@ pub enum Opcode {
     SC64_R6,
     /// `scd $rt, $addr`
     SCD,
+    /// `scdp $rt, $rd, (${base})`
+    SCDP,
     /// `scd $rt, $addr`
     SCD_R6,
     /// `sce $rt, $addr`
     SCE,
     /// `sce $rt, $addr`
     SCE_MM,
+    /// `scwp $rt, $rd, (${base})`
+    SCWP,
+    /// `scwpe $rt, $rd, (${base})`
+    SCWPE,
+    /// `scwpe $rt, $rd, (${base})`
+    SCWPE_MMR6,
+    /// `scwp $rt, $rd, (${base})`
+    SCWP_MMR6,
     /// `sc $rt, $addr`
     SC_MM,
     /// `sc $rt, $addr`
@@ -3996,10 +4032,10 @@ pub enum Opcode {
 
 impl Opcode {
     /// The number of opcodes.
-    pub const COUNT: usize = 1986;
+    pub const COUNT: usize = 2004;
 
     /// Every opcode, in declaration order.
-    pub const ALL: [Self; 1986] = [
+    pub const ALL: [Self; 2004] = [
         Self::ABSQ_S_PH,
         Self::ABSQ_S_PH_MM,
         Self::ABSQ_S_QB,
@@ -4152,8 +4188,14 @@ impl Opcode {
         Self::BC1T_MM,
         Self::BC2EQZ,
         Self::BC2EQZC_MMR6,
+        Self::BC2F,
+        Self::BC2FL,
+        Self::BC2F_MM,
         Self::BC2NEZ,
         Self::BC2NEZC_MMR6,
+        Self::BC2T,
+        Self::BC2TL,
+        Self::BC2T_MM,
         Self::BCLRI_B,
         Self::BCLRI_D,
         Self::BCLRI_H,
@@ -4460,6 +4502,8 @@ impl Opcode {
         Self::CMP_UN_D_MMR6,
         Self::CMP_UN_S,
         Self::CMP_UN_S_MMR6,
+        Self::COP2,
+        Self::COP2_MM,
         Self::COPY_S_B,
         Self::COPY_S_D,
         Self::COPY_S_H,
@@ -5097,9 +5141,14 @@ impl Opcode {
         Self::LL64,
         Self::LL64_R6,
         Self::LLD,
+        Self::LLDP,
         Self::LLD_R6,
         Self::LLE,
         Self::LLE_MM,
+        Self::LLWP,
+        Self::LLWPE,
+        Self::LLWPE_MMR6,
+        Self::LLWP_MMR6,
         Self::LL_MM,
         Self::LL_MMR6,
         Self::LL_R6,
@@ -5598,9 +5647,14 @@ impl Opcode {
         Self::SC64,
         Self::SC64_R6,
         Self::SCD,
+        Self::SCDP,
         Self::SCD_R6,
         Self::SCE,
         Self::SCE_MM,
+        Self::SCWP,
+        Self::SCWPE,
+        Self::SCWPE_MMR6,
+        Self::SCWP_MMR6,
         Self::SC_MM,
         Self::SC_MMR6,
         Self::SC_R6,
@@ -6144,8 +6198,14 @@ impl Opcode {
             Self::BC1T_MM => "BC1T_MM",
             Self::BC2EQZ => "BC2EQZ",
             Self::BC2EQZC_MMR6 => "BC2EQZC_MMR6",
+            Self::BC2F => "BC2F",
+            Self::BC2FL => "BC2FL",
+            Self::BC2F_MM => "BC2F_MM",
             Self::BC2NEZ => "BC2NEZ",
             Self::BC2NEZC_MMR6 => "BC2NEZC_MMR6",
+            Self::BC2T => "BC2T",
+            Self::BC2TL => "BC2TL",
+            Self::BC2T_MM => "BC2T_MM",
             Self::BCLRI_B => "BCLRI_B",
             Self::BCLRI_D => "BCLRI_D",
             Self::BCLRI_H => "BCLRI_H",
@@ -6452,6 +6512,8 @@ impl Opcode {
             Self::CMP_UN_D_MMR6 => "CMP_UN_D_MMR6",
             Self::CMP_UN_S => "CMP_UN_S",
             Self::CMP_UN_S_MMR6 => "CMP_UN_S_MMR6",
+            Self::COP2 => "COP2",
+            Self::COP2_MM => "COP2_MM",
             Self::COPY_S_B => "COPY_S_B",
             Self::COPY_S_D => "COPY_S_D",
             Self::COPY_S_H => "COPY_S_H",
@@ -7089,9 +7151,14 @@ impl Opcode {
             Self::LL64 => "LL64",
             Self::LL64_R6 => "LL64_R6",
             Self::LLD => "LLD",
+            Self::LLDP => "LLDP",
             Self::LLD_R6 => "LLD_R6",
             Self::LLE => "LLE",
             Self::LLE_MM => "LLE_MM",
+            Self::LLWP => "LLWP",
+            Self::LLWPE => "LLWPE",
+            Self::LLWPE_MMR6 => "LLWPE_MMR6",
+            Self::LLWP_MMR6 => "LLWP_MMR6",
             Self::LL_MM => "LL_MM",
             Self::LL_MMR6 => "LL_MMR6",
             Self::LL_R6 => "LL_R6",
@@ -7590,9 +7657,14 @@ impl Opcode {
             Self::SC64 => "SC64",
             Self::SC64_R6 => "SC64_R6",
             Self::SCD => "SCD",
+            Self::SCDP => "SCDP",
             Self::SCD_R6 => "SCD_R6",
             Self::SCE => "SCE",
             Self::SCE_MM => "SCE_MM",
+            Self::SCWP => "SCWP",
+            Self::SCWPE => "SCWPE",
+            Self::SCWPE_MMR6 => "SCWPE_MMR6",
+            Self::SCWP_MMR6 => "SCWP_MMR6",
             Self::SC_MM => "SC_MM",
             Self::SC_MMR6 => "SC_MMR6",
             Self::SC_R6 => "SC_R6",
@@ -8138,8 +8210,14 @@ impl Opcode {
             Self::BC1T_MM => Mnemonic::Bc1t,
             Self::BC2EQZ => Mnemonic::Bc2eqz,
             Self::BC2EQZC_MMR6 => Mnemonic::Bc2eqzc,
+            Self::BC2F => Mnemonic::Bc2f,
+            Self::BC2FL => Mnemonic::Bc2fl,
+            Self::BC2F_MM => Mnemonic::Bc2f,
             Self::BC2NEZ => Mnemonic::Bc2nez,
             Self::BC2NEZC_MMR6 => Mnemonic::Bc2nezc,
+            Self::BC2T => Mnemonic::Bc2t,
+            Self::BC2TL => Mnemonic::Bc2tl,
+            Self::BC2T_MM => Mnemonic::Bc2t,
             Self::BCLRI_B => Mnemonic::BclriB,
             Self::BCLRI_D => Mnemonic::BclriD,
             Self::BCLRI_H => Mnemonic::BclriH,
@@ -8446,6 +8524,8 @@ impl Opcode {
             Self::CMP_UN_D_MMR6 => Mnemonic::CmpUnD,
             Self::CMP_UN_S => Mnemonic::CmpUnS,
             Self::CMP_UN_S_MMR6 => Mnemonic::CmpUnS,
+            Self::COP2 => Mnemonic::C2,
+            Self::COP2_MM => Mnemonic::C2,
             Self::COPY_S_B => Mnemonic::CopySB,
             Self::COPY_S_D => Mnemonic::CopySD,
             Self::COPY_S_H => Mnemonic::CopySH,
@@ -9083,9 +9163,14 @@ impl Opcode {
             Self::LL64 => Mnemonic::Ll,
             Self::LL64_R6 => Mnemonic::Ll,
             Self::LLD => Mnemonic::Lld,
+            Self::LLDP => Mnemonic::Lldp,
             Self::LLD_R6 => Mnemonic::Lld,
             Self::LLE => Mnemonic::Lle,
             Self::LLE_MM => Mnemonic::Lle,
+            Self::LLWP => Mnemonic::Llwp,
+            Self::LLWPE => Mnemonic::Llwpe,
+            Self::LLWPE_MMR6 => Mnemonic::Llwpe,
+            Self::LLWP_MMR6 => Mnemonic::Llwp,
             Self::LL_MM => Mnemonic::Ll,
             Self::LL_MMR6 => Mnemonic::Ll,
             Self::LL_R6 => Mnemonic::Ll,
@@ -9584,9 +9669,14 @@ impl Opcode {
             Self::SC64 => Mnemonic::Sc,
             Self::SC64_R6 => Mnemonic::Sc,
             Self::SCD => Mnemonic::Scd,
+            Self::SCDP => Mnemonic::Scdp,
             Self::SCD_R6 => Mnemonic::Scd,
             Self::SCE => Mnemonic::Sce,
             Self::SCE_MM => Mnemonic::Sce,
+            Self::SCWP => Mnemonic::Scwp,
+            Self::SCWPE => Mnemonic::Scwpe,
+            Self::SCWPE_MMR6 => Mnemonic::Scwpe,
+            Self::SCWP_MMR6 => Mnemonic::Scwp,
             Self::SC_MM => Mnemonic::Sc,
             Self::SC_MMR6 => Mnemonic::Sc,
             Self::SC_R6 => Mnemonic::Sc,
@@ -10184,8 +10274,14 @@ impl Opcode {
             | Self::BC1T_MM
             | Self::BC2EQZ
             | Self::BC2EQZC_MMR6
+            | Self::BC2F
+            | Self::BC2FL
+            | Self::BC2F_MM
             | Self::BC2NEZ
             | Self::BC2NEZC_MMR6
+            | Self::BC2T
+            | Self::BC2TL
+            | Self::BC2T_MM
             | Self::BCLRI_B
             | Self::BCLRI_D
             | Self::BCLRI_H
@@ -10486,6 +10582,8 @@ impl Opcode {
             | Self::CMP_UN_D_MMR6
             | Self::CMP_UN_S
             | Self::CMP_UN_S_MMR6
+            | Self::COP2
+            | Self::COP2_MM
             | Self::COPY_S_B
             | Self::COPY_S_D
             | Self::COPY_S_H
@@ -11111,9 +11209,14 @@ impl Opcode {
             | Self::LL64
             | Self::LL64_R6
             | Self::LLD
+            | Self::LLDP
             | Self::LLD_R6
             | Self::LLE
             | Self::LLE_MM
+            | Self::LLWP
+            | Self::LLWPE
+            | Self::LLWPE_MMR6
+            | Self::LLWP_MMR6
             | Self::LL_MM
             | Self::LL_MMR6
             | Self::LL_R6
@@ -11595,9 +11698,14 @@ impl Opcode {
             | Self::SC64
             | Self::SC64_R6
             | Self::SCD
+            | Self::SCDP
             | Self::SCD_R6
             | Self::SCE
             | Self::SCE_MM
+            | Self::SCWP
+            | Self::SCWPE
+            | Self::SCWPE_MMR6
+            | Self::SCWP_MMR6
             | Self::SC_MM
             | Self::SC_MMR6
             | Self::SC_R6
@@ -12124,8 +12232,14 @@ impl Opcode {
             Self::BC1T_MM => "bc1t\t$fcc, $offset",
             Self::BC2EQZ => "bc2eqz $ct, $offset",
             Self::BC2EQZC_MMR6 => "bc2eqzc\t$rt, $offset",
+            Self::BC2F => "bc2f\t$$cc$cc, $offset",
+            Self::BC2FL => "bc2fl\t$$cc$cc, $offset",
+            Self::BC2F_MM => "bc2f\t$$cc$cc, $offset",
             Self::BC2NEZ => "bc2nez $ct, $offset",
             Self::BC2NEZC_MMR6 => "bc2nezc\t$rt, $offset",
+            Self::BC2T => "bc2t\t$$cc$cc, $offset",
+            Self::BC2TL => "bc2tl\t$$cc$cc, $offset",
+            Self::BC2T_MM => "bc2t\t$$cc$cc, $offset",
             Self::BCLRI_B => "bclri.b\t$wd, $ws, $m",
             Self::BCLRI_D => "bclri.d\t$wd, $ws, $m",
             Self::BCLRI_H => "bclri.h\t$wd, $ws, $m",
@@ -12432,6 +12546,8 @@ impl Opcode {
             Self::CMP_UN_D_MMR6 => "cmp.un.d\t$fd, $fs, $ft",
             Self::CMP_UN_S => "cmp.un.s\t$fd, $fs, $ft",
             Self::CMP_UN_S_MMR6 => "cmp.un.s\t$fd, $fs, $ft",
+            Self::COP2 => "c2\t$cofun",
+            Self::COP2_MM => "c2\t$cofun",
             Self::COPY_S_B => "copy_s.b\t$rd, $ws[$n]",
             Self::COPY_S_D => "copy_s.d\t$rd, $ws[$n]",
             Self::COPY_S_H => "copy_s.h\t$rd, $ws[$n]",
@@ -13069,9 +13185,14 @@ impl Opcode {
             Self::LL64 => "ll\t$rt, $addr",
             Self::LL64_R6 => "ll\t$rt, $addr",
             Self::LLD => "lld\t$rt, $addr",
+            Self::LLDP => "lldp\t$rt, $rd, (${base})",
             Self::LLD_R6 => "lld\t$rt, $addr",
             Self::LLE => "lle\t$rt, $addr",
             Self::LLE_MM => "lle\t$rt, $addr",
+            Self::LLWP => "llwp\t$rt, $rd, (${base})",
+            Self::LLWPE => "llwpe\t$rt, $rd, (${base})",
+            Self::LLWPE_MMR6 => "llwpe\t$rt, $rd, (${base})",
+            Self::LLWP_MMR6 => "llwp\t$rt, $rd, (${base})",
             Self::LL_MM => "ll\t$rt, $addr",
             Self::LL_MMR6 => "ll\t$rt, $addr",
             Self::LL_R6 => "ll\t$rt, $addr",
@@ -13570,9 +13691,14 @@ impl Opcode {
             Self::SC64 => "sc\t$rt, $addr",
             Self::SC64_R6 => "sc\t$rt, $addr",
             Self::SCD => "scd\t$rt, $addr",
+            Self::SCDP => "scdp\t$rt, $rd, (${base})",
             Self::SCD_R6 => "scd\t$rt, $addr",
             Self::SCE => "sce\t$rt, $addr",
             Self::SCE_MM => "sce\t$rt, $addr",
+            Self::SCWP => "scwp\t$rt, $rd, (${base})",
+            Self::SCWPE => "scwpe\t$rt, $rd, (${base})",
+            Self::SCWPE_MMR6 => "scwpe\t$rt, $rd, (${base})",
+            Self::SCWP_MMR6 => "scwp\t$rt, $rd, (${base})",
             Self::SC_MM => "sc\t$rt, $addr",
             Self::SC_MMR6 => "sc\t$rt, $addr",
             Self::SC_R6 => "sc\t$rt, $addr",
@@ -15034,6 +15160,10 @@ impl Opcode {
             | Self::BC1F_MM
             | Self::BC1T
             | Self::BC1T_MM
+            | Self::BC2F
+            | Self::BC2F_MM
+            | Self::BC2T
+            | Self::BC2T_MM
             | Self::BEQ
             | Self::BEQ_MM
             | Self::BGEZ
@@ -15111,6 +15241,8 @@ impl Opcode {
             | Self::CMP_AF_S_MMR6
             | Self::CMP_F_D
             | Self::CMP_F_S
+            | Self::COP2
+            | Self::COP2_MM
             | Self::CRC32B
             | Self::CRC32CB
             | Self::CRC32CD
@@ -15487,9 +15619,14 @@ impl Opcode {
             | Self::LL64
             | Self::LL64_R6
             | Self::LLD
+            | Self::LLDP
             | Self::LLD_R6
             | Self::LLE
             | Self::LLE_MM
+            | Self::LLWP
+            | Self::LLWPE
+            | Self::LLWPE_MMR6
+            | Self::LLWP_MMR6
             | Self::LL_MM
             | Self::LL_MMR6
             | Self::LL_R6
@@ -15637,9 +15774,14 @@ impl Opcode {
             | Self::SC64
             | Self::SC64_R6
             | Self::SCD
+            | Self::SCDP
             | Self::SCD_R6
             | Self::SCE
             | Self::SCE_MM
+            | Self::SCWP
+            | Self::SCWPE
+            | Self::SCWPE_MMR6
+            | Self::SCWP_MMR6
             | Self::SC_MM
             | Self::SC_MMR6
             | Self::SC_R6
@@ -15841,7 +15983,9 @@ impl Opcode {
             | Self::BC1NEZ
             | Self::BC1TL
             | Self::BC2EQZ
+            | Self::BC2FL
             | Self::BC2NEZ
+            | Self::BC2TL
             | Self::BEQL
             | Self::BEQZ16_MM
             | Self::BGEZL
@@ -16112,8 +16256,14 @@ pub const fn from_llvm(number: u16) -> Option<Opcode> {
         llvm::BC1T_MM => Some(Opcode::BC1T_MM),
         llvm::BC2EQZ => Some(Opcode::BC2EQZ),
         llvm::BC2EQZC_MMR6 => Some(Opcode::BC2EQZC_MMR6),
+        llvm::BC2F => Some(Opcode::BC2F),
+        llvm::BC2FL => Some(Opcode::BC2FL),
+        llvm::BC2F_MM => Some(Opcode::BC2F_MM),
         llvm::BC2NEZ => Some(Opcode::BC2NEZ),
         llvm::BC2NEZC_MMR6 => Some(Opcode::BC2NEZC_MMR6),
+        llvm::BC2T => Some(Opcode::BC2T),
+        llvm::BC2TL => Some(Opcode::BC2TL),
+        llvm::BC2T_MM => Some(Opcode::BC2T_MM),
         llvm::BCLRI_B => Some(Opcode::BCLRI_B),
         llvm::BCLRI_D => Some(Opcode::BCLRI_D),
         llvm::BCLRI_H => Some(Opcode::BCLRI_H),
@@ -16420,6 +16570,8 @@ pub const fn from_llvm(number: u16) -> Option<Opcode> {
         llvm::CMP_UN_D_MMR6 => Some(Opcode::CMP_UN_D_MMR6),
         llvm::CMP_UN_S => Some(Opcode::CMP_UN_S),
         llvm::CMP_UN_S_MMR6 => Some(Opcode::CMP_UN_S_MMR6),
+        llvm::COP2 => Some(Opcode::COP2),
+        llvm::COP2_MM => Some(Opcode::COP2_MM),
         llvm::COPY_S_B => Some(Opcode::COPY_S_B),
         llvm::COPY_S_D => Some(Opcode::COPY_S_D),
         llvm::COPY_S_H => Some(Opcode::COPY_S_H),
@@ -17057,9 +17209,14 @@ pub const fn from_llvm(number: u16) -> Option<Opcode> {
         llvm::LL64 => Some(Opcode::LL64),
         llvm::LL64_R6 => Some(Opcode::LL64_R6),
         llvm::LLD => Some(Opcode::LLD),
+        llvm::LLDP => Some(Opcode::LLDP),
         llvm::LLD_R6 => Some(Opcode::LLD_R6),
         llvm::LLE => Some(Opcode::LLE),
         llvm::LLE_MM => Some(Opcode::LLE_MM),
+        llvm::LLWP => Some(Opcode::LLWP),
+        llvm::LLWPE => Some(Opcode::LLWPE),
+        llvm::LLWPE_MMR6 => Some(Opcode::LLWPE_MMR6),
+        llvm::LLWP_MMR6 => Some(Opcode::LLWP_MMR6),
         llvm::LL_MM => Some(Opcode::LL_MM),
         llvm::LL_MMR6 => Some(Opcode::LL_MMR6),
         llvm::LL_R6 => Some(Opcode::LL_R6),
@@ -17558,9 +17715,14 @@ pub const fn from_llvm(number: u16) -> Option<Opcode> {
         llvm::SC64 => Some(Opcode::SC64),
         llvm::SC64_R6 => Some(Opcode::SC64_R6),
         llvm::SCD => Some(Opcode::SCD),
+        llvm::SCDP => Some(Opcode::SCDP),
         llvm::SCD_R6 => Some(Opcode::SCD_R6),
         llvm::SCE => Some(Opcode::SCE),
         llvm::SCE_MM => Some(Opcode::SCE_MM),
+        llvm::SCWP => Some(Opcode::SCWP),
+        llvm::SCWPE => Some(Opcode::SCWPE),
+        llvm::SCWPE_MMR6 => Some(Opcode::SCWPE_MMR6),
+        llvm::SCWP_MMR6 => Some(Opcode::SCWP_MMR6),
         llvm::SC_MM => Some(Opcode::SC_MM),
         llvm::SC_MMR6 => Some(Opcode::SC_MMR6),
         llvm::SC_R6 => Some(Opcode::SC_R6),
@@ -22008,4 +22170,40 @@ pub mod llvm {
     pub const XORi_MM: u16 = 2920;
     /// `Mips::YIELD`.
     pub const YIELD: u16 = 2922;
+    /// `Mips::BC2F`.
+    pub const BC2F: u16 = 2923;
+    /// `Mips::BC2FL`.
+    pub const BC2FL: u16 = 2924;
+    /// `Mips::BC2T`.
+    pub const BC2T: u16 = 2925;
+    /// `Mips::BC2TL`.
+    pub const BC2TL: u16 = 2926;
+    /// `Mips::COP2`.
+    pub const COP2: u16 = 2927;
+    /// `Mips::LLWP`.
+    pub const LLWP: u16 = 2928;
+    /// `Mips::LLWPE`.
+    pub const LLWPE: u16 = 2929;
+    /// `Mips::SCWP`.
+    pub const SCWP: u16 = 2930;
+    /// `Mips::SCWPE`.
+    pub const SCWPE: u16 = 2931;
+    /// `Mips::LLDP`.
+    pub const LLDP: u16 = 2932;
+    /// `Mips::SCDP`.
+    pub const SCDP: u16 = 2933;
+    /// `Mips::BC2F_MM`.
+    pub const BC2F_MM: u16 = 2934;
+    /// `Mips::BC2T_MM`.
+    pub const BC2T_MM: u16 = 2935;
+    /// `Mips::COP2_MM`.
+    pub const COP2_MM: u16 = 2936;
+    /// `Mips::LLWP_MMR6`.
+    pub const LLWP_MMR6: u16 = 2937;
+    /// `Mips::LLWPE_MMR6`.
+    pub const LLWPE_MMR6: u16 = 2938;
+    /// `Mips::SCWP_MMR6`.
+    pub const SCWP_MMR6: u16 = 2939;
+    /// `Mips::SCWPE_MMR6`.
+    pub const SCWPE_MMR6: u16 = 2940;
 }

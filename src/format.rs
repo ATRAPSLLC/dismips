@@ -10,13 +10,13 @@ use core::fmt;
 use crate::{
     decoder::Decoder,
     generated::{
-        features::bit,
         format::{aliases, asm},
         opcode::Opcode,
         reg::{Reg, RegClass},
     },
     instruction::Instruction,
     operand::{McOperand, McOperands},
+    semantics::target_operand,
 };
 
 /// How an operand is printed: one `MipsInstPrinter` method.
@@ -95,12 +95,16 @@ pub struct FormatOptions {
     pub aliases: bool,
     /// Print immediates in hex, as `llvm-objdump --print-imm-hex` does.
     pub hex_immediates: bool,
-    /// Print branch targets as absolute addresses (`0x400020`) and jump
-    /// targets in hex, as `llvm-objdump` does, instead of LLVM MC's offsets.
-    /// The addresses are LLVM's, which are 2 or 4 short for a few microMIPS
-    /// families and cut to 32 bits on 64-bit cores; use
-    /// [`Instruction::branch_target`](crate::Instruction::branch_target) for
-    /// the architectural target.
+    /// Print branch and jump targets as the absolute addresses the
+    /// instructions reach (`0x400020`),
+    /// [`Instruction::branch_target`](crate::Instruction::branch_target),
+    /// as `llvm-objdump` does, instead of LLVM MC's offsets. Where LLVM's
+    /// printer is wrong the text is not LLVM's: it cuts branch targets to 32
+    /// bits on every MIPS32 or later core, MIPS64 included, prints the 16-bit
+    /// microMIPS branches 2 short and `bc` and `balc` of microMIPS Release 6
+    /// and `bposge32c` 4 short, and prints a region jump (`j`, `jal`, `jalx`,
+    /// `jals`) as its index within the region rather than the address in
+    /// the region of its delay slot.
     pub branch_addresses: bool,
 }
 
@@ -281,7 +285,11 @@ impl Formatter {
             formatter: self,
             ops: &ops,
             opcode: insn.opcode(),
-            address: insn.address(),
+            target: if self.options.branch_addresses {
+                target_operand(insn)
+            } else {
+                None
+            },
             sink,
         };
         if self.options.aliases {
@@ -354,8 +362,9 @@ struct Out<'a, S: TokenSink + ?Sized> {
     ops: &'a McOperands,
     /// The opcode.
     opcode: Opcode,
-    /// The instruction's address.
-    address: u64,
+    /// With `branch_addresses`, the operand stating the target and the
+    /// target the instruction reaches.
+    target: Option<(usize, u64)>,
     /// The sink.
     sink: &'a mut S,
 }
@@ -397,8 +406,7 @@ impl<S: TokenSink + ?Sized> Out<'_, S> {
     fn operand(&mut self, n: usize, print: Print) -> fmt::Result {
         match print {
             Print::Operand => self.print_operand(n),
-            Print::Branch => self.print_branch_operand(n),
-            Print::Jump => self.print_jump_operand(n),
+            Print::Branch | Print::Jump => self.print_target_operand(n),
             Print::Mem => self.print_mem_operand(n),
             Print::RegList => self.print_register_list(n),
             Print::UImm { bits, offset } => self.print_uimm(n, bits, offset),
@@ -423,30 +431,15 @@ impl<S: TokenSink + ?Sized> Out<'_, S> {
         }
     }
 
-    /// `printJumpOperand`: hex with `branch_addresses`.
-    fn print_jump_operand(&mut self, n: usize) -> fmt::Result {
-        match self.ops.get(n) {
-            Some(McOperand::Imm(value)) if self.formatter.options.branch_addresses => {
-                self.sink.token(Token::Imm { value, hex: true })
-            }
-            Some(McOperand::Imm(_) | McOperand::Reg(_)) | None => self.print_operand(n),
-        }
-    }
-
-    /// `printBranchOperand`: the address plus the offset with
-    /// `branch_addresses`, cut to 32 bits on MIPS32 and later.
-    fn print_branch_operand(&mut self, n: usize) -> fmt::Result {
-        match self.ops.get(n) {
-            Some(McOperand::Imm(value)) if self.formatter.options.branch_addresses => {
-                let mut target = self.address.wrapping_add_signed(value);
-                if self.formatter.features & bit::MIPS32 != 0 {
-                    target &= 0xffff_ffff;
-                } else if self.formatter.features & bit::MIPS16 != 0 {
-                    target &= 0xffff;
-                }
-                self.sink.token(Token::Address(target))
-            }
-            Some(McOperand::Imm(_) | McOperand::Reg(_)) | None => self.print_operand(n),
+    /// `printBranchOperand` and `printJumpOperand`: with `branch_addresses`
+    /// the address the instruction reaches, which LLVM computes wrong in
+    /// places (see [`FormatOptions::branch_addresses`]); without, the
+    /// operand as `printOperand` prints it. Every operand either prints is
+    /// the one the semantics resolve the target from.
+    fn print_target_operand(&mut self, n: usize) -> fmt::Result {
+        match self.target {
+            Some((at, target)) if at == n => self.sink.token(Token::Address(target)),
+            Some(_) | None => self.print_operand(n),
         }
     }
 
@@ -508,7 +501,7 @@ impl<S: TokenSink + ?Sized> Out<'_, S> {
         self.sink.token(Token::Mnemonic(mnemonic))?;
         self.sink.token(Token::Text("\t"))?;
         if branch {
-            self.print_branch_operand(n)
+            self.print_target_operand(n)
         } else {
             self.print_operand(n)
         }
@@ -519,7 +512,7 @@ impl<S: TokenSink + ?Sized> Out<'_, S> {
         self.alias1(mnemonic, a, branch)?;
         self.sink.token(Token::Text(", "))?;
         if branch {
-            self.print_branch_operand(b)
+            self.print_target_operand(b)
         } else {
             self.print_operand(b)
         }
@@ -607,13 +600,18 @@ impl<S: TokenSink + ?Sized> Out<'_, S> {
 #[cfg(test)]
 mod tests {
     extern crate std;
+    use core::iter;
     use std::{
         string::{String, ToString},
         vec::Vec,
     };
 
     use super::*;
-    use crate::config::{Config, Endian, Isa};
+    use crate::{
+        config::{Config, Endian, Isa},
+        generated::semantics::operand_specs,
+        semantics::OpSpec,
+    };
 
     /// The text of the big-endian MIPS32r2 `word` at `address` (expected
     /// strings from the oracle).
@@ -646,6 +644,34 @@ mod tests {
         assert_eq!(text(0x2402_ffff, 0x40_0000, o), "addiu\t$2, $zero, -0x1");
         // MIPS32 cuts the target to 32 bits.
         assert_eq!(text(0x1000_0000, 0xffff_fffc, o), "b\t0x0");
+    }
+
+    /// **Targets are the addresses reached, also where LLVM prints them
+    /// wrong.** On MIPS64 a branch wraps at 2^64, where LLVM cuts it to 32
+    /// bits, through the alias forms the printer writes by hand as well; a
+    /// region jump keeps the high bits of its delay slot's address, where
+    /// LLVM prints the index within the region.
+    #[test]
+    fn targets_are_the_addresses_reached() {
+        let decoder = Decoder::new(Config::new(Isa::Mips64R2, Endian::Big)).unwrap();
+        let o = FormatOptions::new().with_branch_addresses(true);
+        let at = |word: u32, address: u64| {
+            let insn = decoder.decode_word(word, address).unwrap();
+            decoder.formatter(o).display(&insn).to_string()
+        };
+        // Offset -0x20000 from 0x10: 0x10 + 4 - 0x20000.
+        let back = "0xfffffffffffe0014";
+        assert_eq!(at(0x1022_8000, 0x10), ["beq\t$1, $2, ", back].concat());
+        assert_eq!(at(0x1000_8000, 0x10), ["b\t", back].concat());
+        assert_eq!(at(0x1020_8000, 0x10), ["beqz\t$1, ", back].concat());
+        assert_eq!(at(0x1420_8000, 0x10), ["bnez\t$1, ", back].concat());
+        assert_eq!(at(0x0411_8000, 0x10), ["bal\t", back].concat());
+        assert_eq!(at(0x4501_8000, 0x10), ["bc1t\t", back].concat());
+        assert_eq!(at(0x4500_8000, 0x10), ["bc1f\t", back].concat());
+        // Above 4 GiB.
+        assert_eq!(at(0x1000_0001, 0x1_2000_0000), "b\t0x120000008");
+        assert_eq!(at(0x0800_0040, 0x1_2000_0000), "j\t0x120000100");
+        assert_eq!(at(0x0c00_0040, 0x1_2fff_fffc), "jal\t0x130000100");
     }
 
     #[test]
@@ -706,5 +732,37 @@ mod tests {
                 Token::Text(")"),
             ]
         );
+    }
+
+    /// **Every operand printed as a target is one the semantics resolve.**
+    /// Each `printBranchOperand` and `printJumpOperand` operand of every
+    /// opcode's text and alias texts is the operand of its branch or region
+    /// jump target, so the formatter prints the target the instruction
+    /// reaches and never computes one of its own.
+    #[test]
+    fn every_target_operand_is_the_semantics_target() {
+        let mut missing = Vec::new();
+        for op in Opcode::ALL {
+            let specs = operand_specs(op);
+            let programs = iter::once(asm(op)).chain(aliases(op).iter().map(|alias| alias.asm));
+            for piece in programs.flatten() {
+                if let Piece::Op(n, Print::Branch | Print::Jump) = *piece
+                    && !specs.iter().any(|spec| {
+                        matches!(*spec, OpSpec::Branch(m, _) | OpSpec::Region(m, _) if m == n)
+                    })
+                {
+                    missing.push(operand_name(op, n));
+                }
+            }
+        }
+        assert!(missing.is_empty(), "{missing:?}");
+    }
+
+    /// `op` and operand `n`, for a failure message.
+    fn operand_name(op: Opcode, n: u8) -> String {
+        let mut s = String::from(op.name());
+        s.push(' ');
+        s.push_str(&n.to_string());
+        s
     }
 }

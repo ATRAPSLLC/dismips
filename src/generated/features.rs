@@ -206,7 +206,7 @@ pub const fn implied(features: u64) -> u64 {
     }
 }
 
-/// The 115 decoder predicates of `checkDecoderPredicate`, evaluated for one
+/// The 122 decoder predicates of `checkDecoderPredicate`, evaluated for one
 /// feature set: predicate `n` holds when bit `n` of `lo` (n < 64) or
 /// `hi` (n >= 64) is set.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -681,6 +681,34 @@ pub const fn predicates(f: u64) -> Preds {
     // 114: !FeatureMips16 && FeatureFP64Bit && !FeatureSingleFloat && FeatureMips4_32r2 && !FeatureMips32r6 && !FeatureMips64r6 && !FeatureSoftFloat && !FeatureNoMadd4 && !FeatureMicroMips
     if f & 0x2000100 == 0x2000100 && f & 0x624210010000 == 0 {
         hi |= 1 << 50;
+    }
+    // 115: !FeatureMicroMips && !FeatureMips32r6
+    if f & 0x200010000 == 0 {
+        hi |= 1 << 51;
+    }
+    // 116: !FeatureMicroMips && !FeatureMips32r6 && FeatureMips2
+    if f & 0x40000 == 0x40000 && f & 0x200010000 == 0 {
+        hi |= 1 << 52;
+    }
+    // 117: !FeatureMicroMips
+    if f & 0x10000 == 0 {
+        hi |= 1 << 53;
+    }
+    // 118: !FeatureMicroMips && FeatureMips32r6
+    if f & 0x200000000 == 0x200000000 && f & 0x10000 == 0 {
+        hi |= 1 << 54;
+    }
+    // 119: !FeatureMicroMips && FeatureMips32r6 && FeatureEVA
+    if f & 0x200000080 == 0x200000080 && f & 0x10000 == 0 {
+        hi |= 1 << 55;
+    }
+    // 120: !FeatureMicroMips && FeatureMips64r6
+    if f & 0x4000000000 == 0x4000000000 && f & 0x10000 == 0 {
+        hi |= 1 << 56;
+    }
+    // 121: FeatureMicroMips && FeatureMips32r6 && FeatureEVA
+    if f & 0x200010080 == 0x200010080 {
+        hi |= 1 << 57;
     }
     Preds { lo, hi }
 }

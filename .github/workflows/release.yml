@@ -1,0 +1,62 @@
+name: Release
+
+# Publishing is driven by publishing a GitHub release, not by pushing to a
+# branch. Create the release and its tag when you intend to ship; until then
+# nothing reaches crates.io, so merging to main is always safe.
+on:
+  release:
+    types: [published]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  publish:
+    name: Publish to crates.io
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write        # required to mint the crates.io OIDC token
+
+    steps:
+      # Fully qualified so a branch that shares the tag's name (a release PR
+      # branch named v1.2.3, say) cannot shadow the tag: checkout resolves a
+      # bare name to a branch first.
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ github.event.release.tag_name }}
+          fetch-depth: 0     # merge-base needs real history
+
+      # Hold the tag against Cargo.toml, so a mistyped tag fails here rather
+      # than shipping under the wrong version.
+      - name: Resolve and verify version
+        run: |
+          TAG="${{ github.event.release.tag_name }}"
+          VERSION="${TAG#v}"
+          DECLARED=$(grep '^version = ' Cargo.toml | head -1 | cut -d '"' -f 2)
+          if [ "$VERSION" != "$DECLARED" ]; then
+            echo "::error::Release tag ${TAG} implies version ${VERSION}, but Cargo.toml declares ${DECLARED}"
+            exit 1
+          fi
+          echo "Releasing v${VERSION}"
+
+      # A GitHub release can be cut from any commit, including one that never
+      # landed on main. Publishing is restricted to release tags that are
+      # actually contained in main.
+      - name: Refuse releases not contained in main
+        run: |
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          git merge-base --is-ancestor "$(git rev-parse HEAD)" refs/remotes/origin/main \
+            || { echo "::error::release commit is not contained in main"; exit 1; }
+
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --workspace --all-targets
+      - run: cargo doc --no-deps -p dismips
+
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+
+      - run: cargo publish -p dismips
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}

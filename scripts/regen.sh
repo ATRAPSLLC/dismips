@@ -8,8 +8,8 @@
 #                                  llvm/lib/Target/Mips/CMakeLists.txt, into
 #                                  research/upstream/tblgen/
 #   3. mipsgen extract             tblgen output -> gen/isa.json
-#   4. mipsgen emit                gen/isa.json -> src/generated/,
-#                                  tests/support/llvm_config.rs
+#   4. mipsgen emit                gen/isa.json and the hand-written
+#                                  gen/supplement.json -> src/generated/
 #
 # Usage:
 #   scripts/regen.sh            regenerate in place
@@ -52,5 +52,5 @@ tblgen --dump-json -o "$OUT/Mips.json"
 flags=()
 [ "$check" -eq 1 ] && flags=(--check)
 cargo run --quiet --release -p mipsgen -- extract --tblgen "$OUT" --out gen/isa.json "${flags[@]}"
-cargo run --quiet --release -p mipsgen -- emit --isa gen/isa.json "${flags[@]}"
+cargo run --quiet --release -p mipsgen -- emit --isa gen/isa.json --supplement gen/supplement.json "${flags[@]}"
 printf 'regen: done (%s)\n' "$LLVM_TAG"

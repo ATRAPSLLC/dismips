@@ -1,0 +1,2265 @@
+{
+  "tables": [
+    {
+      "name": "Supplement32",
+      "bits": 32,
+      "entries": [
+        {
+          "source": "MIPS64 Vol. II-A rev. 5.04, BC2F",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 18
+            },
+            {
+              "start": 21,
+              "len": 5,
+              "value": 8
+            },
+            {
+              "start": 17,
+              "len": 1,
+              "value": 0
+            },
+            {
+              "start": 16,
+              "len": 1,
+              "value": 0
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": true
+            },
+            {
+              "feature": "FeatureMips32r6",
+              "negated": true
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 18,
+                "len": 3
+              }
+            },
+            "AddImm",
+            {
+              "Field": {
+                "start": 0,
+                "len": 16
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeBranchTarget",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "BC2F",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 2,
+            "num_defs": 0,
+            "flags": [
+              "Branch",
+              "DelaySlot",
+              "Terminator"
+            ],
+            "ts_flags": 69,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "cc",
+                "sub_index": 0,
+                "record": "uimm3",
+                "parent_record": "uimm3",
+                "reg_class": null,
+                "kind": "OPERAND_UNKNOWN",
+                "tied_to": null,
+                "print_method": "printUImm<3>"
+              },
+              {
+                "name": "offset",
+                "sub_index": 0,
+                "record": "brtarget",
+                "parent_record": "brtarget",
+                "reg_class": null,
+                "kind": "OPERAND_PCREL",
+                "tied_to": null,
+                "print_method": "printBranchOperand"
+              }
+            ],
+            "asm_string": "bc2f\t$$cc$cc, $offset",
+            "namespace": "Supplement",
+            "predicates": [
+              "HasStdEnc",
+              "NotMips32r6",
+              "NotMips64r6",
+              "NotInMicroMips"
+            ]
+          },
+          "aliases": [
+            {
+              "num_operands": 2,
+              "conds": [
+                {
+                  "Imm": 0
+                }
+              ],
+              "asm": [
+                {
+                  "Text": "bc2f\t"
+                },
+                {
+                  "Operand": {
+                    "index": 1,
+                    "method": "printBranchOperand"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": "MIPS64 Vol. II-A rev. 5.04, BC2FL",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 18
+            },
+            {
+              "start": 21,
+              "len": 5,
+              "value": 8
+            },
+            {
+              "start": 17,
+              "len": 1,
+              "value": 1
+            },
+            {
+              "start": 16,
+              "len": 1,
+              "value": 0
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": true
+            },
+            {
+              "feature": "FeatureMips32r6",
+              "negated": true
+            },
+            {
+              "feature": "FeatureMips2",
+              "negated": false
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 18,
+                "len": 3
+              }
+            },
+            "AddImm",
+            {
+              "Field": {
+                "start": 0,
+                "len": 16
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeBranchTarget",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "BC2FL",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 2,
+            "num_defs": 0,
+            "flags": [
+              "Branch",
+              "DelaySlot",
+              "Terminator",
+              "UnmodeledSideEffects"
+            ],
+            "ts_flags": 69,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "cc",
+                "sub_index": 0,
+                "record": "uimm3",
+                "parent_record": "uimm3",
+                "reg_class": null,
+                "kind": "OPERAND_UNKNOWN",
+                "tied_to": null,
+                "print_method": "printUImm<3>"
+              },
+              {
+                "name": "offset",
+                "sub_index": 0,
+                "record": "brtarget",
+                "parent_record": "brtarget",
+                "reg_class": null,
+                "kind": "OPERAND_PCREL",
+                "tied_to": null,
+                "print_method": "printBranchOperand"
+              }
+            ],
+            "asm_string": "bc2fl\t$$cc$cc, $offset",
+            "namespace": "Supplement",
+            "predicates": [
+              "HasStdEnc",
+              "NotMips32r6",
+              "NotMips64r6",
+              "NotInMicroMips",
+              "HasMips2"
+            ]
+          },
+          "aliases": [
+            {
+              "num_operands": 2,
+              "conds": [
+                {
+                  "Imm": 0
+                }
+              ],
+              "asm": [
+                {
+                  "Text": "bc2fl\t"
+                },
+                {
+                  "Operand": {
+                    "index": 1,
+                    "method": "printBranchOperand"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": "MIPS64 Vol. II-A rev. 5.04, BC2T",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 18
+            },
+            {
+              "start": 21,
+              "len": 5,
+              "value": 8
+            },
+            {
+              "start": 17,
+              "len": 1,
+              "value": 0
+            },
+            {
+              "start": 16,
+              "len": 1,
+              "value": 1
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": true
+            },
+            {
+              "feature": "FeatureMips32r6",
+              "negated": true
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 18,
+                "len": 3
+              }
+            },
+            "AddImm",
+            {
+              "Field": {
+                "start": 0,
+                "len": 16
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeBranchTarget",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "BC2T",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 2,
+            "num_defs": 0,
+            "flags": [
+              "Branch",
+              "DelaySlot",
+              "Terminator"
+            ],
+            "ts_flags": 69,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "cc",
+                "sub_index": 0,
+                "record": "uimm3",
+                "parent_record": "uimm3",
+                "reg_class": null,
+                "kind": "OPERAND_UNKNOWN",
+                "tied_to": null,
+                "print_method": "printUImm<3>"
+              },
+              {
+                "name": "offset",
+                "sub_index": 0,
+                "record": "brtarget",
+                "parent_record": "brtarget",
+                "reg_class": null,
+                "kind": "OPERAND_PCREL",
+                "tied_to": null,
+                "print_method": "printBranchOperand"
+              }
+            ],
+            "asm_string": "bc2t\t$$cc$cc, $offset",
+            "namespace": "Supplement",
+            "predicates": [
+              "HasStdEnc",
+              "NotMips32r6",
+              "NotMips64r6",
+              "NotInMicroMips"
+            ]
+          },
+          "aliases": [
+            {
+              "num_operands": 2,
+              "conds": [
+                {
+                  "Imm": 0
+                }
+              ],
+              "asm": [
+                {
+                  "Text": "bc2t\t"
+                },
+                {
+                  "Operand": {
+                    "index": 1,
+                    "method": "printBranchOperand"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": "MIPS64 Vol. II-A rev. 5.04, BC2TL",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 18
+            },
+            {
+              "start": 21,
+              "len": 5,
+              "value": 8
+            },
+            {
+              "start": 17,
+              "len": 1,
+              "value": 1
+            },
+            {
+              "start": 16,
+              "len": 1,
+              "value": 1
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": true
+            },
+            {
+              "feature": "FeatureMips32r6",
+              "negated": true
+            },
+            {
+              "feature": "FeatureMips2",
+              "negated": false
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 18,
+                "len": 3
+              }
+            },
+            "AddImm",
+            {
+              "Field": {
+                "start": 0,
+                "len": 16
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeBranchTarget",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "BC2TL",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 2,
+            "num_defs": 0,
+            "flags": [
+              "Branch",
+              "DelaySlot",
+              "Terminator",
+              "UnmodeledSideEffects"
+            ],
+            "ts_flags": 69,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "cc",
+                "sub_index": 0,
+                "record": "uimm3",
+                "parent_record": "uimm3",
+                "reg_class": null,
+                "kind": "OPERAND_UNKNOWN",
+                "tied_to": null,
+                "print_method": "printUImm<3>"
+              },
+              {
+                "name": "offset",
+                "sub_index": 0,
+                "record": "brtarget",
+                "parent_record": "brtarget",
+                "reg_class": null,
+                "kind": "OPERAND_PCREL",
+                "tied_to": null,
+                "print_method": "printBranchOperand"
+              }
+            ],
+            "asm_string": "bc2tl\t$$cc$cc, $offset",
+            "namespace": "Supplement",
+            "predicates": [
+              "HasStdEnc",
+              "NotMips32r6",
+              "NotMips64r6",
+              "NotInMicroMips",
+              "HasMips2"
+            ]
+          },
+          "aliases": [
+            {
+              "num_operands": 2,
+              "conds": [
+                {
+                  "Imm": 0
+                }
+              ],
+              "asm": [
+                {
+                  "Text": "bc2tl\t"
+                },
+                {
+                  "Operand": {
+                    "index": 1,
+                    "method": "printBranchOperand"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": "MIPS64 Vol. II-A rev. 5.04, COP2",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 18
+            },
+            {
+              "start": 25,
+              "len": 1,
+              "value": 1
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": true
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 0,
+                "len": 25
+              }
+            },
+            "AddImm"
+          ],
+          "instruction": {
+            "name": "COP2",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 1,
+            "num_defs": 0,
+            "flags": [
+              "UnmodeledSideEffects"
+            ],
+            "ts_flags": 6,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "cofun",
+                "sub_index": 0,
+                "record": "uimm25",
+                "parent_record": "uimm25",
+                "reg_class": null,
+                "kind": "OPERAND_UNKNOWN",
+                "tied_to": null,
+                "print_method": "printUImm<25>"
+              }
+            ],
+            "asm_string": "c2\t$cofun",
+            "namespace": "Supplement",
+            "predicates": [
+              "HasStdEnc",
+              "NotInMicroMips"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "source": "MIPS64 Vol. II-A rev. 6.06, LLWP",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 31
+            },
+            {
+              "start": 7,
+              "len": 4,
+              "value": 0
+            },
+            {
+              "start": 6,
+              "len": 1,
+              "value": 1
+            },
+            {
+              "start": 0,
+              "len": 6,
+              "value": 54
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": true
+            },
+            {
+              "feature": "FeatureMips32r6",
+              "negated": false
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 16,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 11,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 21,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodePtrRegisterClass",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "LLWP",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 3,
+            "num_defs": 2,
+            "flags": [
+              "MayLoad",
+              "UnmodeledSideEffects"
+            ],
+            "ts_flags": 6,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "rt",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rd",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "base",
+                "sub_index": 0,
+                "record": "mips_ptr_rc",
+                "parent_record": "mips_ptr_rc",
+                "reg_class": "hwmode:mips_ptr_rc",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              }
+            ],
+            "asm_string": "llwp\t$rt, $rd, (${base})",
+            "namespace": "Supplement",
+            "predicates": [
+              "HasStdEnc",
+              "HasMips32r6",
+              "NotInMicroMips"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "source": "MIPS64 Vol. II-A rev. 6.06, LLWPE",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 31
+            },
+            {
+              "start": 7,
+              "len": 4,
+              "value": 0
+            },
+            {
+              "start": 6,
+              "len": 1,
+              "value": 1
+            },
+            {
+              "start": 0,
+              "len": 6,
+              "value": 46
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": true
+            },
+            {
+              "feature": "FeatureMips32r6",
+              "negated": false
+            },
+            {
+              "feature": "FeatureEVA",
+              "negated": false
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 16,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 11,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 21,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodePtrRegisterClass",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "LLWPE",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 3,
+            "num_defs": 2,
+            "flags": [
+              "MayLoad",
+              "UnmodeledSideEffects"
+            ],
+            "ts_flags": 6,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "rt",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rd",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "base",
+                "sub_index": 0,
+                "record": "mips_ptr_rc",
+                "parent_record": "mips_ptr_rc",
+                "reg_class": "hwmode:mips_ptr_rc",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              }
+            ],
+            "asm_string": "llwpe\t$rt, $rd, (${base})",
+            "namespace": "Supplement",
+            "predicates": [
+              "HasStdEnc",
+              "HasMips32r6",
+              "NotInMicroMips",
+              "HasEVA"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "source": "MIPS64 Vol. II-A rev. 6.06, SCWP",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 31
+            },
+            {
+              "start": 7,
+              "len": 4,
+              "value": 0
+            },
+            {
+              "start": 6,
+              "len": 1,
+              "value": 1
+            },
+            {
+              "start": 0,
+              "len": 6,
+              "value": 38
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": true
+            },
+            {
+              "feature": "FeatureMips32r6",
+              "negated": false
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 16,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 16,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 11,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 21,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodePtrRegisterClass",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "SCWP",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 4,
+            "num_defs": 1,
+            "flags": [
+              "MayStore",
+              "UnmodeledSideEffects"
+            ],
+            "ts_flags": 6,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "dst",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rt",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": 0,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rd",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "base",
+                "sub_index": 0,
+                "record": "mips_ptr_rc",
+                "parent_record": "mips_ptr_rc",
+                "reg_class": "hwmode:mips_ptr_rc",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              }
+            ],
+            "asm_string": "scwp\t$rt, $rd, (${base})",
+            "namespace": "Supplement",
+            "predicates": [
+              "HasStdEnc",
+              "HasMips32r6",
+              "NotInMicroMips"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "source": "MIPS64 Vol. II-A rev. 6.06, SCWPE",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 31
+            },
+            {
+              "start": 7,
+              "len": 4,
+              "value": 0
+            },
+            {
+              "start": 6,
+              "len": 1,
+              "value": 1
+            },
+            {
+              "start": 0,
+              "len": 6,
+              "value": 30
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": true
+            },
+            {
+              "feature": "FeatureMips32r6",
+              "negated": false
+            },
+            {
+              "feature": "FeatureEVA",
+              "negated": false
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 16,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 16,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 11,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 21,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodePtrRegisterClass",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "SCWPE",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 4,
+            "num_defs": 1,
+            "flags": [
+              "MayStore",
+              "UnmodeledSideEffects"
+            ],
+            "ts_flags": 6,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "dst",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rt",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": 0,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rd",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "base",
+                "sub_index": 0,
+                "record": "mips_ptr_rc",
+                "parent_record": "mips_ptr_rc",
+                "reg_class": "hwmode:mips_ptr_rc",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              }
+            ],
+            "asm_string": "scwpe\t$rt, $rd, (${base})",
+            "namespace": "Supplement",
+            "predicates": [
+              "HasStdEnc",
+              "HasMips32r6",
+              "NotInMicroMips",
+              "HasEVA"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "source": "MIPS64 Vol. II-A rev. 6.06, LLDP",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 31
+            },
+            {
+              "start": 7,
+              "len": 4,
+              "value": 0
+            },
+            {
+              "start": 6,
+              "len": 1,
+              "value": 1
+            },
+            {
+              "start": 0,
+              "len": 6,
+              "value": 55
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": true
+            },
+            {
+              "feature": "FeatureMips64r6",
+              "negated": false
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 16,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR64RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 11,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR64RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 21,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodePtrRegisterClass",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "LLDP",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 3,
+            "num_defs": 2,
+            "flags": [
+              "MayLoad",
+              "UnmodeledSideEffects"
+            ],
+            "ts_flags": 6,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "rt",
+                "sub_index": 0,
+                "record": "GPR64Opnd",
+                "parent_record": "GPR64Opnd",
+                "reg_class": "GPR64",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rd",
+                "sub_index": 0,
+                "record": "GPR64Opnd",
+                "parent_record": "GPR64Opnd",
+                "reg_class": "GPR64",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "base",
+                "sub_index": 0,
+                "record": "mips_ptr_rc",
+                "parent_record": "mips_ptr_rc",
+                "reg_class": "hwmode:mips_ptr_rc",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              }
+            ],
+            "asm_string": "lldp\t$rt, $rd, (${base})",
+            "namespace": "Supplement",
+            "predicates": [
+              "HasStdEnc",
+              "HasMips64r6",
+              "NotInMicroMips"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "source": "MIPS64 Vol. II-A rev. 6.06, SCDP",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 31
+            },
+            {
+              "start": 7,
+              "len": 4,
+              "value": 0
+            },
+            {
+              "start": 6,
+              "len": 1,
+              "value": 1
+            },
+            {
+              "start": 0,
+              "len": 6,
+              "value": 39
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": true
+            },
+            {
+              "feature": "FeatureMips64r6",
+              "negated": false
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 16,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR64RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 16,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR64RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 11,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR64RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 21,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodePtrRegisterClass",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "SCDP",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 4,
+            "num_defs": 1,
+            "flags": [
+              "MayStore",
+              "UnmodeledSideEffects"
+            ],
+            "ts_flags": 6,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "dst",
+                "sub_index": 0,
+                "record": "GPR64Opnd",
+                "parent_record": "GPR64Opnd",
+                "reg_class": "GPR64",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rt",
+                "sub_index": 0,
+                "record": "GPR64Opnd",
+                "parent_record": "GPR64Opnd",
+                "reg_class": "GPR64",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": 0,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rd",
+                "sub_index": 0,
+                "record": "GPR64Opnd",
+                "parent_record": "GPR64Opnd",
+                "reg_class": "GPR64",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "base",
+                "sub_index": 0,
+                "record": "mips_ptr_rc",
+                "parent_record": "mips_ptr_rc",
+                "reg_class": "hwmode:mips_ptr_rc",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              }
+            ],
+            "asm_string": "scdp\t$rt, $rd, (${base})",
+            "namespace": "Supplement",
+            "predicates": [
+              "HasStdEnc",
+              "HasMips64r6",
+              "NotInMicroMips"
+            ]
+          },
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "name": "SupplementMicroMips32",
+      "bits": 32,
+      "entries": [
+        {
+          "source": "microMIPS32 Vol. II-B rev. 5.04, BC2F",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 16
+            },
+            {
+              "start": 21,
+              "len": 5,
+              "value": 20
+            },
+            {
+              "start": 16,
+              "len": 2,
+              "value": 0
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": false
+            },
+            {
+              "feature": "FeatureMips32r6",
+              "negated": true
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 18,
+                "len": 3
+              }
+            },
+            "AddImm",
+            {
+              "Field": {
+                "start": 0,
+                "len": 16
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeBranchTargetMM",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "BC2F_MM",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 2,
+            "num_defs": 0,
+            "flags": [
+              "Branch",
+              "DelaySlot",
+              "Terminator"
+            ],
+            "ts_flags": 69,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "cc",
+                "sub_index": 0,
+                "record": "uimm3",
+                "parent_record": "uimm3",
+                "reg_class": null,
+                "kind": "OPERAND_UNKNOWN",
+                "tied_to": null,
+                "print_method": "printUImm<3>"
+              },
+              {
+                "name": "offset",
+                "sub_index": 0,
+                "record": "brtarget_mm",
+                "parent_record": "brtarget_mm",
+                "reg_class": null,
+                "kind": "OPERAND_PCREL",
+                "tied_to": null,
+                "print_method": "printBranchOperand"
+              }
+            ],
+            "asm_string": "bc2f\t$$cc$cc, $offset",
+            "namespace": "Supplement",
+            "predicates": [
+              "InMicroMips",
+              "NotMips32r6"
+            ]
+          },
+          "aliases": [
+            {
+              "num_operands": 2,
+              "conds": [
+                {
+                  "Imm": 0
+                }
+              ],
+              "asm": [
+                {
+                  "Text": "bc2f\t"
+                },
+                {
+                  "Operand": {
+                    "index": 1,
+                    "method": "printBranchOperand"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": "microMIPS32 Vol. II-B rev. 5.04, BC2T",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 16
+            },
+            {
+              "start": 21,
+              "len": 5,
+              "value": 21
+            },
+            {
+              "start": 16,
+              "len": 2,
+              "value": 0
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": false
+            },
+            {
+              "feature": "FeatureMips32r6",
+              "negated": true
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 18,
+                "len": 3
+              }
+            },
+            "AddImm",
+            {
+              "Field": {
+                "start": 0,
+                "len": 16
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeBranchTargetMM",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "BC2T_MM",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 2,
+            "num_defs": 0,
+            "flags": [
+              "Branch",
+              "DelaySlot",
+              "Terminator"
+            ],
+            "ts_flags": 69,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "cc",
+                "sub_index": 0,
+                "record": "uimm3",
+                "parent_record": "uimm3",
+                "reg_class": null,
+                "kind": "OPERAND_UNKNOWN",
+                "tied_to": null,
+                "print_method": "printUImm<3>"
+              },
+              {
+                "name": "offset",
+                "sub_index": 0,
+                "record": "brtarget_mm",
+                "parent_record": "brtarget_mm",
+                "reg_class": null,
+                "kind": "OPERAND_PCREL",
+                "tied_to": null,
+                "print_method": "printBranchOperand"
+              }
+            ],
+            "asm_string": "bc2t\t$$cc$cc, $offset",
+            "namespace": "Supplement",
+            "predicates": [
+              "InMicroMips",
+              "NotMips32r6"
+            ]
+          },
+          "aliases": [
+            {
+              "num_operands": 2,
+              "conds": [
+                {
+                  "Imm": 0
+                }
+              ],
+              "asm": [
+                {
+                  "Text": "bc2t\t"
+                },
+                {
+                  "Operand": {
+                    "index": 1,
+                    "method": "printBranchOperand"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": "microMIPS32 Vol. II-B rev. 5.04, COP2",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 0
+            },
+            {
+              "start": 0,
+              "len": 3,
+              "value": 2
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": false
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 3,
+                "len": 23
+              }
+            },
+            "AddImm"
+          ],
+          "instruction": {
+            "name": "COP2_MM",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 1,
+            "num_defs": 0,
+            "flags": [
+              "UnmodeledSideEffects"
+            ],
+            "ts_flags": 6,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "cofun",
+                "sub_index": 0,
+                "record": "uimm23",
+                "parent_record": "uimm23",
+                "reg_class": null,
+                "kind": "OPERAND_UNKNOWN",
+                "tied_to": null,
+                "print_method": "printUImm<23>"
+              }
+            ],
+            "asm_string": "c2\t$cofun",
+            "namespace": "Supplement",
+            "predicates": [
+              "InMicroMips"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "source": "microMIPS32 Vol. II-B rev. 6.05, LLWP",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 24
+            },
+            {
+              "start": 12,
+              "len": 4,
+              "value": 1
+            },
+            {
+              "start": 9,
+              "len": 3,
+              "value": 0
+            },
+            {
+              "start": 0,
+              "len": 4,
+              "value": 0
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": false
+            },
+            {
+              "feature": "FeatureMips32r6",
+              "negated": false
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 21,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 4,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 16,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodePtrRegisterClass",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "LLWP_MMR6",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 3,
+            "num_defs": 2,
+            "flags": [
+              "MayLoad",
+              "UnmodeledSideEffects"
+            ],
+            "ts_flags": 6,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "rt",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rd",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "base",
+                "sub_index": 0,
+                "record": "mips_ptr_rc",
+                "parent_record": "mips_ptr_rc",
+                "reg_class": "hwmode:mips_ptr_rc",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              }
+            ],
+            "asm_string": "llwp\t$rt, $rd, (${base})",
+            "namespace": "Supplement",
+            "predicates": [
+              "InMicroMips",
+              "HasMips32r6"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "source": "microMIPS32 Vol. II-B rev. 6.05, LLWPE",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 24
+            },
+            {
+              "start": 12,
+              "len": 4,
+              "value": 6
+            },
+            {
+              "start": 9,
+              "len": 3,
+              "value": 2
+            },
+            {
+              "start": 0,
+              "len": 4,
+              "value": 0
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": false
+            },
+            {
+              "feature": "FeatureMips32r6",
+              "negated": false
+            },
+            {
+              "feature": "FeatureEVA",
+              "negated": false
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 21,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 4,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 16,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodePtrRegisterClass",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "LLWPE_MMR6",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 3,
+            "num_defs": 2,
+            "flags": [
+              "MayLoad",
+              "UnmodeledSideEffects"
+            ],
+            "ts_flags": 6,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "rt",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rd",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "base",
+                "sub_index": 0,
+                "record": "mips_ptr_rc",
+                "parent_record": "mips_ptr_rc",
+                "reg_class": "hwmode:mips_ptr_rc",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              }
+            ],
+            "asm_string": "llwpe\t$rt, $rd, (${base})",
+            "namespace": "Supplement",
+            "predicates": [
+              "InMicroMips",
+              "HasMips32r6",
+              "HasEVA"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "source": "microMIPS32 Vol. II-B rev. 6.05, SCWP",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 24
+            },
+            {
+              "start": 12,
+              "len": 4,
+              "value": 9
+            },
+            {
+              "start": 9,
+              "len": 3,
+              "value": 0
+            },
+            {
+              "start": 0,
+              "len": 4,
+              "value": 0
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": false
+            },
+            {
+              "feature": "FeatureMips32r6",
+              "negated": false
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 21,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 21,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 4,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 16,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodePtrRegisterClass",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "SCWP_MMR6",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 4,
+            "num_defs": 1,
+            "flags": [
+              "MayStore",
+              "UnmodeledSideEffects"
+            ],
+            "ts_flags": 6,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "dst",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rt",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": 0,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rd",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "base",
+                "sub_index": 0,
+                "record": "mips_ptr_rc",
+                "parent_record": "mips_ptr_rc",
+                "reg_class": "hwmode:mips_ptr_rc",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              }
+            ],
+            "asm_string": "scwp\t$rt, $rd, (${base})",
+            "namespace": "Supplement",
+            "predicates": [
+              "InMicroMips",
+              "HasMips32r6"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "source": "microMIPS32 Vol. II-B rev. 6.05, SCWPE",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 24
+            },
+            {
+              "start": 12,
+              "len": 4,
+              "value": 10
+            },
+            {
+              "start": 9,
+              "len": 3,
+              "value": 0
+            },
+            {
+              "start": 0,
+              "len": 4,
+              "value": 0
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": false
+            },
+            {
+              "feature": "FeatureMips32r6",
+              "negated": false
+            },
+            {
+              "feature": "FeatureEVA",
+              "negated": false
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 21,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 21,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 4,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 16,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodePtrRegisterClass",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "SCWPE_MMR6",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 4,
+            "num_defs": 1,
+            "flags": [
+              "MayStore",
+              "UnmodeledSideEffects"
+            ],
+            "ts_flags": 6,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "dst",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rt",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": 0,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rd",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "base",
+                "sub_index": 0,
+                "record": "mips_ptr_rc",
+                "parent_record": "mips_ptr_rc",
+                "reg_class": "hwmode:mips_ptr_rc",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              }
+            ],
+            "asm_string": "scwpe\t$rt, $rd, (${base})",
+            "namespace": "Supplement",
+            "predicates": [
+              "InMicroMips",
+              "HasMips32r6",
+              "HasEVA"
+            ]
+          },
+          "aliases": []
+        }
+      ]
+    }
+  ]
+}

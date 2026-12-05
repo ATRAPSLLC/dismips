@@ -11,13 +11,12 @@
 
 use std::{fs, path::Path};
 
-use mipsgen::{emit, model::Isa};
+use mipsgen::{emit, supplement};
 
 #[test]
 fn generated_sources_match_the_model() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
-    let isa: Isa =
-        serde_json::from_str(&fs::read_to_string(root.join("gen/isa.json")).unwrap()).unwrap();
+    let isa = supplement::load(&root).unwrap();
     let files = emit::emit(&isa).unwrap();
     assert!(files.len() >= 8, "{} files emitted", files.len());
     let mut stale = Vec::new();
@@ -29,7 +28,8 @@ fn generated_sources_match_the_model() {
     }
     assert!(
         stale.is_empty(),
-        "stale generated files (run `cargo run -p mipsgen -- emit --isa gen/isa.json`): {stale:?}"
+        "stale generated files (run `cargo run -p mipsgen -- emit --isa gen/isa.json \
+         --supplement gen/supplement.json`): {stale:?}"
     );
 
     // Every file under src/generated/ is one the emitter writes.
@@ -50,7 +50,6 @@ fn generated_sources_match_the_model() {
 #[test]
 fn emitting_twice_gives_the_same_bytes() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
-    let isa: Isa =
-        serde_json::from_str(&fs::read_to_string(root.join("gen/isa.json")).unwrap()).unwrap();
+    let isa = supplement::load(&root).unwrap();
     assert_eq!(emit::emit(&isa).unwrap(), emit::emit(&isa).unwrap());
 }

@@ -27,13 +27,20 @@ impl Ctx {
     const GP64: u8 = 1 << 0;
     /// Release 6 (`hasMips32r6`, read by `DecodeMovePOperands`).
     const R6: u8 = 1 << 1;
+    /// The supplement ([`Config::supplement`](crate::Config::supplement)),
+    /// read by `DecodeHWRegsRegisterClass`.
+    const SUPPLEMENT: u8 = 1 << 2;
     /// The bits a context uses.
-    const MASK: u8 = Self::GP64 | Self::R6;
+    const MASK: u8 = Self::GP64 | Self::R6 | Self::SUPPLEMENT;
 
-    /// The context of the feature set `features`.
+    /// The context of the feature set `features`, with or without the
+    /// supplement.
     #[must_use]
-    pub const fn new(features: u64) -> Self {
+    pub const fn new(features: u64, supplement: bool) -> Self {
         let mut bits = 0;
+        if supplement {
+            bits |= Self::SUPPLEMENT;
+        }
         if features & bit::GP64BIT != 0 {
             bits |= Self::GP64;
         }
@@ -43,7 +50,7 @@ impl Ctx {
         Self(bits)
     }
 
-    /// The context as two bits, for storing in an `Instruction`.
+    /// The context as three bits, for storing in an `Instruction`.
     #[must_use]
     pub const fn bits(self) -> u8 {
         self.0
@@ -53,6 +60,12 @@ impl Ctx {
     #[must_use]
     pub const fn gp64(self) -> bool {
         self.0 & Self::GP64 != 0
+    }
+
+    /// Whether the supplement decodes.
+    #[must_use]
+    pub const fn supplement(self) -> bool {
+        self.0 & Self::SUPPLEMENT != 0
     }
 
     /// The context stored as [`Ctx::bits`].
@@ -144,7 +157,7 @@ pub fn check_entry(entry: u16, w: u32, ctx: Ctx) -> Option<Decoded> {
 
 /// The tables of `getInstruction`'s chain that a configuration consults,
 /// beyond the ones it always consults (`Mips32`, `MicroMips16`,
-/// `MicroMips32`).
+/// `MicroMips32`), and whether the supplement's come first.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Chain(u16);
 
@@ -169,11 +182,14 @@ impl Chain {
     const FP64: u16 = 1 << 8;
     /// microMIPS rather than the standard encoding.
     const MICROMIPS: u16 = 1 << 9;
+    /// `Supplement32` and `SupplementMicroMips32`, tried before LLVM's
+    /// tables.
+    const SUPPLEMENT: u16 = 1 << 10;
 
     /// The chain of the feature set `f`, with the conditions of
-    /// `getInstruction`.
+    /// `getInstruction`, and the supplement's tables when `supplement`.
     #[must_use]
-    pub const fn new(f: u64) -> Self {
+    pub const fn new(f: u64, supplement: bool) -> Self {
         let r6 = f & bit::MIPS32R6 != 0;
         let ptr64 = f & bit::PTR64BIT != 0;
         let mut bits = 0;
@@ -207,6 +223,9 @@ impl Chain {
         if f & bit::MICROMIPS != 0 {
             bits |= Self::MICROMIPS;
         }
+        if supplement {
+            bits |= Self::SUPPLEMENT;
+        }
         Self(bits)
     }
 
@@ -221,7 +240,9 @@ impl Chain {
         self.has(Self::MICROMIPS)
     }
 
-    /// The standard-encoding chain on the word `w`.
+    /// The standard-encoding chain on the word `w`: the supplement first,
+    /// whose entries take words LLVM refuses or reads as another
+    /// instruction, then LLVM's tables in `getInstruction`'s order.
     #[must_use]
     pub fn standard(self, w: u32, p: &Preds, ctx: Ctx) -> Option<Decoded> {
         let try_table = |cond: bool, table: fn(u32, &Preds) -> Option<u16>| {
@@ -231,7 +252,8 @@ impl Chain {
                 None
             }
         };
-        try_table(self.has(Self::COP3), tables::cop3_32)
+        try_table(self.has(Self::SUPPLEMENT), tables::supplement32)
+            .or_else(|| try_table(self.has(Self::COP3), tables::cop3_32))
             .or_else(|| try_table(self.has(Self::R6_GP64), tables::mips32r6_64r6_gp6432))
             .or_else(|| try_table(self.has(Self::R6_PTR64), tables::mips32r6_64r6_ptr6432))
             .or_else(|| try_table(self.has(Self::R6), tables::mips32r6_64r632))
@@ -255,7 +277,7 @@ impl Chain {
     }
 
     /// The microMIPS 32-bit tables on the unit `w` (first halfword in the
-    /// high bits).
+    /// high bits): the supplement first, then LLVM's.
     #[must_use]
     pub fn micromips32(self, w: u32, p: &Preds, ctx: Ctx) -> Option<Decoded> {
         let try_table = |cond: bool, table: fn(u32, &Preds) -> Option<u16>| {
@@ -265,7 +287,8 @@ impl Chain {
                 None
             }
         };
-        try_table(self.has(Self::R6), tables::micromipsr632)
+        try_table(self.has(Self::SUPPLEMENT), tables::supplementmicromips32)
+            .or_else(|| try_table(self.has(Self::R6), tables::micromipsr632))
             .or_else(|| try_table(true, tables::micromips32))
             .or_else(|| try_table(self.has(Self::FP64), tables::micromipsfp6432))
     }

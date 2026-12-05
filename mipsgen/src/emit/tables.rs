@@ -209,8 +209,13 @@ pub fn tables(isa: &Isa) -> Result<String, Error> {
         };
         let mut body = String::new();
         compiler.sequence(&tree, &Fail::Table, 1, &mut body)?;
+        let what = if name.starts_with("Supplement") {
+            format!("The supplement table `{name}` (`gen/supplement.json`)")
+        } else {
+            format!("LLVM's `DecoderTable{name}`")
+        };
         s.push_str(&format!(
-            "\n/// LLVM's `DecoderTable{name}` on the {bits}-bit unit `w`: the matching decode\n\
+            "\n/// {what} on the {bits}-bit unit `w`: the matching decode\n\
              /// entry, if any.\n\
              #[must_use]\n\
              #[allow(\n    clippy::needless_return,\n    \

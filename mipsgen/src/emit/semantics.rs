@@ -268,10 +268,10 @@ pub fn semantics(isa: &Isa, index: &Index<'_>) -> Result<String, Error> {
     );
     table(
         &mut s,
-        "The number of leading MC operands `op` writes, and the mask of those it\n/// also reads.",
+        "The number of leading MC operands `op` writes, the mask of those it\n/// also reads, and the mask of the MC operands that name a register of\n/// another context.",
         "defs",
-        "(u8, u8)",
-        map(&|x| format!("({}, {:#04x})", x.defs, x.defs_read)),
+        "(u8, u8, u8)",
+        map(&|x| format!("({}, {:#04x}, {:#04x})", x.defs, x.defs_read, x.elsewhere)),
     );
     Ok(s)
 }

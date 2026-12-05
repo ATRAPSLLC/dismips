@@ -5,6 +5,7 @@
 //! This is the test-side bridge between LLVM's spelling of a target and the
 //! crate's builders. It knows LLVM's defaults: the `mips64` triples do not
 //! imply `+ptr64`, so a 64-bit ISA without `+ptr64` is [`Abi::N32`] here.
+//! The supplement is off: the config decodes exactly what `llvm-mc` does.
 
 use dismips::{Abi, Ase, Config, Encoding, Endian, Fpu, Isa, Machine};
 
@@ -162,6 +163,7 @@ pub fn config(triple: &str, cpu_name: &str, mattr: &str) -> Result<Config, Unsup
         }
     }
     let mut config = Config::new(isa, endian)
+        .with_supplement(false)
         .with_ases(ases)
         .with_encoding(encoding)
         .with_machine(machine)

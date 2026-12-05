@@ -42,8 +42,8 @@ impl Decoder {
         Ok(Self {
             preds: predicates(features),
             config,
-            chain: Chain::new(features),
-            ctx: Ctx::new(features),
+            chain: Chain::new(features, config.supplement),
+            ctx: Ctx::new(features, config.supplement),
         })
     }
 

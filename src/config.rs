@@ -316,12 +316,20 @@ pub struct Config {
     /// Whether NaNs follow IEEE 754-2008 (LLVM `+nan2008`; implied by
     /// Release 6). It does not change which instructions decode.
     pub nan2008: bool,
+    /// Whether the supplement decodes: the architected encodings LLVM's MIPS
+    /// target lacks or reads as another instruction (`bc2f` and the other
+    /// COP2 condition branches, `c2`, `rdhwr` of every hardware register,
+    /// and Release 6's paired `llwp`, `scwp`, `lldp`, `scdp`). On by
+    /// default; off, a decoder accepts and rejects exactly what `llvm-mc
+    /// --disassemble` does.
+    pub supplement: bool,
 }
 
 impl Config {
     /// The ISA with no ASE, the standard encoding, the ISA's natural FPU
     /// mode (64-bit FPRs where the ISA mandates them, else `Fr0`), O32 for a
-    /// 32-bit ISA and N64 for a 64-bit one, and a generic machine.
+    /// 32-bit ISA and N64 for a 64-bit one, a generic machine, and the
+    /// supplement.
     #[must_use]
     pub const fn new(isa: Isa, endian: Endian) -> Self {
         let fp64 = implied(isa.feature()) & bit::FP64BIT != 0;
@@ -335,6 +343,7 @@ impl Config {
             machine: Machine::Generic,
             madd4: true,
             nan2008: isa.is_r6(),
+            supplement: true,
         }
     }
 
@@ -398,6 +407,14 @@ impl Config {
     #[must_use]
     pub const fn with_nan2008(mut self, nan2008: bool) -> Self {
         self.nan2008 = nan2008;
+        self
+    }
+
+    /// The config with the supplement on or off (see
+    /// [`Config::supplement`]). Off, the decoder is exactly LLVM's.
+    #[must_use]
+    pub const fn with_supplement(mut self, supplement: bool) -> Self {
+        self.supplement = supplement;
         self
     }
 

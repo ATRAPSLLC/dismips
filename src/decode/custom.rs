@@ -72,8 +72,15 @@ impl McInst {
 
     // --- register classes ---------------------------------------------------
 
-    /// `DecodeHWRegsRegisterClass` (line 110): only `$29` exists.
+    /// `DecodeHWRegsRegisterClass` (line 110): only `$29` exists. With the
+    /// supplement every hardware register does: `rdhwr` reads registers 0
+    /// to 3 from Release 2 on (CPUNum, SYNCI_Step, CC, CCRes; MIPS64 Vol.
+    /// II-A rev. 5.04 and 6.06, RDHWR), 29 (ULR) and 4 to 31 where the
+    /// implementation defines them.
     pub fn decode_hw_regs_register_class(&mut self, n: u32) -> bool {
+        if self.ctx.supplement() {
+            return self.add_class_reg(RegClass::HWRegs, n);
+        }
         if n != 29 {
             return false;
         }

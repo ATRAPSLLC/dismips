@@ -3916,6 +3916,192 @@ impl McInst {
                 let tmp = field::<16, 5>(w);
                 self.decode_fgr64_register_class(tmp)
             }
+            404 => {
+                let tmp = field::<18, 3>(w);
+                self.add_imm(i64::from(tmp));
+                let tmp = field::<0, 16>(w);
+                self.decode_branch_target(tmp)
+            }
+            405 => {
+                let tmp = field::<18, 3>(w);
+                self.add_imm(i64::from(tmp));
+                let tmp = field::<0, 16>(w);
+                self.decode_branch_target(tmp)
+            }
+            406 => {
+                let tmp = field::<18, 3>(w);
+                self.add_imm(i64::from(tmp));
+                let tmp = field::<0, 16>(w);
+                self.decode_branch_target(tmp)
+            }
+            407 => {
+                let tmp = field::<18, 3>(w);
+                self.add_imm(i64::from(tmp));
+                let tmp = field::<0, 16>(w);
+                self.decode_branch_target(tmp)
+            }
+            408 => {
+                let tmp = field::<0, 25>(w);
+                self.add_imm(i64::from(tmp));
+                true
+            }
+            409 => {
+                let tmp = field::<16, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<11, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<21, 5>(w);
+                self.decode_ptr_register_class(tmp)
+            }
+            410 => {
+                let tmp = field::<16, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<11, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<21, 5>(w);
+                self.decode_ptr_register_class(tmp)
+            }
+            411 => {
+                let tmp = field::<16, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<16, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<11, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<21, 5>(w);
+                self.decode_ptr_register_class(tmp)
+            }
+            412 => {
+                let tmp = field::<16, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<16, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<11, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<21, 5>(w);
+                self.decode_ptr_register_class(tmp)
+            }
+            413 => {
+                let tmp = field::<16, 5>(w);
+                if !self.decode_gpr64_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<11, 5>(w);
+                if !self.decode_gpr64_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<21, 5>(w);
+                self.decode_ptr_register_class(tmp)
+            }
+            414 => {
+                let tmp = field::<16, 5>(w);
+                if !self.decode_gpr64_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<16, 5>(w);
+                if !self.decode_gpr64_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<11, 5>(w);
+                if !self.decode_gpr64_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<21, 5>(w);
+                self.decode_ptr_register_class(tmp)
+            }
+            415 => {
+                let tmp = field::<18, 3>(w);
+                self.add_imm(i64::from(tmp));
+                let tmp = field::<0, 16>(w);
+                self.decode_branch_target_mm(tmp)
+            }
+            416 => {
+                let tmp = field::<18, 3>(w);
+                self.add_imm(i64::from(tmp));
+                let tmp = field::<0, 16>(w);
+                self.decode_branch_target_mm(tmp)
+            }
+            417 => {
+                let tmp = field::<3, 23>(w);
+                self.add_imm(i64::from(tmp));
+                true
+            }
+            418 => {
+                let tmp = field::<21, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<4, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<16, 5>(w);
+                self.decode_ptr_register_class(tmp)
+            }
+            419 => {
+                let tmp = field::<21, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<4, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<16, 5>(w);
+                self.decode_ptr_register_class(tmp)
+            }
+            420 => {
+                let tmp = field::<21, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<21, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<4, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<16, 5>(w);
+                self.decode_ptr_register_class(tmp)
+            }
+            421 => {
+                let tmp = field::<21, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<21, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<4, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<16, 5>(w);
+                self.decode_ptr_register_class(tmp)
+            }
             _ => false,
         }
     }

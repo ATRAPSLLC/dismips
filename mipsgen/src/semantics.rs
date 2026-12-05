@@ -157,7 +157,7 @@ fn access(mnemonic: &str) -> Option<Access> {
     let (base, user) = match mnemonic {
         // EVA: the same accesses through the user mapping (Vol. II-A, LBE...).
         "lbe" | "lbue" | "lhe" | "lhue" | "lwe" | "sbe" | "she" | "swe" | "lwle" | "lwre"
-        | "swle" | "swre" | "lle" | "sce" | "cachee" | "prefe" => {
+        | "swle" | "swre" | "lle" | "sce" | "cachee" | "prefe" | "llwpe" | "scwpe" => {
             (mnemonic.strip_suffix('e').unwrap_or(mnemonic), true)
         }
         _ => (mnemonic, false),
@@ -216,6 +216,28 @@ fn access(mnemonic: &str) -> Option<Access> {
         },
         "scd" => Access {
             atomic: Atomic::StoreConditional,
+            ..plain(Store, 8, false)
+        },
+        // Release 6, LLWP, LLDP, SCWP, SCDP (the supplement): two registers
+        // to or from two consecutive words or doublewords.
+        "llwp" => Access {
+            atomic: Atomic::LoadLinked,
+            count: 2,
+            ..plain(Load, 4, true)
+        },
+        "lldp" => Access {
+            atomic: Atomic::LoadLinked,
+            count: 2,
+            ..plain(Load, 8, false)
+        },
+        "scwp" => Access {
+            atomic: Atomic::StoreConditional,
+            count: 2,
+            ..plain(Store, 4, false)
+        },
+        "scdp" => Access {
+            atomic: Atomic::StoreConditional,
+            count: 2,
             ..plain(Store, 8, false)
         },
         // Octeon HRM: store atomic add.
@@ -312,10 +334,12 @@ fn control(i: &Instruction, mnemonic: &str) -> Control {
     }
 }
 
-/// The branch-likely opcodes (Vol. II-A, BEQL ... BC1TL): the delay slot is
-/// nullified when the branch is not taken.
+/// The branch-likely opcodes (Vol. II-A, BEQL ... BC1TL, and the
+/// supplement's BC2FL and BC2TL): the delay slot is nullified when the
+/// branch is not taken.
 const LIKELY: &[&str] = &[
-    "BC1FL", "BC1TL", "BEQL", "BGEZALL", "BGEZL", "BGTZL", "BLEZL", "BLTZALL", "BLTZL", "BNEL",
+    "BC1FL", "BC1TL", "BC2FL", "BC2TL", "BEQL", "BGEZALL", "BGEZL", "BGTZL", "BLEZL", "BLTZALL",
+    "BLTZL", "BNEL",
 ];
 
 /// A floating-point operand format.
@@ -664,6 +688,9 @@ pub struct Sem {
     pub defs: u8,
     /// The defs that are also read (tied to a use, such as `lwl`'s `rt`).
     pub defs_read: u8,
+    /// The MC operands that name a register of another context, neither
+    /// read nor written in the running one ([`ELSEWHERE`]).
+    pub elsewhere: u8,
 }
 
 /// The register classes of the FPU.
@@ -863,6 +890,16 @@ pub fn derive(isa: &Isa, pieces: &BTreeMap<String, Vec<AsmPiece>>) -> Result<Vec
         if !links && implicit_writes.iter().any(|r| r == "RA") {
             return Err(Error::new(format!("{}: writes RA without linking", i.name)));
         }
+        let (defs, elsewhere) = match ELSEWHERE.iter().find(|e| e.0 == i.name) {
+            Some(&(_, llvm_defs, defs, mask)) if llvm_defs == i.num_defs => (defs, mask),
+            Some(&(_, llvm_defs, ..)) => {
+                return Err(Error::new(format!(
+                    "{}: LLVM now has {} defs, not {llvm_defs}",
+                    i.name, i.num_defs
+                )));
+            }
+            None => (i.num_defs, 0),
+        };
         let mut defs_read = 0u8;
         for o in &i.operands {
             if let Some(t) = o.tied_to
@@ -886,8 +923,9 @@ pub fn derive(isa: &Isa, pieces: &BTreeMap<String, Vec<AsmPiece>>) -> Result<Vec
             operands,
             implicit_reads,
             implicit_writes,
-            defs: i.num_defs,
+            defs,
             defs_read,
+            elsewhere,
         });
     }
     check_set("IsCTI but sequential", &cti_sequential, LLVM_CTI_SEQUENTIAL)?;
@@ -1005,6 +1043,27 @@ const LLVM_UNFLAGGED_ACCESS: &[&str] = &[
     "SUXC1",
     "SUXC164",
     "SUXC1_MM",
+];
+
+/// The instructions an operand of which names a register of another context
+/// than the running one: `(opcode, LLVM's def count, the def count, the mask
+/// of those MC operands)`. Such a register is neither read nor written in
+/// the running context, where LLVM's operand lists read or write it.
+///
+/// - `fork rd, rs, rt` (MD00378) sets `rd` of the thread context it starts to
+///   `rt` and starts it at `rs`: it reads `rs` and `rt`. LLVM lists `rs` and
+///   `rd` as defs (MC `[rs, rd, rt]`).
+/// - `mftr rd, rt, u, sel, h` reads register `rt` of the target thread
+///   context (MC `[rd, rt, ...]`); `mttr rt, rd, u, sel, h` writes `rd` of it
+///   (MC `[rd, rt, ...]`).
+/// - `rdpgpr rd, rt` reads `rt` of the previous shadow register set (MD00087,
+///   "RDPGPR"), `wrpgpr rd, rt` writes `rd` of it (MC `[rd, rt]`).
+pub const ELSEWHERE: &[(&str, u8, u8, u8)] = &[
+    ("FORK", 2, 0, 0b010),
+    ("MFTR", 1, 1, 0b010),
+    ("MTTR", 1, 0, 0b001),
+    ("RDPGPR_MMR6", 1, 1, 0b010),
+    ("WRPGPR_MMR6", 1, 0, 0b001),
 ];
 
 /// Opcodes flagged `MayLoad`/`MayStore` that access no memory: DSP

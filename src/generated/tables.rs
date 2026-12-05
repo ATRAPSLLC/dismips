@@ -7,7 +7,7 @@
 use crate::{bits::field, generated::{features::Preds, opcode::llvm}};
 
 /// The number of decode entries.
-pub const ENTRY_COUNT: u16 = 1980;
+pub const ENTRY_COUNT: u16 = 1998;
 
 /// Decode entry `e`: the LLVM opcode a table names and the operand
 /// decoder that finishes the decode.
@@ -1994,6 +1994,24 @@ pub const fn entry(e: u16) -> Option<(u16, u16)> {
         1977 => Some((llvm::SWC2, 351)),
         1978 => Some((llvm::SDC1, 350)),
         1979 => Some((llvm::SDC2, 351)),
+        1980 => Some((llvm::BC2F, 404)),
+        1981 => Some((llvm::BC2FL, 405)),
+        1982 => Some((llvm::BC2T, 406)),
+        1983 => Some((llvm::BC2TL, 407)),
+        1984 => Some((llvm::COP2, 408)),
+        1985 => Some((llvm::LLWP, 409)),
+        1986 => Some((llvm::LLWPE, 410)),
+        1987 => Some((llvm::SCWP, 411)),
+        1988 => Some((llvm::SCWPE, 412)),
+        1989 => Some((llvm::LLDP, 413)),
+        1990 => Some((llvm::SCDP, 414)),
+        1991 => Some((llvm::BC2F_MM, 415)),
+        1992 => Some((llvm::BC2T_MM, 416)),
+        1993 => Some((llvm::COP2_MM, 417)),
+        1994 => Some((llvm::LLWP_MMR6, 418)),
+        1995 => Some((llvm::LLWPE_MMR6, 419)),
+        1996 => Some((llvm::SCWP_MMR6, 420)),
+        1997 => Some((llvm::SCWPE_MMR6, 421)),
         _ => None,
     }
 }
@@ -17450,4 +17468,326 @@ pub fn mips32(w: u32, p: &Preds) -> Option<u16> {
             return None;
         }
     }
+}
+
+/// The supplement table `Supplement32` (`gen/supplement.json`) on the 32-bit unit `w`: the matching decode
+/// entry, if any.
+#[must_use]
+#[allow(
+    clippy::needless_return,
+    reason = "compiled one-to-one from LLVM's bytecode: every decode returns"
+)]
+pub fn supplement32(w: u32, p: &Preds) -> Option<u16> {
+    's0: {
+        if p.hi & 0x8000000000000 == 0 {
+            break 's0;
+        }
+        if field::<26, 6>(w) != 0x12 {
+            break 's0;
+        }
+        if field::<21, 5>(w) != 0x8 {
+            break 's0;
+        }
+        if field::<17, 1>(w) != 0x0 {
+            break 's0;
+        }
+        if field::<16, 1>(w) != 0x0 {
+            break 's0;
+        }
+        return Some(1980);
+    }
+    's1: {
+        if p.hi & 0x10000000000000 == 0 {
+            break 's1;
+        }
+        if field::<26, 6>(w) != 0x12 {
+            break 's1;
+        }
+        if field::<21, 5>(w) != 0x8 {
+            break 's1;
+        }
+        if field::<17, 1>(w) != 0x1 {
+            break 's1;
+        }
+        if field::<16, 1>(w) != 0x0 {
+            break 's1;
+        }
+        return Some(1981);
+    }
+    's2: {
+        if p.hi & 0x8000000000000 == 0 {
+            break 's2;
+        }
+        if field::<26, 6>(w) != 0x12 {
+            break 's2;
+        }
+        if field::<21, 5>(w) != 0x8 {
+            break 's2;
+        }
+        if field::<17, 1>(w) != 0x0 {
+            break 's2;
+        }
+        if field::<16, 1>(w) != 0x1 {
+            break 's2;
+        }
+        return Some(1982);
+    }
+    's3: {
+        if p.hi & 0x10000000000000 == 0 {
+            break 's3;
+        }
+        if field::<26, 6>(w) != 0x12 {
+            break 's3;
+        }
+        if field::<21, 5>(w) != 0x8 {
+            break 's3;
+        }
+        if field::<17, 1>(w) != 0x1 {
+            break 's3;
+        }
+        if field::<16, 1>(w) != 0x1 {
+            break 's3;
+        }
+        return Some(1983);
+    }
+    's4: {
+        if p.hi & 0x20000000000000 == 0 {
+            break 's4;
+        }
+        if field::<26, 6>(w) != 0x12 {
+            break 's4;
+        }
+        if field::<25, 1>(w) != 0x1 {
+            break 's4;
+        }
+        return Some(1984);
+    }
+    's5: {
+        if p.hi & 0x40000000000000 == 0 {
+            break 's5;
+        }
+        if field::<26, 6>(w) != 0x1f {
+            break 's5;
+        }
+        if field::<7, 4>(w) != 0x0 {
+            break 's5;
+        }
+        if field::<6, 1>(w) != 0x1 {
+            break 's5;
+        }
+        if field::<0, 6>(w) != 0x36 {
+            break 's5;
+        }
+        return Some(1985);
+    }
+    's6: {
+        if p.hi & 0x80000000000000 == 0 {
+            break 's6;
+        }
+        if field::<26, 6>(w) != 0x1f {
+            break 's6;
+        }
+        if field::<7, 4>(w) != 0x0 {
+            break 's6;
+        }
+        if field::<6, 1>(w) != 0x1 {
+            break 's6;
+        }
+        if field::<0, 6>(w) != 0x2e {
+            break 's6;
+        }
+        return Some(1986);
+    }
+    's7: {
+        if p.hi & 0x40000000000000 == 0 {
+            break 's7;
+        }
+        if field::<26, 6>(w) != 0x1f {
+            break 's7;
+        }
+        if field::<7, 4>(w) != 0x0 {
+            break 's7;
+        }
+        if field::<6, 1>(w) != 0x1 {
+            break 's7;
+        }
+        if field::<0, 6>(w) != 0x26 {
+            break 's7;
+        }
+        return Some(1987);
+    }
+    's8: {
+        if p.hi & 0x80000000000000 == 0 {
+            break 's8;
+        }
+        if field::<26, 6>(w) != 0x1f {
+            break 's8;
+        }
+        if field::<7, 4>(w) != 0x0 {
+            break 's8;
+        }
+        if field::<6, 1>(w) != 0x1 {
+            break 's8;
+        }
+        if field::<0, 6>(w) != 0x1e {
+            break 's8;
+        }
+        return Some(1988);
+    }
+    's9: {
+        if p.hi & 0x100000000000000 == 0 {
+            break 's9;
+        }
+        if field::<26, 6>(w) != 0x1f {
+            break 's9;
+        }
+        if field::<7, 4>(w) != 0x0 {
+            break 's9;
+        }
+        if field::<6, 1>(w) != 0x1 {
+            break 's9;
+        }
+        if field::<0, 6>(w) != 0x37 {
+            break 's9;
+        }
+        return Some(1989);
+    }
+    if p.hi & 0x100000000000000 == 0 {
+        return None;
+    }
+    if field::<26, 6>(w) != 0x1f {
+        return None;
+    }
+    if field::<7, 4>(w) != 0x0 {
+        return None;
+    }
+    if field::<6, 1>(w) != 0x1 {
+        return None;
+    }
+    if field::<0, 6>(w) != 0x27 {
+        return None;
+    }
+    return Some(1990);
+}
+
+/// The supplement table `SupplementMicroMips32` (`gen/supplement.json`) on the 32-bit unit `w`: the matching decode
+/// entry, if any.
+#[must_use]
+#[allow(
+    clippy::needless_return,
+    reason = "compiled one-to-one from LLVM's bytecode: every decode returns"
+)]
+pub fn supplementmicromips32(w: u32, p: &Preds) -> Option<u16> {
+    's0: {
+        if p.lo & 0x2 == 0 {
+            break 's0;
+        }
+        if field::<26, 6>(w) != 0x10 {
+            break 's0;
+        }
+        if field::<21, 5>(w) != 0x14 {
+            break 's0;
+        }
+        if field::<16, 2>(w) != 0x0 {
+            break 's0;
+        }
+        return Some(1991);
+    }
+    's1: {
+        if p.lo & 0x2 == 0 {
+            break 's1;
+        }
+        if field::<26, 6>(w) != 0x10 {
+            break 's1;
+        }
+        if field::<21, 5>(w) != 0x15 {
+            break 's1;
+        }
+        if field::<16, 2>(w) != 0x0 {
+            break 's1;
+        }
+        return Some(1992);
+    }
+    's2: {
+        if p.lo & 0x4 == 0 {
+            break 's2;
+        }
+        if field::<26, 6>(w) != 0x0 {
+            break 's2;
+        }
+        if field::<0, 3>(w) != 0x2 {
+            break 's2;
+        }
+        return Some(1993);
+    }
+    's3: {
+        if p.lo & 0x8 == 0 {
+            break 's3;
+        }
+        if field::<26, 6>(w) != 0x18 {
+            break 's3;
+        }
+        if field::<12, 4>(w) != 0x1 {
+            break 's3;
+        }
+        if field::<9, 3>(w) != 0x0 {
+            break 's3;
+        }
+        if field::<0, 4>(w) != 0x0 {
+            break 's3;
+        }
+        return Some(1994);
+    }
+    's4: {
+        if p.hi & 0x200000000000000 == 0 {
+            break 's4;
+        }
+        if field::<26, 6>(w) != 0x18 {
+            break 's4;
+        }
+        if field::<12, 4>(w) != 0x6 {
+            break 's4;
+        }
+        if field::<9, 3>(w) != 0x2 {
+            break 's4;
+        }
+        if field::<0, 4>(w) != 0x0 {
+            break 's4;
+        }
+        return Some(1995);
+    }
+    's5: {
+        if p.lo & 0x8 == 0 {
+            break 's5;
+        }
+        if field::<26, 6>(w) != 0x18 {
+            break 's5;
+        }
+        if field::<12, 4>(w) != 0x9 {
+            break 's5;
+        }
+        if field::<9, 3>(w) != 0x0 {
+            break 's5;
+        }
+        if field::<0, 4>(w) != 0x0 {
+            break 's5;
+        }
+        return Some(1996);
+    }
+    if p.hi & 0x200000000000000 == 0 {
+        return None;
+    }
+    if field::<26, 6>(w) != 0x18 {
+        return None;
+    }
+    if field::<12, 4>(w) != 0xa {
+        return None;
+    }
+    if field::<9, 3>(w) != 0x0 {
+        return None;
+    }
+    if field::<0, 4>(w) != 0x0 {
+        return None;
+    }
+    return Some(1997);
 }

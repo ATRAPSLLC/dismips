@@ -2,7 +2,7 @@
 //!
 //! ```text
 //! mipsgen extract --tblgen <dir> --out gen/isa.json [--check]
-//! mipsgen emit --isa gen/isa.json [--check]
+//! mipsgen emit --isa gen/isa.json --supplement gen/supplement.json [--check]
 //! ```
 //!
 //! With `--check`, nothing is written: the run fails if any output would
@@ -10,7 +10,11 @@
 
 use std::{env, fs, path::PathBuf, process::ExitCode};
 
-use mipsgen::{Error, emit, extract, model::Isa};
+use mipsgen::{
+    Error, emit, extract,
+    model::{Isa, Supplement},
+    supplement,
+};
 
 fn main() -> ExitCode {
     match run() {
@@ -53,6 +57,11 @@ fn run() -> Result<(), Error> {
             let text = fs::read_to_string(&path).map_err(|e| Error::new(format!("{path}: {e}")))?;
             let isa: Isa =
                 serde_json::from_str(&text).map_err(|e| Error::new(format!("{path}: {e}")))?;
+            let path = flag("--supplement").ok_or_else(|| Error::new("emit needs --supplement"))?;
+            let text = fs::read_to_string(&path).map_err(|e| Error::new(format!("{path}: {e}")))?;
+            let extra: Supplement =
+                serde_json::from_str(&text).map_err(|e| Error::new(format!("{path}: {e}")))?;
+            let isa = supplement::merged(&isa, &extra)?;
             for (file, contents) in emit::emit(&isa)? {
                 write_or_check(&repo_root().join(file), &contents, check)?;
             }
@@ -71,7 +80,8 @@ fn run() -> Result<(), Error> {
             Ok(())
         }
         _ => Err(Error::new(
-            "usage: mipsgen extract --tblgen <dir> --out <file> [--check] | emit --isa <file> [--check]",
+            "usage: mipsgen extract --tblgen <dir> --out <file> [--check] \
+             | emit --isa <file> --supplement <file> [--check]",
         )),
     }
 }

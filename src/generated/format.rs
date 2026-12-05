@@ -171,8 +171,14 @@ pub const fn asm(op: Opcode) -> &'static [Piece] {
         Opcode::BC1TL => &[Piece::Mnemonic("bc1tl"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Branch)],
         Opcode::BC2EQZ => &[Piece::Mnemonic("bc2eqz"), Piece::Text(" "), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Branch)],
         Opcode::BC2EQZC_MMR6 => &[Piece::Mnemonic("bc2eqzc"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Branch)],
+        Opcode::BC2F
+        | Opcode::BC2F_MM => &[Piece::Mnemonic("bc2f"), Piece::Text("\t$cc"), Piece::Op(0, Print::UImm { bits: 3, offset: 0 }), Piece::Text(", "), Piece::Op(1, Print::Branch)],
+        Opcode::BC2FL => &[Piece::Mnemonic("bc2fl"), Piece::Text("\t$cc"), Piece::Op(0, Print::UImm { bits: 3, offset: 0 }), Piece::Text(", "), Piece::Op(1, Print::Branch)],
         Opcode::BC2NEZ => &[Piece::Mnemonic("bc2nez"), Piece::Text(" "), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Branch)],
         Opcode::BC2NEZC_MMR6 => &[Piece::Mnemonic("bc2nezc"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Branch)],
+        Opcode::BC2T
+        | Opcode::BC2T_MM => &[Piece::Mnemonic("bc2t"), Piece::Text("\t$cc"), Piece::Op(0, Print::UImm { bits: 3, offset: 0 }), Piece::Text(", "), Piece::Op(1, Print::Branch)],
+        Opcode::BC2TL => &[Piece::Mnemonic("bc2tl"), Piece::Text("\t$cc"), Piece::Op(0, Print::UImm { bits: 3, offset: 0 }), Piece::Text(", "), Piece::Op(1, Print::Branch)],
         Opcode::BCLRI_B => &[Piece::Mnemonic("bclri.b"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand), Piece::Text(", "), Piece::Op(2, Print::UImm { bits: 3, offset: 0 })],
         Opcode::BCLRI_D => &[Piece::Mnemonic("bclri.d"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand), Piece::Text(", "), Piece::Op(2, Print::UImm { bits: 6, offset: 0 })],
         Opcode::BCLRI_H => &[Piece::Mnemonic("bclri.h"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand), Piece::Text(", "), Piece::Op(2, Print::UImm { bits: 4, offset: 0 })],
@@ -478,6 +484,8 @@ pub const fn asm(op: Opcode) -> &'static [Piece] {
         | Opcode::CMP_UN_D_MMR6 => &[Piece::Mnemonic("cmp.un.d"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand), Piece::Text(", "), Piece::Op(2, Print::Operand)],
         Opcode::CMP_UN_S
         | Opcode::CMP_UN_S_MMR6 => &[Piece::Mnemonic("cmp.un.s"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand), Piece::Text(", "), Piece::Op(2, Print::Operand)],
+        Opcode::COP2 => &[Piece::Mnemonic("c2"), Piece::Text("\t"), Piece::Op(0, Print::UImm { bits: 25, offset: 0 })],
+        Opcode::COP2_MM => &[Piece::Mnemonic("c2"), Piece::Text("\t"), Piece::Op(0, Print::UImm { bits: 23, offset: 0 })],
         Opcode::COPY_S_B => &[Piece::Mnemonic("copy_s.b"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand), Piece::Text("["), Piece::Op(2, Print::UImm { bits: 4, offset: 0 }), Piece::Text("]")],
         Opcode::COPY_S_D => &[Piece::Mnemonic("copy_s.d"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand), Piece::Text("["), Piece::Op(2, Print::UImm { bits: 1, offset: 0 }), Piece::Text("]")],
         Opcode::COPY_S_H => &[Piece::Mnemonic("copy_s.h"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand), Piece::Text("["), Piece::Op(2, Print::UImm { bits: 3, offset: 0 }), Piece::Text("]")],
@@ -1119,8 +1127,13 @@ pub const fn asm(op: Opcode) -> &'static [Piece] {
         | Opcode::LL_R6 => &[Piece::Mnemonic("ll"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Mem)],
         Opcode::LLD
         | Opcode::LLD_R6 => &[Piece::Mnemonic("lld"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Mem)],
+        Opcode::LLDP => &[Piece::Mnemonic("lldp"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand), Piece::Text(", ("), Piece::Op(2, Print::Operand), Piece::Text(")")],
         Opcode::LLE
         | Opcode::LLE_MM => &[Piece::Mnemonic("lle"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Mem)],
+        Opcode::LLWP
+        | Opcode::LLWP_MMR6 => &[Piece::Mnemonic("llwp"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand), Piece::Text(", ("), Piece::Op(2, Print::Operand), Piece::Text(")")],
+        Opcode::LLWPE
+        | Opcode::LLWPE_MMR6 => &[Piece::Mnemonic("llwpe"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand), Piece::Text(", ("), Piece::Op(2, Print::Operand), Piece::Text(")")],
         Opcode::LSA
         | Opcode::LSA_R6 => &[Piece::Mnemonic("lsa"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand), Piece::Text(", "), Piece::Op(2, Print::Operand), Piece::Text(", "), Piece::Op(3, Print::UImm { bits: 2, offset: 1 })],
         Opcode::LSA_MMR6 => &[Piece::Mnemonic("lsa"), Piece::Text("\t"), Piece::Op(2, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand), Piece::Text(", "), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(3, Print::UImm { bits: 2, offset: 1 })],
@@ -1620,8 +1633,13 @@ pub const fn asm(op: Opcode) -> &'static [Piece] {
         | Opcode::SC_R6 => &[Piece::Mnemonic("sc"), Piece::Text("\t"), Piece::Op(1, Print::Operand), Piece::Text(", "), Piece::Op(2, Print::Mem)],
         Opcode::SCD
         | Opcode::SCD_R6 => &[Piece::Mnemonic("scd"), Piece::Text("\t"), Piece::Op(1, Print::Operand), Piece::Text(", "), Piece::Op(2, Print::Mem)],
+        Opcode::SCDP => &[Piece::Mnemonic("scdp"), Piece::Text("\t"), Piece::Op(1, Print::Operand), Piece::Text(", "), Piece::Op(2, Print::Operand), Piece::Text(", ("), Piece::Op(3, Print::Operand), Piece::Text(")")],
         Opcode::SCE
         | Opcode::SCE_MM => &[Piece::Mnemonic("sce"), Piece::Text("\t"), Piece::Op(1, Print::Operand), Piece::Text(", "), Piece::Op(2, Print::Mem)],
+        Opcode::SCWP
+        | Opcode::SCWP_MMR6 => &[Piece::Mnemonic("scwp"), Piece::Text("\t"), Piece::Op(1, Print::Operand), Piece::Text(", "), Piece::Op(2, Print::Operand), Piece::Text(", ("), Piece::Op(3, Print::Operand), Piece::Text(")")],
+        Opcode::SCWPE
+        | Opcode::SCWPE_MMR6 => &[Piece::Mnemonic("scwpe"), Piece::Text("\t"), Piece::Op(1, Print::Operand), Piece::Text(", "), Piece::Op(2, Print::Operand), Piece::Text(", ("), Piece::Op(3, Print::Operand), Piece::Text(")")],
         Opcode::SD => &[Piece::Mnemonic("sd"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Mem)],
         Opcode::SDBBP
         | Opcode::SDBBP_MMR6
@@ -2455,6 +2473,8 @@ pub const fn aliases(op: Opcode) -> &'static [Alias] {
         | Opcode::CMP_UN_D_MMR6
         | Opcode::CMP_UN_S
         | Opcode::CMP_UN_S_MMR6
+        | Opcode::COP2
+        | Opcode::COP2_MM
         | Opcode::COPY_S_B
         | Opcode::COPY_S_D
         | Opcode::COPY_S_H
@@ -2969,9 +2989,14 @@ pub const fn aliases(op: Opcode) -> &'static [Alias] {
         | Opcode::LL64
         | Opcode::LL64_R6
         | Opcode::LLD
+        | Opcode::LLDP
         | Opcode::LLD_R6
         | Opcode::LLE
         | Opcode::LLE_MM
+        | Opcode::LLWP
+        | Opcode::LLWPE
+        | Opcode::LLWPE_MMR6
+        | Opcode::LLWP_MMR6
         | Opcode::LL_MM
         | Opcode::LL_MMR6
         | Opcode::LL_R6
@@ -3465,9 +3490,14 @@ pub const fn aliases(op: Opcode) -> &'static [Alias] {
         | Opcode::SC64
         | Opcode::SC64_R6
         | Opcode::SCD
+        | Opcode::SCDP
         | Opcode::SCD_R6
         | Opcode::SCE
         | Opcode::SCE_MM
+        | Opcode::SCWP
+        | Opcode::SCWPE
+        | Opcode::SCWPE_MMR6
+        | Opcode::SCWP_MMR6
         | Opcode::SC_MM
         | Opcode::SC_MMR6
         | Opcode::SC_R6
@@ -3879,6 +3909,36 @@ pub const fn aliases(op: Opcode) -> &'static [Alias] {
                 operands: 2,
                 conds: &[Cond::Reg(Reg::FCC0), Cond::Feature(bit::MICROMIPS), Cond::NegFeature(bit::MIPS32R6), Cond::NegFeature(bit::SOFTFLOAT)],
                 asm: &[Piece::Mnemonic("bc1t"), Piece::Text("\t"), Piece::Op(1, Print::Branch)],
+            },
+        ],
+        Opcode::BC2F
+        | Opcode::BC2F_MM => &[
+            Alias {
+                operands: 2,
+                conds: &[Cond::Imm(0)],
+                asm: &[Piece::Mnemonic("bc2f"), Piece::Text("\t"), Piece::Op(1, Print::Branch)],
+            },
+        ],
+        Opcode::BC2FL => &[
+            Alias {
+                operands: 2,
+                conds: &[Cond::Imm(0)],
+                asm: &[Piece::Mnemonic("bc2fl"), Piece::Text("\t"), Piece::Op(1, Print::Branch)],
+            },
+        ],
+        Opcode::BC2T
+        | Opcode::BC2T_MM => &[
+            Alias {
+                operands: 2,
+                conds: &[Cond::Imm(0)],
+                asm: &[Piece::Mnemonic("bc2t"), Piece::Text("\t"), Piece::Op(1, Print::Branch)],
+            },
+        ],
+        Opcode::BC2TL => &[
+            Alias {
+                operands: 2,
+                conds: &[Cond::Imm(0)],
+                asm: &[Piece::Mnemonic("bc2tl"), Piece::Text("\t"), Piece::Op(1, Print::Branch)],
             },
         ],
         Opcode::BEQL => &[

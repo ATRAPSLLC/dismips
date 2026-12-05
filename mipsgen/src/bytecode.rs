@@ -193,6 +193,95 @@ impl Reader<'_> {
     }
 }
 
+/// Encodes a tree as bytecode, the inverse of [`parse`]: ULEB128 values of
+/// minimal length, a scope's skip counting its body's bytes, and a switch's
+/// last case marked by size 0 and running to the end of its region.
+///
+/// # Errors
+///
+/// A tree [`parse`] could not have produced: a sequence that does not end
+/// in a terminal (a decode, scope or switch), a node after a terminal, or a
+/// switch without cases.
+pub fn encode(nodes: &[Node]) -> Result<Vec<u8>, Error> {
+    let mut out = Vec::new();
+    encode_sequence(nodes, &mut out)?;
+    Ok(out)
+}
+
+/// Appends the ULEB128 encoding of `value`.
+fn push_uleb(out: &mut Vec<u8>, mut value: u64) {
+    loop {
+        let low = (value & 0x7f) as u8;
+        value >>= 7;
+        if value == 0 {
+            out.push(low);
+            return;
+        }
+        out.push(low | 0x80);
+    }
+}
+
+/// Appends one sequence: checks, then exactly one terminal.
+fn encode_sequence(nodes: &[Node], out: &mut Vec<u8>) -> Result<(), Error> {
+    let Some((last, checks)) = nodes.split_last() else {
+        return Err(Error::new("encode: empty sequence"));
+    };
+    for node in checks {
+        match node {
+            Node::CheckField { start, len, value } => {
+                out.push(OPC_CHECK_FIELD);
+                push_uleb(out, u64::from(*start));
+                out.push(*len);
+                push_uleb(out, *value);
+            }
+            Node::CheckPredicate(index) => {
+                out.push(OPC_CHECK_PREDICATE);
+                push_uleb(out, u64::from(*index));
+            }
+            Node::Decode { .. } | Node::Scope { .. } | Node::Switch { .. } => {
+                return Err(Error::new("encode: a node follows a terminal"));
+            }
+        }
+    }
+    match last {
+        Node::Decode { opcode, decoder } => {
+            out.push(OPC_DECODE);
+            push_uleb(out, u64::from(*opcode));
+            push_uleb(out, u64::from(*decoder));
+        }
+        Node::Scope { body, otherwise } => {
+            let mut inner = Vec::new();
+            encode_sequence(body, &mut inner)?;
+            out.push(OPC_SCOPE);
+            push_uleb(out, inner.len() as u64);
+            out.extend_from_slice(&inner);
+            encode_sequence(otherwise, out)?;
+        }
+        Node::Switch { start, len, cases } => {
+            let Some(((last_value, last_body), rest)) = cases.split_last() else {
+                return Err(Error::new("encode: switch without cases"));
+            };
+            out.push(OPC_SWITCH_FIELD);
+            push_uleb(out, u64::from(*start));
+            out.push(*len);
+            for (value, body) in rest {
+                let mut inner = Vec::new();
+                encode_sequence(body, &mut inner)?;
+                push_uleb(out, *value);
+                push_uleb(out, inner.len() as u64);
+                out.extend_from_slice(&inner);
+            }
+            push_uleb(out, *last_value);
+            push_uleb(out, 0);
+            encode_sequence(last_body, out)?;
+        }
+        Node::CheckField { .. } | Node::CheckPredicate(_) => {
+            return Err(Error::new("encode: a sequence ends without a terminal"));
+        }
+    }
+    Ok(())
+}
+
 /// A bit position.
 fn narrow(value: u64) -> Result<u8, Error> {
     u8::try_from(value).map_err(|_| Error::new("bit position too large"))
@@ -213,6 +302,31 @@ pub fn decodes(nodes: &[Node], out: &mut Vec<(u16, u32)>) {
             }
             Node::Decode { opcode, decoder } => out.push((*opcode, *decoder)),
             Node::CheckField { .. } | Node::CheckPredicate(_) => {}
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::{fs, path::Path};
+
+    use super::{encode, parse};
+    use crate::{extract::hex_bytes, model::Isa};
+
+    /// Every table of the committed model parses and encodes back to the
+    /// same bytes: the encoder is the parser's inverse on LLVM's own
+    /// bytecode, down to its ULEB128 widths.
+    #[test]
+    fn llvm_tables_round_trip() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let isa: Isa =
+            serde_json::from_str(&fs::read_to_string(root.join("gen/isa.json")).unwrap()).unwrap();
+        for table in &isa.tables {
+            let bytes = hex_bytes(&table.program).unwrap();
+            let tree = parse(&bytes).unwrap();
+            let encoded = encode(&tree).unwrap();
+            assert_eq!(parse(&encoded).unwrap(), tree, "{}", table.name);
+            assert_eq!(encoded, bytes, "{}: bytes", table.name);
         }
     }
 }

@@ -5,7 +5,9 @@
 //! The oracles are independent of the crate's tables: branch and jump
 //! targets are recomputed from the raw bits with the manuals' formulas,
 //! LLVM's descriptor flags come from `Opcode::flags`, and the printed text
-//! comes from the formatter, which the oracle sweeps hold to LLVM.
+//! comes from the formatter, which the oracle sweeps hold to LLVM (but for
+//! the branch targets LLVM prints wrong, which are checked here against the
+//! manuals' formulas).
 
 #![allow(
     clippy::unwrap_used,
@@ -383,8 +385,24 @@ fn check(
         seen.fail(name, insn, format_args!("forbidden slot on {flow:?}"));
     }
 
-    // Targets, against the raw bits and against LLVM's printed address.
+    // Targets, against the raw bits. The text with branch addresses names
+    // the target and no other address. (Where LLVM prints it wrong, the
+    // oracle sweeps accept exactly LLVM's known errors.)
     let target = insn.branch_target();
+    let printed = tokens(addresses, insn)
+        .into_iter()
+        .filter_map(|t| match t {
+            Token::Address(a) => Some(a),
+            _ => None,
+        })
+        .collect::<Vec<_>>();
+    if printed != target.into_iter().collect::<Vec<_>>() {
+        seen.fail(
+            name,
+            insn,
+            format_args!("target {target:x?}, printed {printed:x?}"),
+        );
+    }
     match flow {
         Flow::Branch { .. }
         | Flow::Jump {
@@ -399,29 +417,6 @@ fn check(
                     format_args!("target {target:x?}, manual {want:#x}"),
                 ),
                 None => seen.fail(name, insn, "no target family in the test"),
-            }
-            if let Flow::Branch { .. } = flow {
-                let llvm = tokens(addresses, insn).into_iter().find_map(|t| match t {
-                    Token::Address(a) => Some(a),
-                    _ => None,
-                });
-                let base = match op {
-                    Opcode::B16_MM
-                    | Opcode::BC16_MMR6
-                    | Opcode::BEQZ16_MM
-                    | Opcode::BNEZ16_MM
-                    | Opcode::BEQZC16_MMR6
-                    | Opcode::BNEZC16_MMR6 => 2,
-                    Opcode::BC_MMR6 | Opcode::BALC_MMR6 | Opcode::BPOSGE32C_MMR3 => 4,
-                    _ => 0,
-                };
-                if llvm.map(|a| a + base) != target.map(|t| t & 0xffff_ffff) {
-                    seen.fail(
-                        name,
-                        insn,
-                        format_args!("target {target:x?}, LLVM prints {llvm:x?} (+{base})"),
-                    );
-                }
             }
         }
         Flow::Jump { indirect: true, .. } | Flow::Return => {
@@ -540,9 +535,37 @@ fn check(
             format_args!("text names {printed:?}, operands {logical:?}"),
         );
     }
-    // Every operand register is read or written.
+    // Every operand register is read or written, but one that names a
+    // register of another context, which the running one neither reads nor
+    // writes: the manuals' syntax places it (`FORK rd, rs, rt`, `MFTR rd, rt`,
+    // `MTTR rt, rd`, `RDPGPR rd, rt`, `WRPGPR rd, rt`).
+    let at = elsewhere_index(op);
+    let elsewhere = at.and_then(|n| match ops.get(n) {
+        Some(Operand::Reg(r)) => Some(r),
+        _ => None,
+    });
+    // The register is the running context's as well where another operand
+    // names it (`mftr $5, $5`).
+    let named_elsewhere_too: BTreeSet<Reg> = ops
+        .iter()
+        .enumerate()
+        .filter(|&(i, _)| Some(i) != at)
+        .filter_map(|(_, o)| match o {
+            Operand::Reg(r) => Some(r),
+            _ => None,
+        })
+        .collect();
     for r in &logical {
-        if !reads.contains(*r) && !writes.contains(*r) {
+        let read_or_written = reads.contains(*r) || writes.contains(*r);
+        if Some(*r) == elsewhere && !named_elsewhere_too.contains(r) {
+            if read_or_written {
+                seen.fail(
+                    name,
+                    insn,
+                    format_args!("{r:?} of another context read or written"),
+                );
+            }
+        } else if !read_or_written {
             seen.fail(name, insn, format_args!("{r:?} neither read nor written"));
         }
     }
@@ -559,6 +582,15 @@ fn check(
     }
 }
 
+/// The logical operand of `op` that names a register of another context.
+fn elsewhere_index(op: Opcode) -> Option<usize> {
+    match op {
+        Opcode::FORK | Opcode::WRPGPR_MMR6 => Some(0),
+        Opcode::MFTR | Opcode::MTTR | Opcode::RDPGPR_MMR6 => Some(1),
+        _ => None,
+    }
+}
+
 /// A decoder for `triple`, `cpu`, `mattr`.
 fn decoder(triple: &str, cpu: &str, mattr: &str) -> Decoder {
     Decoder::new(llvm_config::config(triple, cpu, mattr).unwrap()).unwrap()
@@ -569,6 +601,42 @@ fn at(d: &Decoder, word: u32, half: bool, pc: u64) -> Instruction {
     let bytes = word.to_be_bytes();
     let unit = if half { &bytes[2..] } else { &bytes[..] };
     d.decode(unit, pc).unwrap()
+}
+
+/// A decoder, a word, its opcode, and the registers it reads and writes.
+type ContextCase<'a> = (&'a Decoder, u32, Opcode, &'a [&'a str], &'a [&'a str]);
+
+/// **A register of another context is neither read nor written.** MD00378:
+/// `fork rd, rs, rt` reads `rs` and `rt` and sets `rd` of the thread context
+/// it starts; `mftr rd, rt, ...` reads `rt` of the target thread context into
+/// `rd`; `mttr rt, rd, ...` writes `rt` to `rd` of it. MD00087: `rdpgpr rd,
+/// rt` reads `rt` of the previous shadow register set, `wrpgpr rd, rt` writes
+/// `rd` of it. LLVM lists `fork`'s `rs` and `rd` as written, and each other
+/// one's register of the other context as the running one's.
+#[test]
+fn registers_of_another_context_are_neither_read_nor_written() {
+    let mt = decoder("mips", "mips32r2", "+mt");
+    let mm6 = decoder("mips", "mips32r6", "+micromips");
+    let names = |set: RegSet| set.iter().map(Reg::name).collect::<Vec<_>>();
+    // (decoder, word, opcode, reads, writes)
+    let cases: &[ContextCase<'_>] = &[
+        // fork $2, $4, $5
+        (&mt, 0x7c85_1008, Opcode::FORK, &["A0", "A1"], &[]),
+        // mftr $3, $5, 1, 3, 0
+        (&mt, 0x4105_1823, Opcode::MFTR, &[], &["V1"]),
+        // mttr $5, $3, 1, 3, 0
+        (&mt, 0x4185_1823, Opcode::MTTR, &["A1"], &[]),
+        // rdpgpr $3, $5
+        (&mm6, 0x0065_e17c, Opcode::RDPGPR_MMR6, &[], &["V1"]),
+        // wrpgpr $3, $5
+        (&mm6, 0x0065_f17c, Opcode::WRPGPR_MMR6, &["A1"], &[]),
+    ];
+    for &(d, word, opcode, reads, writes) in cases {
+        let insn = at(d, word, false, 0x1000);
+        assert_eq!(insn.opcode(), opcode, "{word:#010x}");
+        assert_eq!(names(insn.reads()), reads, "{opcode:?} reads");
+        assert_eq!(names(insn.writes()), writes, "{opcode:?} writes");
+    }
 }
 
 #[test]
@@ -1017,7 +1085,8 @@ fn delay_slots_by_family() {
         at(&m32, 0x0000_0000, false, 0).delay_slot(),
         DelaySlot::None
     );
-    // Every branch-likely opcode is `Likely`, and nothing else.
+    // Every branch-likely opcode is `Likely`, and nothing else: LLVM's, and
+    // the supplement's BC2FL and BC2TL (Vol. II-A, nd = 1).
     let likely: BTreeSet<Opcode> = Opcode::ALL
         .into_iter()
         .filter(|o| o.delay_slot() == DelaySlot::Likely)
@@ -1026,8 +1095,8 @@ fn delay_slots_by_family() {
     assert_eq!(
         names,
         BTreeSet::from([
-            "BC1FL", "BC1TL", "BEQL", "BGEZALL", "BGEZL", "BGTZL", "BLEZL", "BLTZALL", "BLTZL",
-            "BNEL"
+            "BC1FL", "BC1TL", "BC2FL", "BC2TL", "BEQL", "BGEZALL", "BGEZL", "BGTZL", "BLEZL",
+            "BLTZALL", "BLTZL", "BNEL"
         ])
     );
 }

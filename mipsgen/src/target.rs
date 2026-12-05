@@ -66,10 +66,11 @@ pub const REWRITING_DECODERS: &[&str] = &[
 ];
 
 /// The tables `MipsDisassembler::getInstruction` consults, in the order it
-/// consults them. Tables the emitter generates but this function never
-/// calls (`16` and `32` of the empty namespace, `MipsDSP32`,
-/// `MicroMipsDSP32`, the `_Ambiguous` and `_BranchZero` tables) decode
-/// nothing.
+/// consults them, then the supplement's (`gen/supplement.json`), which the
+/// decoder tries before LLVM's. Tables the emitter generates but
+/// `getInstruction` never calls (`16` and `32` of the empty namespace,
+/// `MipsDSP32`, `MicroMipsDSP32`, the `_Ambiguous` and `_BranchZero`
+/// tables) decode nothing.
 pub const CHAIN: &[&str] = &[
     "MicroMipsR616",
     "MicroMips16",
@@ -86,6 +87,8 @@ pub const CHAIN: &[&str] = &[
     "Mips6432",
     "MipsFP6432",
     "Mips32",
+    "Supplement32",
+    "SupplementMicroMips32",
 ];
 
 /// The C++ decoder templates and their template parameters' defaults, in

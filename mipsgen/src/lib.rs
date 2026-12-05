@@ -1,6 +1,7 @@
 //! The generator of dismips: reads LLVM's TableGen output for the MIPS
 //! target, writes the intermediate model `gen/isa.json`, and emits the Rust
-//! sources under `src/generated/` from that model.
+//! sources under `src/generated/` from that model merged with the
+//! hand-written supplement `gen/supplement.json`.
 //!
 //! `extract` needs the pinned LLVM checkout and `llvm-tblgen`; `emit` needs
 //! only the committed model, so the test that the committed sources equal
@@ -21,6 +22,7 @@ pub mod emit;
 pub mod extract;
 pub mod model;
 pub mod semantics;
+pub mod supplement;
 pub mod target;
 
 use std::fmt;

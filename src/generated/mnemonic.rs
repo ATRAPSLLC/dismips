@@ -240,10 +240,18 @@ pub enum Mnemonic {
     Bc2eqz,
     /// `bc2eqzc`
     Bc2eqzc,
+    /// `bc2f`
+    Bc2f,
+    /// `bc2fl`
+    Bc2fl,
     /// `bc2nez`
     Bc2nez,
     /// `bc2nezc`
     Bc2nezc,
+    /// `bc2t`
+    Bc2t,
+    /// `bc2tl`
+    Bc2tl,
     /// `bclr.b`
     BclrB,
     /// `bclr.d`
@@ -516,6 +524,8 @@ pub enum Mnemonic {
     CUnD,
     /// `c.un.s`
     CUnS,
+    /// `c2`
+    C2,
     /// `cache`
     Cache,
     /// `cachee`
@@ -1428,8 +1438,14 @@ pub enum Mnemonic {
     Ll,
     /// `lld`
     Lld,
+    /// `lldp`
+    Lldp,
     /// `lle`
     Lle,
+    /// `llwp`
+    Llwp,
+    /// `llwpe`
+    Llwpe,
     /// `lsa`
     Lsa,
     /// `lui`
@@ -2016,8 +2032,14 @@ pub enum Mnemonic {
     Sc,
     /// `scd`
     Scd,
+    /// `scdp`
+    Scdp,
     /// `sce`
     Sce,
+    /// `scwp`
+    Scwp,
+    /// `scwpe`
+    Scwpe,
     /// `sd`
     Sd,
     /// `sdbbp`
@@ -2494,7 +2516,7 @@ pub enum Mnemonic {
 
 impl Mnemonic {
     /// The number of mnemonics.
-    pub const COUNT: usize = 1239;
+    pub const COUNT: usize = 1250;
 
     /// The mnemonic as written in assembly, such as `"addiu"`.
     #[must_use]
@@ -2614,8 +2636,12 @@ impl Mnemonic {
             Self::Bc1tl => "bc1tl",
             Self::Bc2eqz => "bc2eqz",
             Self::Bc2eqzc => "bc2eqzc",
+            Self::Bc2f => "bc2f",
+            Self::Bc2fl => "bc2fl",
             Self::Bc2nez => "bc2nez",
             Self::Bc2nezc => "bc2nezc",
+            Self::Bc2t => "bc2t",
+            Self::Bc2tl => "bc2tl",
             Self::BclrB => "bclr.b",
             Self::BclrD => "bclr.d",
             Self::BclrH => "bclr.h",
@@ -2752,6 +2778,7 @@ impl Mnemonic {
             Self::CUltS => "c.ult.s",
             Self::CUnD => "c.un.d",
             Self::CUnS => "c.un.s",
+            Self::C2 => "c2",
             Self::Cache => "cache",
             Self::Cachee => "cachee",
             Self::CeilLD => "ceil.l.d",
@@ -3208,7 +3235,10 @@ impl Mnemonic {
             Self::Li16 => "li16",
             Self::Ll => "ll",
             Self::Lld => "lld",
+            Self::Lldp => "lldp",
             Self::Lle => "lle",
+            Self::Llwp => "llwp",
+            Self::Llwpe => "llwpe",
             Self::Lsa => "lsa",
             Self::Lui => "lui",
             Self::Luxc1 => "luxc1",
@@ -3502,7 +3532,10 @@ impl Mnemonic {
             Self::Sbe => "sbe",
             Self::Sc => "sc",
             Self::Scd => "scd",
+            Self::Scdp => "scdp",
             Self::Sce => "sce",
+            Self::Scwp => "scwp",
+            Self::Scwpe => "scwpe",
             Self::Sd => "sd",
             Self::Sdbbp => "sdbbp",
             Self::Sdbbp16 => "sdbbp16",

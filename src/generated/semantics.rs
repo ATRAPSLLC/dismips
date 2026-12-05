@@ -360,6 +360,8 @@ pub const fn control(op: Opcode) -> Control {
         | Opcode::CMP_UN_D_MMR6
         | Opcode::CMP_UN_S
         | Opcode::CMP_UN_S_MMR6
+        | Opcode::COP2
+        | Opcode::COP2_MM
         | Opcode::COPY_S_B
         | Opcode::COPY_S_D
         | Opcode::COPY_S_H
@@ -951,9 +953,14 @@ pub const fn control(op: Opcode) -> Control {
         | Opcode::LL64
         | Opcode::LL64_R6
         | Opcode::LLD
+        | Opcode::LLDP
         | Opcode::LLD_R6
         | Opcode::LLE
         | Opcode::LLE_MM
+        | Opcode::LLWP
+        | Opcode::LLWPE
+        | Opcode::LLWPE_MMR6
+        | Opcode::LLWP_MMR6
         | Opcode::LL_MM
         | Opcode::LL_MMR6
         | Opcode::LL_R6
@@ -1451,9 +1458,14 @@ pub const fn control(op: Opcode) -> Control {
         | Opcode::SC64
         | Opcode::SC64_R6
         | Opcode::SCD
+        | Opcode::SCDP
         | Opcode::SCD_R6
         | Opcode::SCE
         | Opcode::SCE_MM
+        | Opcode::SCWP
+        | Opcode::SCWPE
+        | Opcode::SCWPE_MMR6
+        | Opcode::SCWP_MMR6
         | Opcode::SC_MM
         | Opcode::SC_MMR6
         | Opcode::SC_R6
@@ -1828,8 +1840,14 @@ pub const fn control(op: Opcode) -> Control {
         | Opcode::BC1T_MM
         | Opcode::BC2EQZ
         | Opcode::BC2EQZC_MMR6
+        | Opcode::BC2F
+        | Opcode::BC2FL
+        | Opcode::BC2F_MM
         | Opcode::BC2NEZ
         | Opcode::BC2NEZC_MMR6
+        | Opcode::BC2T
+        | Opcode::BC2TL
+        | Opcode::BC2T_MM
         | Opcode::BEQ
         | Opcode::BEQC
         | Opcode::BEQC_MMR6
@@ -2390,6 +2408,8 @@ pub const fn delay_slot(op: Opcode) -> DelaySlot {
         | Opcode::CMP_UN_D_MMR6
         | Opcode::CMP_UN_S
         | Opcode::CMP_UN_S_MMR6
+        | Opcode::COP2
+        | Opcode::COP2_MM
         | Opcode::COPY_S_B
         | Opcode::COPY_S_D
         | Opcode::COPY_S_H
@@ -3004,9 +3024,14 @@ pub const fn delay_slot(op: Opcode) -> DelaySlot {
         | Opcode::LL64
         | Opcode::LL64_R6
         | Opcode::LLD
+        | Opcode::LLDP
         | Opcode::LLD_R6
         | Opcode::LLE
         | Opcode::LLE_MM
+        | Opcode::LLWP
+        | Opcode::LLWPE
+        | Opcode::LLWPE_MMR6
+        | Opcode::LLWP_MMR6
         | Opcode::LL_MM
         | Opcode::LL_MMR6
         | Opcode::LL_R6
@@ -3504,9 +3529,14 @@ pub const fn delay_slot(op: Opcode) -> DelaySlot {
         | Opcode::SC64
         | Opcode::SC64_R6
         | Opcode::SCD
+        | Opcode::SCDP
         | Opcode::SCD_R6
         | Opcode::SCE
         | Opcode::SCE_MM
+        | Opcode::SCWP
+        | Opcode::SCWPE
+        | Opcode::SCWPE_MMR6
+        | Opcode::SCWP_MMR6
         | Opcode::SC_MM
         | Opcode::SC_MMR6
         | Opcode::SC_R6
@@ -3905,7 +3935,11 @@ pub const fn delay_slot(op: Opcode) -> DelaySlot {
         | Opcode::BC1T
         | Opcode::BC1T_MM
         | Opcode::BC2EQZ
+        | Opcode::BC2F
+        | Opcode::BC2F_MM
         | Opcode::BC2NEZ
+        | Opcode::BC2T
+        | Opcode::BC2T_MM
         | Opcode::BEQ
         | Opcode::BEQZ16_MM
         | Opcode::BEQ_MM
@@ -3964,6 +3998,8 @@ pub const fn delay_slot(op: Opcode) -> DelaySlot {
         | Opcode::NAL => DelaySlot::Always,
         Opcode::BC1FL
         | Opcode::BC1TL
+        | Opcode::BC2FL
+        | Opcode::BC2TL
         | Opcode::BEQL
         | Opcode::BGEZALL
         | Opcode::BGEZL
@@ -4155,8 +4191,14 @@ pub const fn access(op: Opcode) -> Option<MemoryAccess> {
         | Opcode::BC1T_MM
         | Opcode::BC2EQZ
         | Opcode::BC2EQZC_MMR6
+        | Opcode::BC2F
+        | Opcode::BC2FL
+        | Opcode::BC2F_MM
         | Opcode::BC2NEZ
         | Opcode::BC2NEZC_MMR6
+        | Opcode::BC2T
+        | Opcode::BC2TL
+        | Opcode::BC2T_MM
         | Opcode::BCLRI_B
         | Opcode::BCLRI_D
         | Opcode::BCLRI_H
@@ -4457,6 +4499,8 @@ pub const fn access(op: Opcode) -> Option<MemoryAccess> {
         | Opcode::CMP_UN_D_MMR6
         | Opcode::CMP_UN_S
         | Opcode::CMP_UN_S_MMR6
+        | Opcode::COP2
+        | Opcode::COP2_MM
         | Opcode::COPY_S_B
         | Opcode::COPY_S_D
         | Opcode::COPY_S_H
@@ -5865,8 +5909,13 @@ pub const fn access(op: Opcode) -> Option<MemoryAccess> {
         | Opcode::LL_R6 => Some(MemoryAccess { kind: AccessKind::Load, width: 4, signed: true, alignment: Alignment::Natural, atomic: Atomicity::LoadLinked, user: false, element: None, count: 1 }),
         Opcode::LLD
         | Opcode::LLD_R6 => Some(MemoryAccess { kind: AccessKind::Load, width: 8, signed: false, alignment: Alignment::Natural, atomic: Atomicity::LoadLinked, user: false, element: None, count: 1 }),
+        Opcode::LLDP => Some(MemoryAccess { kind: AccessKind::Load, width: 8, signed: false, alignment: Alignment::Natural, atomic: Atomicity::LoadLinked, user: false, element: None, count: 2 }),
         Opcode::LLE
         | Opcode::LLE_MM => Some(MemoryAccess { kind: AccessKind::Load, width: 4, signed: true, alignment: Alignment::Natural, atomic: Atomicity::LoadLinked, user: true, element: None, count: 1 }),
+        Opcode::LLWP
+        | Opcode::LLWP_MMR6 => Some(MemoryAccess { kind: AccessKind::Load, width: 4, signed: true, alignment: Alignment::Natural, atomic: Atomicity::LoadLinked, user: false, element: None, count: 2 }),
+        Opcode::LLWPE
+        | Opcode::LLWPE_MMR6 => Some(MemoryAccess { kind: AccessKind::Load, width: 4, signed: true, alignment: Alignment::Natural, atomic: Atomicity::LoadLinked, user: true, element: None, count: 2 }),
         Opcode::LUXC1
         | Opcode::LUXC164
         | Opcode::LUXC1_MM => Some(MemoryAccess { kind: AccessKind::Load, width: 8, signed: false, alignment: Alignment::AlignDown, atomic: Atomicity::None, user: false, element: None, count: 1 }),
@@ -5930,8 +5979,13 @@ pub const fn access(op: Opcode) -> Option<MemoryAccess> {
         | Opcode::SC_R6 => Some(MemoryAccess { kind: AccessKind::Store, width: 4, signed: false, alignment: Alignment::Natural, atomic: Atomicity::StoreConditional, user: false, element: None, count: 1 }),
         Opcode::SCD
         | Opcode::SCD_R6 => Some(MemoryAccess { kind: AccessKind::Store, width: 8, signed: false, alignment: Alignment::Natural, atomic: Atomicity::StoreConditional, user: false, element: None, count: 1 }),
+        Opcode::SCDP => Some(MemoryAccess { kind: AccessKind::Store, width: 8, signed: false, alignment: Alignment::Natural, atomic: Atomicity::StoreConditional, user: false, element: None, count: 2 }),
         Opcode::SCE
         | Opcode::SCE_MM => Some(MemoryAccess { kind: AccessKind::Store, width: 4, signed: false, alignment: Alignment::Natural, atomic: Atomicity::StoreConditional, user: true, element: None, count: 1 }),
+        Opcode::SCWP
+        | Opcode::SCWP_MMR6 => Some(MemoryAccess { kind: AccessKind::Store, width: 4, signed: false, alignment: Alignment::Natural, atomic: Atomicity::StoreConditional, user: false, element: None, count: 2 }),
+        Opcode::SCWPE
+        | Opcode::SCWPE_MMR6 => Some(MemoryAccess { kind: AccessKind::Store, width: 4, signed: false, alignment: Alignment::Natural, atomic: Atomicity::StoreConditional, user: true, element: None, count: 2 }),
         Opcode::SD
         | Opcode::SDC1
         | Opcode::SDC164
@@ -6370,8 +6424,14 @@ pub const fn extension(op: Opcode) -> Extension {
         | Opcode::BC1T_MM
         | Opcode::BC2EQZ
         | Opcode::BC2EQZC_MMR6
+        | Opcode::BC2F
+        | Opcode::BC2FL
+        | Opcode::BC2F_MM
         | Opcode::BC2NEZ
         | Opcode::BC2NEZC_MMR6
+        | Opcode::BC2T
+        | Opcode::BC2TL
+        | Opcode::BC2T_MM
         | Opcode::BC_MMR6
         | Opcode::BEQ
         | Opcode::BEQC
@@ -6548,6 +6608,8 @@ pub const fn extension(op: Opcode) -> Extension {
         | Opcode::CMP_UN_D_MMR6
         | Opcode::CMP_UN_S
         | Opcode::CMP_UN_S_MMR6
+        | Opcode::COP2
+        | Opcode::COP2_MM
         | Opcode::CTC1
         | Opcode::CTC1_MM
         | Opcode::CTC2_MM
@@ -6901,7 +6963,10 @@ pub const fn extension(op: Opcode) -> Extension {
         | Opcode::LL64
         | Opcode::LL64_R6
         | Opcode::LLD
+        | Opcode::LLDP
         | Opcode::LLD_R6
+        | Opcode::LLWP
+        | Opcode::LLWP_MMR6
         | Opcode::LL_MM
         | Opcode::LL_MMR6
         | Opcode::LL_R6
@@ -7152,7 +7217,10 @@ pub const fn extension(op: Opcode) -> Extension {
         | Opcode::SC64
         | Opcode::SC64_R6
         | Opcode::SCD
+        | Opcode::SCDP
         | Opcode::SCD_R6
+        | Opcode::SCWP
+        | Opcode::SCWP_MMR6
         | Opcode::SC_MM
         | Opcode::SC_MMR6
         | Opcode::SC_R6
@@ -7914,6 +7982,8 @@ pub const fn extension(op: Opcode) -> Extension {
         | Opcode::LHuE_MM
         | Opcode::LLE
         | Opcode::LLE_MM
+        | Opcode::LLWPE
+        | Opcode::LLWPE_MMR6
         | Opcode::LWE
         | Opcode::LWE_MM
         | Opcode::LWLE
@@ -7926,6 +7996,8 @@ pub const fn extension(op: Opcode) -> Extension {
         | Opcode::SBE_MM
         | Opcode::SCE
         | Opcode::SCE_MM
+        | Opcode::SCWPE
+        | Opcode::SCWPE_MMR6
         | Opcode::SHE
         | Opcode::SHE_MM
         | Opcode::SWE
@@ -8140,8 +8212,14 @@ pub const fn fp_format(op: Opcode) -> Option<FpFormat> {
         | Opcode::BC1T_MM
         | Opcode::BC2EQZ
         | Opcode::BC2EQZC_MMR6
+        | Opcode::BC2F
+        | Opcode::BC2FL
+        | Opcode::BC2F_MM
         | Opcode::BC2NEZ
         | Opcode::BC2NEZC_MMR6
+        | Opcode::BC2T
+        | Opcode::BC2TL
+        | Opcode::BC2T_MM
         | Opcode::BCLRI_B
         | Opcode::BCLRI_D
         | Opcode::BCLRI_H
@@ -8369,6 +8447,8 @@ pub const fn fp_format(op: Opcode) -> Option<FpFormat> {
         | Opcode::CMP_LE_PH_MM
         | Opcode::CMP_LT_PH
         | Opcode::CMP_LT_PH_MM
+        | Opcode::COP2
+        | Opcode::COP2_MM
         | Opcode::COPY_S_B
         | Opcode::COPY_S_D
         | Opcode::COPY_S_H
@@ -8804,9 +8884,14 @@ pub const fn fp_format(op: Opcode) -> Option<FpFormat> {
         | Opcode::LL64
         | Opcode::LL64_R6
         | Opcode::LLD
+        | Opcode::LLDP
         | Opcode::LLD_R6
         | Opcode::LLE
         | Opcode::LLE_MM
+        | Opcode::LLWP
+        | Opcode::LLWPE
+        | Opcode::LLWPE_MMR6
+        | Opcode::LLWP_MMR6
         | Opcode::LL_MM
         | Opcode::LL_MMR6
         | Opcode::LL_R6
@@ -9209,9 +9294,14 @@ pub const fn fp_format(op: Opcode) -> Option<FpFormat> {
         | Opcode::SC64
         | Opcode::SC64_R6
         | Opcode::SCD
+        | Opcode::SCDP
         | Opcode::SCD_R6
         | Opcode::SCE
         | Opcode::SCE_MM
+        | Opcode::SCWP
+        | Opcode::SCWPE
+        | Opcode::SCWPE_MMR6
+        | Opcode::SCWP_MMR6
         | Opcode::SC_MM
         | Opcode::SC_MMR6
         | Opcode::SC_R6
@@ -10134,8 +10224,14 @@ pub const fn cvt_formats(op: Opcode) -> Option<(FpFormat, FpFormat)> {
         | Opcode::BC1T_MM
         | Opcode::BC2EQZ
         | Opcode::BC2EQZC_MMR6
+        | Opcode::BC2F
+        | Opcode::BC2FL
+        | Opcode::BC2F_MM
         | Opcode::BC2NEZ
         | Opcode::BC2NEZC_MMR6
+        | Opcode::BC2T
+        | Opcode::BC2TL
+        | Opcode::BC2T_MM
         | Opcode::BCLRI_B
         | Opcode::BCLRI_D
         | Opcode::BCLRI_H
@@ -10431,6 +10527,8 @@ pub const fn cvt_formats(op: Opcode) -> Option<(FpFormat, FpFormat)> {
         | Opcode::CMP_UN_D_MMR6
         | Opcode::CMP_UN_S
         | Opcode::CMP_UN_S_MMR6
+        | Opcode::COP2
+        | Opcode::COP2_MM
         | Opcode::COPY_S_B
         | Opcode::COPY_S_D
         | Opcode::COPY_S_H
@@ -11020,9 +11118,14 @@ pub const fn cvt_formats(op: Opcode) -> Option<(FpFormat, FpFormat)> {
         | Opcode::LL64
         | Opcode::LL64_R6
         | Opcode::LLD
+        | Opcode::LLDP
         | Opcode::LLD_R6
         | Opcode::LLE
         | Opcode::LLE_MM
+        | Opcode::LLWP
+        | Opcode::LLWPE
+        | Opcode::LLWPE_MMR6
+        | Opcode::LLWP_MMR6
         | Opcode::LL_MM
         | Opcode::LL_MMR6
         | Opcode::LL_R6
@@ -11510,9 +11613,14 @@ pub const fn cvt_formats(op: Opcode) -> Option<(FpFormat, FpFormat)> {
         | Opcode::SC64
         | Opcode::SC64_R6
         | Opcode::SCD
+        | Opcode::SCDP
         | Opcode::SCD_R6
         | Opcode::SCE
         | Opcode::SCE_MM
+        | Opcode::SCWP
+        | Opcode::SCWPE
+        | Opcode::SCWPE_MMR6
+        | Opcode::SCWP_MMR6
         | Opcode::SC_MM
         | Opcode::SC_MMR6
         | Opcode::SC_R6
@@ -12127,8 +12235,14 @@ pub const fn fp_condition(op: Opcode) -> Option<FpCondition> {
         | Opcode::BC1T_MM
         | Opcode::BC2EQZ
         | Opcode::BC2EQZC_MMR6
+        | Opcode::BC2F
+        | Opcode::BC2FL
+        | Opcode::BC2F_MM
         | Opcode::BC2NEZ
         | Opcode::BC2NEZC_MMR6
+        | Opcode::BC2T
+        | Opcode::BC2TL
+        | Opcode::BC2T_MM
         | Opcode::BCLRI_B
         | Opcode::BCLRI_D
         | Opcode::BCLRI_H
@@ -12371,6 +12485,8 @@ pub const fn fp_condition(op: Opcode) -> Option<FpCondition> {
         | Opcode::CMP_LE_PH_MM
         | Opcode::CMP_LT_PH
         | Opcode::CMP_LT_PH_MM
+        | Opcode::COP2
+        | Opcode::COP2_MM
         | Opcode::COPY_S_B
         | Opcode::COPY_S_D
         | Opcode::COPY_S_H
@@ -12912,9 +13028,14 @@ pub const fn fp_condition(op: Opcode) -> Option<FpCondition> {
         | Opcode::LL64
         | Opcode::LL64_R6
         | Opcode::LLD
+        | Opcode::LLDP
         | Opcode::LLD_R6
         | Opcode::LLE
         | Opcode::LLE_MM
+        | Opcode::LLWP
+        | Opcode::LLWPE
+        | Opcode::LLWPE_MMR6
+        | Opcode::LLWP_MMR6
         | Opcode::LL_MM
         | Opcode::LL_MMR6
         | Opcode::LL_R6
@@ -13413,9 +13534,14 @@ pub const fn fp_condition(op: Opcode) -> Option<FpCondition> {
         | Opcode::SC64
         | Opcode::SC64_R6
         | Opcode::SCD
+        | Opcode::SCDP
         | Opcode::SCD_R6
         | Opcode::SCE
         | Opcode::SCE_MM
+        | Opcode::SCWP
+        | Opcode::SCWPE
+        | Opcode::SCWPE_MMR6
+        | Opcode::SCWP_MMR6
         | Opcode::SC_MM
         | Opcode::SC_MMR6
         | Opcode::SC_R6
@@ -14070,8 +14196,14 @@ pub const fn msa_format(op: Opcode) -> Option<MsaFormat> {
         | Opcode::BC1T_MM
         | Opcode::BC2EQZ
         | Opcode::BC2EQZC_MMR6
+        | Opcode::BC2F
+        | Opcode::BC2FL
+        | Opcode::BC2F_MM
         | Opcode::BC2NEZ
         | Opcode::BC2NEZC_MMR6
+        | Opcode::BC2T
+        | Opcode::BC2TL
+        | Opcode::BC2T_MM
         | Opcode::BC_MMR6
         | Opcode::BEQ
         | Opcode::BEQC
@@ -14282,6 +14414,8 @@ pub const fn msa_format(op: Opcode) -> Option<MsaFormat> {
         | Opcode::CMP_UN_D_MMR6
         | Opcode::CMP_UN_S
         | Opcode::CMP_UN_S_MMR6
+        | Opcode::COP2
+        | Opcode::COP2_MM
         | Opcode::CRC32B
         | Opcode::CRC32CB
         | Opcode::CRC32CD
@@ -14736,9 +14870,14 @@ pub const fn msa_format(op: Opcode) -> Option<MsaFormat> {
         | Opcode::LL64
         | Opcode::LL64_R6
         | Opcode::LLD
+        | Opcode::LLDP
         | Opcode::LLD_R6
         | Opcode::LLE
         | Opcode::LLE_MM
+        | Opcode::LLWP
+        | Opcode::LLWPE
+        | Opcode::LLWPE_MMR6
+        | Opcode::LLWP_MMR6
         | Opcode::LL_MM
         | Opcode::LL_MMR6
         | Opcode::LL_R6
@@ -15132,9 +15271,14 @@ pub const fn msa_format(op: Opcode) -> Option<MsaFormat> {
         | Opcode::SC64
         | Opcode::SC64_R6
         | Opcode::SCD
+        | Opcode::SCDP
         | Opcode::SCD_R6
         | Opcode::SCE
         | Opcode::SCE_MM
+        | Opcode::SCWP
+        | Opcode::SCWPE
+        | Opcode::SCWPE_MMR6
+        | Opcode::SCWP_MMR6
         | Opcode::SC_MM
         | Opcode::SC_MMR6
         | Opcode::SC_R6
@@ -16321,8 +16465,14 @@ pub const fn dsp_format(op: Opcode) -> Option<DspFormat> {
         | Opcode::BC1T_MM
         | Opcode::BC2EQZ
         | Opcode::BC2EQZC_MMR6
+        | Opcode::BC2F
+        | Opcode::BC2FL
+        | Opcode::BC2F_MM
         | Opcode::BC2NEZ
         | Opcode::BC2NEZC_MMR6
+        | Opcode::BC2T
+        | Opcode::BC2TL
+        | Opcode::BC2T_MM
         | Opcode::BCLRI_B
         | Opcode::BCLRI_D
         | Opcode::BCLRI_H
@@ -16605,6 +16755,8 @@ pub const fn dsp_format(op: Opcode) -> Option<DspFormat> {
         | Opcode::CMP_UN_D_MMR6
         | Opcode::CMP_UN_S
         | Opcode::CMP_UN_S_MMR6
+        | Opcode::COP2
+        | Opcode::COP2_MM
         | Opcode::COPY_S_B
         | Opcode::COPY_S_D
         | Opcode::COPY_S_H
@@ -17206,9 +17358,14 @@ pub const fn dsp_format(op: Opcode) -> Option<DspFormat> {
         | Opcode::LL64
         | Opcode::LL64_R6
         | Opcode::LLD
+        | Opcode::LLDP
         | Opcode::LLD_R6
         | Opcode::LLE
         | Opcode::LLE_MM
+        | Opcode::LLWP
+        | Opcode::LLWPE
+        | Opcode::LLWPE_MMR6
+        | Opcode::LLWP_MMR6
         | Opcode::LL_MM
         | Opcode::LL_MMR6
         | Opcode::LL_R6
@@ -17625,9 +17782,14 @@ pub const fn dsp_format(op: Opcode) -> Option<DspFormat> {
         | Opcode::SC64
         | Opcode::SC64_R6
         | Opcode::SCD
+        | Opcode::SCDP
         | Opcode::SCD_R6
         | Opcode::SCE
         | Opcode::SCE_MM
+        | Opcode::SCWP
+        | Opcode::SCWPE
+        | Opcode::SCWPE_MMR6
+        | Opcode::SCWP_MMR6
         | Opcode::SC_MM
         | Opcode::SC_MMR6
         | Opcode::SC_R6
@@ -19397,6 +19559,12 @@ pub const fn operand_specs(op: Opcode) -> &'static [OpSpec] {
         | Opcode::BZ_H
         | Opcode::BZ_V
         | Opcode::BZ_W => &[OpSpec::Plain(0), OpSpec::Branch(1, 0)],
+        Opcode::BC2F
+        | Opcode::BC2FL
+        | Opcode::BC2F_MM
+        | Opcode::BC2T
+        | Opcode::BC2TL
+        | Opcode::BC2T_MM => &[OpSpec::UImm(0, 3, 0), OpSpec::Branch(1, 0)],
         Opcode::BCLRI_B
         | Opcode::BNEGI_B
         | Opcode::BSETI_B
@@ -19598,6 +19766,8 @@ pub const fn operand_specs(op: Opcode) -> &'static [OpSpec] {
         | Opcode::CINS32
         | Opcode::EXTS
         | Opcode::EXTS32 => &[OpSpec::Plain(0), OpSpec::Plain(1), OpSpec::UImm(2, 5, 0), OpSpec::UImm(3, 5, 0)],
+        Opcode::COP2 => &[OpSpec::UImm(0, 25, 0)],
+        Opcode::COP2_MM => &[OpSpec::UImm(0, 23, 0)],
         Opcode::COPY_S_D
         | Opcode::SPLATI_D => &[OpSpec::Plain(0), OpSpec::Plain(1), OpSpec::UImm(2, 1, 0)],
         Opcode::CTC1
@@ -19864,6 +20034,11 @@ pub const fn operand_specs(op: Opcode) -> &'static [OpSpec] {
         | Opcode::SWXC1
         | Opcode::SWXC1_MM => &[OpSpec::Plain(0), OpSpec::Indexed(1, 2)],
         Opcode::LDPC => &[OpSpec::Plain(0), OpSpec::PcRel(1, PcRel::Double)],
+        Opcode::LLDP
+        | Opcode::LLWP
+        | Opcode::LLWPE
+        | Opcode::LLWPE_MMR6
+        | Opcode::LLWP_MMR6 => &[OpSpec::Plain(0), OpSpec::Plain(1), OpSpec::Base(2)],
         Opcode::LSA_MMR6 => &[OpSpec::Plain(2), OpSpec::Plain(1), OpSpec::Plain(0), OpSpec::UImm(3, 2, 1)],
         Opcode::LWM16_MM
         | Opcode::LWM16_MMR6
@@ -19920,6 +20095,11 @@ pub const fn operand_specs(op: Opcode) -> &'static [OpSpec] {
         | Opcode::SC_MM
         | Opcode::SC_MMR6
         | Opcode::SC_R6 => &[OpSpec::Plain(1), OpSpec::Mem(2)],
+        Opcode::SCDP
+        | Opcode::SCWP
+        | Opcode::SCWPE
+        | Opcode::SCWPE_MMR6
+        | Opcode::SCWP_MMR6 => &[OpSpec::Plain(1), OpSpec::Plain(2), OpSpec::Base(3)],
         Opcode::SDBBP
         | Opcode::SDBBP_MMR6
         | Opcode::SDBBP_R6
@@ -20094,8 +20274,14 @@ pub const fn implicit_reads(op: Opcode) -> &'static [Reg] {
         | Opcode::BC1T_MM
         | Opcode::BC2EQZ
         | Opcode::BC2EQZC_MMR6
+        | Opcode::BC2F
+        | Opcode::BC2FL
+        | Opcode::BC2F_MM
         | Opcode::BC2NEZ
         | Opcode::BC2NEZC_MMR6
+        | Opcode::BC2T
+        | Opcode::BC2TL
+        | Opcode::BC2T_MM
         | Opcode::BCLRI_B
         | Opcode::BCLRI_D
         | Opcode::BCLRI_H
@@ -20399,6 +20585,8 @@ pub const fn implicit_reads(op: Opcode) -> &'static [Reg] {
         | Opcode::CMP_UN_D_MMR6
         | Opcode::CMP_UN_S
         | Opcode::CMP_UN_S_MMR6
+        | Opcode::COP2
+        | Opcode::COP2_MM
         | Opcode::COPY_S_B
         | Opcode::COPY_S_D
         | Opcode::COPY_S_H
@@ -20952,9 +21140,14 @@ pub const fn implicit_reads(op: Opcode) -> &'static [Reg] {
         | Opcode::LL64
         | Opcode::LL64_R6
         | Opcode::LLD
+        | Opcode::LLDP
         | Opcode::LLD_R6
         | Opcode::LLE
         | Opcode::LLE_MM
+        | Opcode::LLWP
+        | Opcode::LLWPE
+        | Opcode::LLWPE_MMR6
+        | Opcode::LLWP_MMR6
         | Opcode::LL_MM
         | Opcode::LL_MMR6
         | Opcode::LL_R6
@@ -21388,9 +21581,14 @@ pub const fn implicit_reads(op: Opcode) -> &'static [Reg] {
         | Opcode::SC64
         | Opcode::SC64_R6
         | Opcode::SCD
+        | Opcode::SCDP
         | Opcode::SCD_R6
         | Opcode::SCE
         | Opcode::SCE_MM
+        | Opcode::SCWP
+        | Opcode::SCWPE
+        | Opcode::SCWPE_MMR6
+        | Opcode::SCWP_MMR6
         | Opcode::SC_MM
         | Opcode::SC_MMR6
         | Opcode::SC_R6
@@ -22100,8 +22298,14 @@ pub const fn implicit_writes(op: Opcode) -> &'static [Reg] {
         | Opcode::BC1T_MM
         | Opcode::BC2EQZ
         | Opcode::BC2EQZC_MMR6
+        | Opcode::BC2F
+        | Opcode::BC2FL
+        | Opcode::BC2F_MM
         | Opcode::BC2NEZ
         | Opcode::BC2NEZC_MMR6
+        | Opcode::BC2T
+        | Opcode::BC2TL
+        | Opcode::BC2T_MM
         | Opcode::BCLRI_B
         | Opcode::BCLRI_D
         | Opcode::BCLRI_H
@@ -22370,6 +22574,8 @@ pub const fn implicit_writes(op: Opcode) -> &'static [Reg] {
         | Opcode::CMP_UN_D_MMR6
         | Opcode::CMP_UN_S
         | Opcode::CMP_UN_S_MMR6
+        | Opcode::COP2
+        | Opcode::COP2_MM
         | Opcode::COPY_S_B
         | Opcode::COPY_S_D
         | Opcode::COPY_S_H
@@ -22949,9 +23155,14 @@ pub const fn implicit_writes(op: Opcode) -> &'static [Reg] {
         | Opcode::LL64
         | Opcode::LL64_R6
         | Opcode::LLD
+        | Opcode::LLDP
         | Opcode::LLD_R6
         | Opcode::LLE
         | Opcode::LLE_MM
+        | Opcode::LLWP
+        | Opcode::LLWPE
+        | Opcode::LLWPE_MMR6
+        | Opcode::LLWP_MMR6
         | Opcode::LL_MM
         | Opcode::LL_MMR6
         | Opcode::LL_R6
@@ -23389,9 +23600,14 @@ pub const fn implicit_writes(op: Opcode) -> &'static [Reg] {
         | Opcode::SC64
         | Opcode::SC64_R6
         | Opcode::SCD
+        | Opcode::SCDP
         | Opcode::SCD_R6
         | Opcode::SCE
         | Opcode::SCE_MM
+        | Opcode::SCWP
+        | Opcode::SCWPE
+        | Opcode::SCWPE_MMR6
+        | Opcode::SCWP_MMR6
         | Opcode::SC_MM
         | Opcode::SC_MMR6
         | Opcode::SC_R6
@@ -23929,10 +24145,11 @@ pub const fn implicit_writes(op: Opcode) -> &'static [Reg] {
     }
 }
 
-/// The number of leading MC operands `op` writes, and the mask of those it
-/// also reads.
+/// The number of leading MC operands `op` writes, the mask of those it
+/// also reads, and the mask of the MC operands that name a register of
+/// another context.
 #[must_use]
-pub const fn defs(op: Opcode) -> (u8, u8) {
+pub const fn defs(op: Opcode) -> (u8, u8, u8) {
     match op {
         Opcode::ABSQ_S_PH
         | Opcode::ABSQ_S_PH_MM
@@ -24850,7 +25067,6 @@ pub const fn defs(op: Opcode) -> (u8, u8) {
         | Opcode::MFLO_DSP
         | Opcode::MFLO_DSP_MM
         | Opcode::MFLO_MM
-        | Opcode::MFTR
         | Opcode::MINA_D
         | Opcode::MINA_D_MMR6
         | Opcode::MINA_S
@@ -24920,7 +25136,6 @@ pub const fn defs(op: Opcode) -> (u8, u8) {
         | Opcode::MTHI_DSP_MM
         | Opcode::MTLO_DSP
         | Opcode::MTLO_DSP_MM
-        | Opcode::MTTR
         | Opcode::MUH
         | Opcode::MUHU
         | Opcode::MUHU_MMR6
@@ -25057,7 +25272,6 @@ pub const fn defs(op: Opcode) -> (u8, u8) {
         | Opcode::RDHWR
         | Opcode::RDHWR_MM
         | Opcode::RDHWR_MMR6
-        | Opcode::RDPGPR_MMR6
         | Opcode::RECIP_D32
         | Opcode::RECIP_D32_MM
         | Opcode::RECIP_D64
@@ -25319,7 +25533,6 @@ pub const fn defs(op: Opcode) -> (u8, u8) {
         | Opcode::V3MULU
         | Opcode::VMM0
         | Opcode::VMULU
-        | Opcode::WRPGPR_MMR6
         | Opcode::WSBH
         | Opcode::WSBH_MM
         | Opcode::WSBH_MMR6
@@ -25331,7 +25544,7 @@ pub const fn defs(op: Opcode) -> (u8, u8) {
         | Opcode::XOR_V
         | Opcode::XORi
         | Opcode::XORi_MM
-        | Opcode::YIELD => (1, 0x00),
+        | Opcode::YIELD => (1, 0x00, 0x00),
         Opcode::ADDIUS5_MM
         | Opcode::AND16_MM
         | Opcode::AND16_MMR6
@@ -25525,9 +25738,14 @@ pub const fn defs(op: Opcode) -> (u8, u8) {
         | Opcode::SC64
         | Opcode::SC64_R6
         | Opcode::SCD
+        | Opcode::SCDP
         | Opcode::SCD_R6
         | Opcode::SCE
         | Opcode::SCE_MM
+        | Opcode::SCWP
+        | Opcode::SCWPE
+        | Opcode::SCWPE_MMR6
+        | Opcode::SCWP_MMR6
         | Opcode::SC_MM
         | Opcode::SC_MMR6
         | Opcode::SC_R6
@@ -25552,7 +25770,7 @@ pub const fn defs(op: Opcode) -> (u8, u8) {
         | Opcode::VSHF_H
         | Opcode::VSHF_W
         | Opcode::XOR16_MM
-        | Opcode::XOR16_MMR6 => (1, 0x01),
+        | Opcode::XOR16_MMR6 => (1, 0x01, 0x00),
         Opcode::ADDIUSP_MM
         | Opcode::B16_MM
         | Opcode::BAL
@@ -25576,8 +25794,14 @@ pub const fn defs(op: Opcode) -> (u8, u8) {
         | Opcode::BC1T_MM
         | Opcode::BC2EQZ
         | Opcode::BC2EQZC_MMR6
+        | Opcode::BC2F
+        | Opcode::BC2FL
+        | Opcode::BC2F_MM
         | Opcode::BC2NEZ
         | Opcode::BC2NEZC_MMR6
+        | Opcode::BC2T
+        | Opcode::BC2TL
+        | Opcode::BC2T_MM
         | Opcode::BC_MMR6
         | Opcode::BEQ
         | Opcode::BEQC
@@ -25689,6 +25913,8 @@ pub const fn defs(op: Opcode) -> (u8, u8) {
         | Opcode::CMP_LE_PH_MM
         | Opcode::CMP_LT_PH
         | Opcode::CMP_LT_PH_MM
+        | Opcode::COP2
+        | Opcode::COP2_MM
         | Opcode::CTCMSA
         | Opcode::DERET
         | Opcode::DERET_MM
@@ -25913,13 +26139,22 @@ pub const fn defs(op: Opcode) -> (u8, u8) {
         | Opcode::WAIT_MM
         | Opcode::WAIT_MMR6
         | Opcode::WRDSP
-        | Opcode::WRDSP_MM => (0, 0x00),
+        | Opcode::WRDSP_MM => (0, 0x00, 0x00),
         Opcode::DMFC2_OCTEON
         | Opcode::DMTC2_OCTEON
-        | Opcode::FORK
+        | Opcode::LLDP
+        | Opcode::LLWP
+        | Opcode::LLWPE
+        | Opcode::LLWPE_MMR6
+        | Opcode::LLWP_MMR6
         | Opcode::LWP_MM
         | Opcode::MOVEP_MM
-        | Opcode::MOVEP_MMR6 => (2, 0x00),
+        | Opcode::MOVEP_MMR6 => (2, 0x00, 0x00),
+        Opcode::FORK => (0, 0x00, 0x02),
+        Opcode::MFTR
+        | Opcode::RDPGPR_MMR6 => (1, 0x00, 0x02),
+        Opcode::MTTR
+        | Opcode::WRPGPR_MMR6 => (0, 0x00, 0x01),
     }
 }
 

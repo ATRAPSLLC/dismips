@@ -10,9 +10,9 @@
 # This affects formatting only - the crate still builds on the stable toolchain
 # named in `rust-version`.
 #
-# `src/generated.rs`, `src/generated/` and `tests/support/llvm_config.rs` are written by `mipsgen`,
-# which formats its own output; `mipsgen/tests/committed.rs` asserts the
-# committed files equal what it emits.
+# `src/generated.rs` and `src/generated/` are written by `mipsgen`, which
+# formats its own output; `mipsgen/tests/committed.rs` asserts the committed
+# files equal what it emits.
 group_imports = "StdExternalCrate"
 imports_granularity = "Crate"
-ignore = ["src/generated.rs", "src/generated", "tests/support/llvm_config.rs"]
+ignore = ["src/generated.rs", "src/generated"]

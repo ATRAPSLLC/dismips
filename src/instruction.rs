@@ -20,7 +20,7 @@ pub struct Instruction {
     raw: u32,
     /// The opcode.
     opcode: Opcode,
-    /// The decode entry (bits 0-11) and the [`Ctx`] bits (bits 12-13).
+    /// The decode entry (bits 0-11) and the [`Ctx`] bits (bits 12-14).
     meta: u16,
 }
 

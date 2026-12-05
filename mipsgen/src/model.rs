@@ -269,3 +269,53 @@ pub enum AsmPiece {
         method: String,
     },
 }
+
+/// The instructions dismips decodes beyond LLVM's: architected encodings
+/// LLVM's MIPS target lacks or reads as another instruction, written by
+/// hand in `gen/supplement.json` from the MIPS manuals and merged into the
+/// model by [`crate::supplement::merged`].
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+pub struct Supplement {
+    /// The tables, one per unit kind.
+    pub tables: Vec<SupplementTable>,
+}
+
+/// One supplement table: entries tried in order, before LLVM's chain.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+pub struct SupplementTable {
+    /// The table name, such as `Supplement32`.
+    pub name: String,
+    /// The width of the unit it decodes, 32.
+    pub bits: u8,
+    /// The entries, tried in order.
+    pub entries: Vec<SupplementEntry>,
+}
+
+/// One supplement encoding.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+pub struct SupplementEntry {
+    /// The manual and instruction page that define the encoding.
+    pub source: String,
+    /// The fields the encoding fixes.
+    pub fields: Vec<FieldValue>,
+    /// The features it needs, as one conjunction.
+    pub predicate: Vec<FeatureTerm>,
+    /// The operand decoder.
+    pub decoder: Vec<Stmt>,
+    /// The instruction, as LLVM would describe it. Its `llvm_opcode` is 0:
+    /// the merge numbers it after LLVM's opcodes.
+    pub instruction: Instruction,
+    /// Its print aliases, in trial order.
+    pub aliases: Vec<AliasPattern>,
+}
+
+/// A fixed field of an encoding.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+pub struct FieldValue {
+    /// The field's lowest bit.
+    pub start: u8,
+    /// The field's width in bits.
+    pub len: u8,
+    /// The required value.
+    pub value: u64,
+}

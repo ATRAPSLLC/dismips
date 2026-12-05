@@ -765,12 +765,47 @@ fn reg_at(ops: &McOperands, index: usize) -> Option<Reg> {
     }
 }
 
+/// Whether bit `index` of the operand mask `mask` is set.
+const fn mask_has(mask: u8, index: usize) -> bool {
+    index < 8 && mask & 1u8.wrapping_shl(index as u32) != 0
+}
+
 /// The immediate at `index`.
 fn imm_at(ops: &McOperands, index: usize) -> Option<i64> {
     match ops.get(index) {
         Some(McOperand::Imm(v)) => Some(v),
         Some(McOperand::Reg(_)) | None => None,
     }
+}
+
+/// The MC operand that states the target of a PC-relative branch or a
+/// region jump, with the target it resolves to: what
+/// [`Instruction::branch_target`] returns, and the operand the formatter
+/// prints it for.
+pub fn target_operand(insn: &Instruction) -> Option<(usize, u64)> {
+    let ops = insn.mc_operands();
+    let ctx = context(insn);
+    table::operand_specs(insn.opcode()).iter().find_map(|s| {
+        if let OpSpec::Branch(n, base) = *s {
+            let n = usize::from(n);
+            imm_at(&ops, n).map(|v| {
+                let target = insn
+                    .address()
+                    .wrapping_add(u64::from(base))
+                    .wrapping_add_signed(v);
+                (n, wrap(ctx, target))
+            })
+        } else if let OpSpec::Region(n, bits) = *s {
+            let n = usize::from(n);
+            imm_at(&ops, n).map(|v| {
+                let low = 1u64.wrapping_shl(u32::from(bits)).wrapping_sub(1);
+                let target = (insn.address().wrapping_add(4) & !low) | (v.cast_unsigned() & low);
+                (n, wrap(ctx, target))
+            })
+        } else {
+            None
+        }
+    })
 }
 
 /// `address` cut to the address width: 32 bits without 64-bit GPRs.
@@ -879,38 +914,16 @@ impl Instruction {
     ///
     /// Branches are relative to the instruction after the branch (`pc + 4`,
     /// or `pc + 2` after a 16-bit microMIPS branch), as the manuals define
-    /// them. LLVM's printer is 2 short for the 16-bit microMIPS branches and
-    /// 4 short for `bc`/`balc` (microMIPS Release 6) and `bposge32c`, whose
-    /// decoders leave the base out; the formatter prints what LLVM prints.
-    /// Region jumps (`j`, `jal`, `jalx`, and the microMIPS
+    /// them. Region jumps (`j`, `jal`, `jalx`, and the microMIPS
     /// `j`, `jal`, `jals`) keep the high bits of the delay-slot address
     /// above 256 MiB (128 MiB for the microMIPS forms). The result wraps at
-    /// 2^32 without 64-bit GPRs and at 2^64 with them. (LLVM's printer cuts
-    /// every address to 32 bits on MIPS32 and later, 64-bit cores included;
-    /// the formatter does what LLVM does.)
+    /// 2^32 without 64-bit GPRs and at 2^64 with them. This is the address
+    /// the formatter prints with
+    /// [`FormatOptions::branch_addresses`](crate::FormatOptions::branch_addresses),
+    /// where LLVM's printer is wrong for some families.
     #[must_use]
     pub fn branch_target(&self) -> Option<u64> {
-        let ops = self.mc_operands();
-        let ctx = context(self);
-        table::operand_specs(self.opcode())
-            .iter()
-            .find_map(|s| {
-                if let OpSpec::Branch(n, base) = *s {
-                    imm_at(&ops, usize::from(n)).map(|v| {
-                        self.address()
-                            .wrapping_add(u64::from(base))
-                            .wrapping_add_signed(v)
-                    })
-                } else if let OpSpec::Region(n, bits) = *s {
-                    imm_at(&ops, usize::from(n)).map(|v| {
-                        let low = 1u64.wrapping_shl(u32::from(bits)).wrapping_sub(1);
-                        (self.address().wrapping_add(4) & !low) | (v.cast_unsigned() & low)
-                    })
-                } else {
-                    None
-                }
-            })
-            .map(|t| wrap(ctx, t))
+        target_operand(self).map(|(_, target)| target)
     }
 
     /// Whether the instruction switches between the standard and microMIPS
@@ -953,17 +966,22 @@ impl Instruction {
     /// Every register the instruction reads: its source operands, the base
     /// and index of a memory operand, the destinations it also reads (`lwl`,
     /// `ins`, the DSP accumulators), and the implicit reads. `$zero` is
-    /// included where the encoding names it.
+    /// included where the encoding names it. A register of another context
+    /// is not among them: the target thread context's that `mftr` reads, the
+    /// previous shadow set's that `rdpgpr` reads.
     #[must_use]
     pub fn reads(&self) -> RegSet {
         let ops = self.mc_operands();
-        let (defs, defs_read) = table::defs(self.opcode());
+        let (defs, defs_read, elsewhere) = table::defs(self.opcode());
         let list = self.def_list(&ops, defs);
         let mut set = RegSet::new();
         for (i, op) in ops.iter().enumerate() {
             let McOperand::Reg(r) = op else { continue };
             let is_def = i < usize::from(defs) || list.contains(&i);
-            let read_def = i < 8 && defs_read & 1u8.wrapping_shl(i as u32) != 0;
+            let read_def = mask_has(defs_read, i);
+            if mask_has(elsewhere, i) {
+                continue;
+            }
             if !is_def || read_def {
                 set.insert(r);
             }
@@ -975,16 +993,20 @@ impl Instruction {
     /// Every register the instruction writes: its destination operands (a
     /// loaded register list included) and the implicit writes. `$zero` is
     /// included where the encoding names it, although the write has no
-    /// effect.
+    /// effect. A register of another context is not among them: the one
+    /// `fork` sets in the thread context it starts, the target thread
+    /// context's that `mttr` writes, the previous shadow set's that `wrpgpr`
+    /// writes.
     #[must_use]
     pub fn writes(&self) -> RegSet {
         let ops = self.mc_operands();
-        let defs = table::defs(self.opcode()).0;
+        let (defs, _, elsewhere) = table::defs(self.opcode());
         let list = self.def_list(&ops, defs);
         let mut set = RegSet::new();
         for (i, op) in ops.iter().enumerate() {
             if let McOperand::Reg(r) = op
                 && (i < usize::from(defs) || list.contains(&i))
+                && !mask_has(elsewhere, i)
             {
                 set.insert(r);
             }

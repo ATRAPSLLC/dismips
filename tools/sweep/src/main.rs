@@ -9,6 +9,7 @@
 //! dismips-sweep corpus  <llvm/test/MC> <out dir> [--oracle PATH]
 //! dismips-sweep digest  <triple> <cpu> <mattr> [--write FILE | --check FILE]
 //! dismips-sweep work    <triple> <cpu> <mattr> <tier> <count>
+//! dismips-sweep supplement <triple> <cpu> <mattr> [--jobs N]
 //! ```
 //!
 //! `canon` prints the canonical line of `tools/oracle` for each unit, from
@@ -24,6 +25,8 @@ mod corpus;
 mod digest;
 #[path = "../../../tests/support/llvm_config.rs"]
 mod llvm_config;
+mod supplement;
+mod targets;
 mod work;
 
 use std::{
@@ -135,6 +138,9 @@ struct Report {
     total: u64,
     /// Units whose lines differ.
     differ: u64,
+    /// Units whose lines differ only in a branch target LLVM prints wrong,
+    /// which are not counted in `differ`.
+    llvm_targets: u64,
     /// The first differing line pairs.
     shown: Vec<(String, String)>,
     /// Differences by (oracle opcode, dismips opcode).
@@ -202,7 +208,17 @@ fn compare_block(job: &Job<'_>, first: u64, count: u64) -> Result<(), String> {
         let w = u32::try_from(word & 0xffff_ffff).map_err(|e| e.to_string())?;
         canon_line(decoder, options, &word_bytes(w, endian), &mut ours);
         local.total += 1;
-        if line != ours {
+        if line != ours
+            && targets::only_llvm_target_error(
+                decoder,
+                &word_bytes(w, endian),
+                options.at,
+                &line,
+                &ours,
+            )
+        {
+            local.llvm_targets += 1;
+        } else if line != ours {
             local.differ += 1;
             *local
                 .kinds
@@ -223,6 +239,7 @@ fn compare_block(job: &Job<'_>, first: u64, count: u64) -> Result<(), String> {
     let mut report = report.lock().map_err(|_| "report lock poisoned")?;
     report.total += local.total;
     report.differ += local.differ;
+    report.llvm_targets += local.llvm_targets;
     for (k, v) in local.kinds {
         *report.kinds.entry(k).or_default() += v;
     }
@@ -302,13 +319,15 @@ fn compare(
     }
     let _ = writeln!(
         out,
-        "{} {} {} {}: {} units, {} differ",
+        "{} {} {} {}: {} units, {} differ ({} more differ only in LLVM's \
+         wrong branch targets)",
         target.0,
         target.1,
         target.2,
         options.words.join(" "),
         report.total,
-        report.differ
+        report.differ,
+        report.llvm_targets
     );
     Ok(report.differ == 0)
 }
@@ -353,6 +372,7 @@ fn run() -> Result<bool, String> {
         ("compare", _) => compare(rest, (triple, cpu, mattr), decoder, &options),
         ("digest", _) => digest::run(rest, (triple, cpu, mattr), decoder),
         ("work", _) => work::run(rest, &decoder),
+        ("supplement", _) => supplement::run(rest, &decoder),
         _ => Err(format!("unknown mode {mode}")),
     }
 }
