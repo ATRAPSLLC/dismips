@@ -3120,6 +3120,10 @@ pub enum Opcode {
     RDHWR_MM,
     /// `rdhwr $rt, $rs, $sel`
     RDHWR_MMR6,
+    /// `rdpgpr $rd, $rt`
+    RDPGPR,
+    /// `rdpgpr $rt, $rd`
+    RDPGPR_MM,
     /// `rdpgpr $rt, $rd`
     RDPGPR_MMR6,
     /// `recip.d $fd, $fs`
@@ -3998,6 +4002,10 @@ pub enum Opcode {
     WRDSP,
     /// `wrdsp $rt, $mask`
     WRDSP_MM,
+    /// `wrpgpr $rd, $rt`
+    WRPGPR,
+    /// `wrpgpr $rt, $rs`
+    WRPGPR_MM,
     /// `wrpgpr $rt, $rs`
     WRPGPR_MMR6,
     /// `wsbh $rd, $rt`
@@ -4032,10 +4040,10 @@ pub enum Opcode {
 
 impl Opcode {
     /// The number of opcodes.
-    pub const COUNT: usize = 2004;
+    pub const COUNT: usize = 2008;
 
     /// Every opcode, in declaration order.
-    pub const ALL: [Self; 2004] = [
+    pub const ALL: [Self; 2008] = [
         Self::ABSQ_S_PH,
         Self::ABSQ_S_PH_MM,
         Self::ABSQ_S_QB,
@@ -5586,6 +5594,8 @@ impl Opcode {
         Self::RDHWR,
         Self::RDHWR_MM,
         Self::RDHWR_MMR6,
+        Self::RDPGPR,
+        Self::RDPGPR_MM,
         Self::RDPGPR_MMR6,
         Self::RECIP_D32,
         Self::RECIP_D32_MM,
@@ -6025,6 +6035,8 @@ impl Opcode {
         Self::WAIT_MMR6,
         Self::WRDSP,
         Self::WRDSP_MM,
+        Self::WRPGPR,
+        Self::WRPGPR_MM,
         Self::WRPGPR_MMR6,
         Self::WSBH,
         Self::WSBH_MM,
@@ -7596,6 +7608,8 @@ impl Opcode {
             Self::RDHWR => "RDHWR",
             Self::RDHWR_MM => "RDHWR_MM",
             Self::RDHWR_MMR6 => "RDHWR_MMR6",
+            Self::RDPGPR => "RDPGPR",
+            Self::RDPGPR_MM => "RDPGPR_MM",
             Self::RDPGPR_MMR6 => "RDPGPR_MMR6",
             Self::RECIP_D32 => "RECIP_D32",
             Self::RECIP_D32_MM => "RECIP_D32_MM",
@@ -8035,6 +8049,8 @@ impl Opcode {
             Self::WAIT_MMR6 => "WAIT_MMR6",
             Self::WRDSP => "WRDSP",
             Self::WRDSP_MM => "WRDSP_MM",
+            Self::WRPGPR => "WRPGPR",
+            Self::WRPGPR_MM => "WRPGPR_MM",
             Self::WRPGPR_MMR6 => "WRPGPR_MMR6",
             Self::WSBH => "WSBH",
             Self::WSBH_MM => "WSBH_MM",
@@ -9608,6 +9624,8 @@ impl Opcode {
             Self::RDHWR => Mnemonic::Rdhwr,
             Self::RDHWR_MM => Mnemonic::Rdhwr,
             Self::RDHWR_MMR6 => Mnemonic::Rdhwr,
+            Self::RDPGPR => Mnemonic::Rdpgpr,
+            Self::RDPGPR_MM => Mnemonic::Rdpgpr,
             Self::RDPGPR_MMR6 => Mnemonic::Rdpgpr,
             Self::RECIP_D32 => Mnemonic::RecipD,
             Self::RECIP_D32_MM => Mnemonic::RecipD,
@@ -10047,6 +10065,8 @@ impl Opcode {
             Self::WAIT_MMR6 => Mnemonic::Wait,
             Self::WRDSP => Mnemonic::Wrdsp,
             Self::WRDSP_MM => Mnemonic::Wrdsp,
+            Self::WRPGPR => Mnemonic::Wrpgpr,
+            Self::WRPGPR_MM => Mnemonic::Wrpgpr,
             Self::WRPGPR_MMR6 => Mnemonic::Wrpgpr,
             Self::WSBH => Mnemonic::Wsbh,
             Self::WSBH_MM => Mnemonic::Wsbh,
@@ -11639,6 +11659,8 @@ impl Opcode {
             | Self::RDHWR
             | Self::RDHWR_MM
             | Self::RDHWR_MMR6
+            | Self::RDPGPR
+            | Self::RDPGPR_MM
             | Self::RDPGPR_MMR6
             | Self::RECIP_D32
             | Self::RECIP_D32_MM
@@ -12060,6 +12082,8 @@ impl Opcode {
             | Self::WAIT_MMR6
             | Self::WRDSP
             | Self::WRDSP_MM
+            | Self::WRPGPR
+            | Self::WRPGPR_MM
             | Self::WRPGPR_MMR6
             | Self::WSBH
             | Self::WSBH_MM
@@ -13630,6 +13654,8 @@ impl Opcode {
             Self::RDHWR => "rdhwr\t$rt, $rd, $sel",
             Self::RDHWR_MM => "rdhwr\t$rt, $rd, $sel",
             Self::RDHWR_MMR6 => "rdhwr\t$rt, $rs, $sel",
+            Self::RDPGPR => "rdpgpr\t$rd, $rt",
+            Self::RDPGPR_MM => "rdpgpr\t$rt, $rd",
             Self::RDPGPR_MMR6 => "rdpgpr\t$rt, $rd",
             Self::RECIP_D32 => "recip.d\t$fd, $fs",
             Self::RECIP_D32_MM => "recip.d\t$fd, $fs",
@@ -14069,6 +14095,8 @@ impl Opcode {
             Self::WAIT_MMR6 => "wait\t$code_",
             Self::WRDSP => "wrdsp\t$rs, $mask",
             Self::WRDSP_MM => "wrdsp\t$rt, $mask",
+            Self::WRPGPR => "wrpgpr\t$rd, $rt",
+            Self::WRPGPR_MM => "wrpgpr\t$rt, $rs",
             Self::WRPGPR_MMR6 => "wrpgpr\t$rt, $rs",
             Self::WSBH => "wsbh\t$rd, $rt",
             Self::WSBH_MM => "wsbh\t$rd, $rt",
@@ -14802,6 +14830,7 @@ impl Opcode {
             | Self::VSHF_D
             | Self::VSHF_H
             | Self::VSHF_W
+            | Self::WRPGPR_MM
             | Self::WRPGPR_MMR6
             | Self::WSBH
             | Self::WSBH_MM
@@ -15413,6 +15442,8 @@ impl Opcode {
             | Self::RDHWR
             | Self::RDHWR_MM
             | Self::RDHWR_MMR6
+            | Self::RDPGPR
+            | Self::RDPGPR_MM
             | Self::RDPGPR_MMR6
             | Self::SAA
             | Self::SAAD
@@ -15523,7 +15554,8 @@ impl Opcode {
             | Self::UDIV_MM
             | Self::WAIT
             | Self::WAIT_MM
-            | Self::WAIT_MMR6 => Flags(0x40000),
+            | Self::WAIT_MMR6
+            | Self::WRPGPR => Flags(0x40000),
             Self::JALRC_MMR6 => Flags(0x40008),
             Self::DMFC1
             | Self::DMTC1
@@ -17654,6 +17686,8 @@ pub const fn from_llvm(number: u16) -> Option<Opcode> {
         llvm::RDHWR => Some(Opcode::RDHWR),
         llvm::RDHWR_MM => Some(Opcode::RDHWR_MM),
         llvm::RDHWR_MMR6 => Some(Opcode::RDHWR_MMR6),
+        llvm::RDPGPR => Some(Opcode::RDPGPR),
+        llvm::RDPGPR_MM => Some(Opcode::RDPGPR_MM),
         llvm::RDPGPR_MMR6 => Some(Opcode::RDPGPR_MMR6),
         llvm::RECIP_D32 => Some(Opcode::RECIP_D32),
         llvm::RECIP_D32_MM => Some(Opcode::RECIP_D32_MM),
@@ -18093,6 +18127,8 @@ pub const fn from_llvm(number: u16) -> Option<Opcode> {
         llvm::WAIT_MMR6 => Some(Opcode::WAIT_MMR6),
         llvm::WRDSP => Some(Opcode::WRDSP),
         llvm::WRDSP_MM => Some(Opcode::WRDSP_MM),
+        llvm::WRPGPR => Some(Opcode::WRPGPR),
+        llvm::WRPGPR_MM => Some(Opcode::WRPGPR_MM),
         llvm::WRPGPR_MMR6 => Some(Opcode::WRPGPR_MMR6),
         llvm::WSBH => Some(Opcode::WSBH),
         llvm::WSBH_MM => Some(Opcode::WSBH_MM),
@@ -22192,18 +22228,26 @@ pub mod llvm {
     pub const LLDP: u16 = 2932;
     /// `Mips::SCDP`.
     pub const SCDP: u16 = 2933;
+    /// `Mips::RDPGPR`.
+    pub const RDPGPR: u16 = 2934;
+    /// `Mips::WRPGPR`.
+    pub const WRPGPR: u16 = 2935;
     /// `Mips::BC2F_MM`.
-    pub const BC2F_MM: u16 = 2934;
+    pub const BC2F_MM: u16 = 2936;
     /// `Mips::BC2T_MM`.
-    pub const BC2T_MM: u16 = 2935;
+    pub const BC2T_MM: u16 = 2937;
     /// `Mips::COP2_MM`.
-    pub const COP2_MM: u16 = 2936;
+    pub const COP2_MM: u16 = 2938;
     /// `Mips::LLWP_MMR6`.
-    pub const LLWP_MMR6: u16 = 2937;
+    pub const LLWP_MMR6: u16 = 2939;
     /// `Mips::LLWPE_MMR6`.
-    pub const LLWPE_MMR6: u16 = 2938;
+    pub const LLWPE_MMR6: u16 = 2940;
     /// `Mips::SCWP_MMR6`.
-    pub const SCWP_MMR6: u16 = 2939;
+    pub const SCWP_MMR6: u16 = 2941;
     /// `Mips::SCWPE_MMR6`.
-    pub const SCWPE_MMR6: u16 = 2940;
+    pub const SCWPE_MMR6: u16 = 2942;
+    /// `Mips::RDPGPR_MM`.
+    pub const RDPGPR_MM: u16 = 2943;
+    /// `Mips::WRPGPR_MM`.
+    pub const WRPGPR_MM: u16 = 2944;
 }

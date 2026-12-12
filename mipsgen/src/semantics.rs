@@ -1057,12 +1057,19 @@ const LLVM_UNFLAGGED_ACCESS: &[&str] = &[
 ///   context (MC `[rd, rt, ...]`); `mttr rt, rd, u, sel, h` writes `rd` of it
 ///   (MC `[rd, rt, ...]`).
 /// - `rdpgpr rd, rt` reads `rt` of the previous shadow register set (MD00087,
-///   "RDPGPR"), `wrpgpr rd, rt` writes `rd` of it (MC `[rd, rt]`).
+///   "RDPGPR"), `wrpgpr rd, rt` writes `rd` of it (MC `[rd, rt]`), in the
+///   microMIPS Release 6 encoding LLVM decodes, and in the standard encoding
+///   of Release 2 on and the microMIPS encoding before Release 6, which the
+///   supplement does (MD00086 and MD00582, "RDPGPR", "WRPGPR").
 pub const ELSEWHERE: &[(&str, u8, u8, u8)] = &[
     ("FORK", 2, 0, 0b010),
     ("MFTR", 1, 1, 0b010),
     ("MTTR", 1, 0, 0b001),
+    ("RDPGPR", 1, 1, 0b010),
+    ("RDPGPR_MM", 1, 1, 0b010),
     ("RDPGPR_MMR6", 1, 1, 0b010),
+    ("WRPGPR", 1, 0, 0b001),
+    ("WRPGPR_MM", 1, 0, 0b001),
     ("WRPGPR_MMR6", 1, 0, 0b001),
 ];
 

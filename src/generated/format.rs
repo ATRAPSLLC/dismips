@@ -1568,7 +1568,9 @@ pub const fn asm(op: Opcode) -> &'static [Piece] {
         Opcode::RDHWR
         | Opcode::RDHWR_MM => &[Piece::Mnemonic("rdhwr"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand), Piece::Text(", "), Piece::Op(2, Print::UImm { bits: 8, offset: 0 })],
         Opcode::RDHWR_MMR6 => &[Piece::Mnemonic("rdhwr"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand), Piece::Text(", "), Piece::Op(2, Print::UImm { bits: 3, offset: 0 })],
-        Opcode::RDPGPR_MMR6 => &[Piece::Mnemonic("rdpgpr"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand)],
+        Opcode::RDPGPR
+        | Opcode::RDPGPR_MM
+        | Opcode::RDPGPR_MMR6 => &[Piece::Mnemonic("rdpgpr"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand)],
         Opcode::RECIP_D32
         | Opcode::RECIP_D32_MM
         | Opcode::RECIP_D64
@@ -2007,7 +2009,9 @@ pub const fn asm(op: Opcode) -> &'static [Piece] {
         | Opcode::WAIT_MMR6 => &[Piece::Mnemonic("wait"), Piece::Text("\t"), Piece::Op(0, Print::UImm { bits: 10, offset: 0 })],
         Opcode::WRDSP => &[Piece::Mnemonic("wrdsp"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::UImm { bits: 10, offset: 0 })],
         Opcode::WRDSP_MM => &[Piece::Mnemonic("wrdsp"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::UImm { bits: 7, offset: 0 })],
-        Opcode::WRPGPR_MMR6 => &[Piece::Mnemonic("wrpgpr"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand)],
+        Opcode::WRPGPR
+        | Opcode::WRPGPR_MM
+        | Opcode::WRPGPR_MMR6 => &[Piece::Mnemonic("wrpgpr"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand)],
         Opcode::WSBH
         | Opcode::WSBH_MM
         | Opcode::WSBH_MMR6 => &[Piece::Mnemonic("wsbh"), Piece::Text("\t"), Piece::Op(0, Print::Operand), Piece::Text(", "), Piece::Op(1, Print::Operand)],
@@ -3429,6 +3433,8 @@ pub const fn aliases(op: Opcode) -> &'static [Alias] {
         | Opcode::RADDU_W_QB_MM
         | Opcode::RDDSP
         | Opcode::RDDSP_MM
+        | Opcode::RDPGPR
+        | Opcode::RDPGPR_MM
         | Opcode::RDPGPR_MMR6
         | Opcode::RECIP_D32
         | Opcode::RECIP_D32_MM
@@ -3833,6 +3839,8 @@ pub const fn aliases(op: Opcode) -> &'static [Alias] {
         | Opcode::VSHF_W
         | Opcode::WAIT
         | Opcode::WAIT_MMR6
+        | Opcode::WRPGPR
+        | Opcode::WRPGPR_MM
         | Opcode::WRPGPR_MMR6
         | Opcode::WSBH
         | Opcode::WSBH_MM

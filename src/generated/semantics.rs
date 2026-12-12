@@ -1397,6 +1397,8 @@ pub const fn control(op: Opcode) -> Control {
         | Opcode::RDHWR
         | Opcode::RDHWR_MM
         | Opcode::RDHWR_MMR6
+        | Opcode::RDPGPR
+        | Opcode::RDPGPR_MM
         | Opcode::RDPGPR_MMR6
         | Opcode::RECIP_D32
         | Opcode::RECIP_D32_MM
@@ -1802,6 +1804,8 @@ pub const fn control(op: Opcode) -> Control {
         | Opcode::WAIT_MMR6
         | Opcode::WRDSP
         | Opcode::WRDSP_MM
+        | Opcode::WRPGPR
+        | Opcode::WRPGPR_MM
         | Opcode::WRPGPR_MMR6
         | Opcode::WSBH
         | Opcode::WSBH_MM
@@ -3468,6 +3472,8 @@ pub const fn delay_slot(op: Opcode) -> DelaySlot {
         | Opcode::RDHWR
         | Opcode::RDHWR_MM
         | Opcode::RDHWR_MMR6
+        | Opcode::RDPGPR
+        | Opcode::RDPGPR_MM
         | Opcode::RDPGPR_MMR6
         | Opcode::RECIP_D32
         | Opcode::RECIP_D32_MM
@@ -3907,6 +3913,8 @@ pub const fn delay_slot(op: Opcode) -> DelaySlot {
         | Opcode::WAIT_MMR6
         | Opcode::WRDSP
         | Opcode::WRDSP_MM
+        | Opcode::WRPGPR
+        | Opcode::WRPGPR_MM
         | Opcode::WRPGPR_MMR6
         | Opcode::WSBH
         | Opcode::WSBH_MM
@@ -5479,6 +5487,8 @@ pub const fn access(op: Opcode) -> Option<MemoryAccess> {
         | Opcode::RDHWR
         | Opcode::RDHWR_MM
         | Opcode::RDHWR_MMR6
+        | Opcode::RDPGPR
+        | Opcode::RDPGPR_MM
         | Opcode::RDPGPR_MMR6
         | Opcode::RECIP_D32
         | Opcode::RECIP_D32_MM
@@ -5834,6 +5844,8 @@ pub const fn access(op: Opcode) -> Option<MemoryAccess> {
         | Opcode::WAIT_MMR6
         | Opcode::WRDSP
         | Opcode::WRDSP_MM
+        | Opcode::WRPGPR
+        | Opcode::WRPGPR_MM
         | Opcode::WRPGPR_MMR6
         | Opcode::WSBH
         | Opcode::WSBH_MM
@@ -7176,6 +7188,8 @@ pub const fn extension(op: Opcode) -> Extension {
         | Opcode::RDHWR
         | Opcode::RDHWR_MM
         | Opcode::RDHWR_MMR6
+        | Opcode::RDPGPR
+        | Opcode::RDPGPR_MM
         | Opcode::RDPGPR_MMR6
         | Opcode::RECIP_D32
         | Opcode::RECIP_D32_MM
@@ -7395,6 +7409,8 @@ pub const fn extension(op: Opcode) -> Extension {
         | Opcode::WAIT
         | Opcode::WAIT_MM
         | Opcode::WAIT_MMR6
+        | Opcode::WRPGPR
+        | Opcode::WRPGPR_MM
         | Opcode::WRPGPR_MMR6
         | Opcode::WSBH
         | Opcode::WSBH_MM
@@ -9260,6 +9276,8 @@ pub const fn fp_format(op: Opcode) -> Option<FpFormat> {
         | Opcode::RDHWR
         | Opcode::RDHWR_MM
         | Opcode::RDHWR_MMR6
+        | Opcode::RDPGPR
+        | Opcode::RDPGPR_MM
         | Opcode::RDPGPR_MMR6
         | Opcode::REPLV_PH
         | Opcode::REPLV_PH_MM
@@ -9649,6 +9667,8 @@ pub const fn fp_format(op: Opcode) -> Option<FpFormat> {
         | Opcode::WAIT_MMR6
         | Opcode::WRDSP
         | Opcode::WRDSP_MM
+        | Opcode::WRPGPR
+        | Opcode::WRPGPR_MM
         | Opcode::WRPGPR_MMR6
         | Opcode::WSBH
         | Opcode::WSBH_MM
@@ -11563,6 +11583,8 @@ pub const fn cvt_formats(op: Opcode) -> Option<(FpFormat, FpFormat)> {
         | Opcode::RDHWR
         | Opcode::RDHWR_MM
         | Opcode::RDHWR_MMR6
+        | Opcode::RDPGPR
+        | Opcode::RDPGPR_MM
         | Opcode::RDPGPR_MMR6
         | Opcode::RECIP_D32
         | Opcode::RECIP_D32_MM
@@ -11980,6 +12002,8 @@ pub const fn cvt_formats(op: Opcode) -> Option<(FpFormat, FpFormat)> {
         | Opcode::WAIT_MMR6
         | Opcode::WRDSP
         | Opcode::WRDSP_MM
+        | Opcode::WRPGPR
+        | Opcode::WRPGPR_MM
         | Opcode::WRPGPR_MMR6
         | Opcode::WSBH
         | Opcode::WSBH_MM
@@ -13473,6 +13497,8 @@ pub const fn fp_condition(op: Opcode) -> Option<FpCondition> {
         | Opcode::RDHWR
         | Opcode::RDHWR_MM
         | Opcode::RDHWR_MMR6
+        | Opcode::RDPGPR
+        | Opcode::RDPGPR_MM
         | Opcode::RDPGPR_MMR6
         | Opcode::RECIP_D32
         | Opcode::RECIP_D32_MM
@@ -13912,6 +13938,8 @@ pub const fn fp_condition(op: Opcode) -> Option<FpCondition> {
         | Opcode::WAIT_MMR6
         | Opcode::WRDSP
         | Opcode::WRDSP_MM
+        | Opcode::WRPGPR
+        | Opcode::WRPGPR_MM
         | Opcode::WRPGPR_MMR6
         | Opcode::WSBH
         | Opcode::WSBH_MM
@@ -15218,6 +15246,8 @@ pub const fn msa_format(op: Opcode) -> Option<MsaFormat> {
         | Opcode::RDHWR
         | Opcode::RDHWR_MM
         | Opcode::RDHWR_MMR6
+        | Opcode::RDPGPR
+        | Opcode::RDPGPR_MM
         | Opcode::RDPGPR_MMR6
         | Opcode::RECIP_D32
         | Opcode::RECIP_D32_MM
@@ -15558,6 +15588,8 @@ pub const fn msa_format(op: Opcode) -> Option<MsaFormat> {
         | Opcode::WAIT_MMR6
         | Opcode::WRDSP
         | Opcode::WRDSP_MM
+        | Opcode::WRPGPR
+        | Opcode::WRPGPR_MM
         | Opcode::WRPGPR_MMR6
         | Opcode::WSBH
         | Opcode::WSBH_MM
@@ -17729,6 +17761,8 @@ pub const fn dsp_format(op: Opcode) -> Option<DspFormat> {
         | Opcode::RDHWR
         | Opcode::RDHWR_MM
         | Opcode::RDHWR_MMR6
+        | Opcode::RDPGPR
+        | Opcode::RDPGPR_MM
         | Opcode::RDPGPR_MMR6
         | Opcode::RECIP_D32
         | Opcode::RECIP_D32_MM
@@ -18090,6 +18124,8 @@ pub const fn dsp_format(op: Opcode) -> Option<DspFormat> {
         | Opcode::WAIT_MMR6
         | Opcode::WRDSP
         | Opcode::WRDSP_MM
+        | Opcode::WRPGPR
+        | Opcode::WRPGPR_MM
         | Opcode::WRPGPR_MMR6
         | Opcode::WSBH
         | Opcode::WSBH_MM
@@ -18376,6 +18412,8 @@ pub const fn operand_specs(op: Opcode) -> &'static [OpSpec] {
         | Opcode::PRECEU_PH_QBR_MM
         | Opcode::RADDU_W_QB
         | Opcode::RADDU_W_QB_MM
+        | Opcode::RDPGPR
+        | Opcode::RDPGPR_MM
         | Opcode::RDPGPR_MMR6
         | Opcode::RECIP_D32
         | Opcode::RECIP_D32_MM
@@ -18445,6 +18483,8 @@ pub const fn operand_specs(op: Opcode) -> &'static [OpSpec] {
         | Opcode::TTLTIU
         | Opcode::UDIV
         | Opcode::UDIV_MM
+        | Opcode::WRPGPR
+        | Opcode::WRPGPR_MM
         | Opcode::WRPGPR_MMR6
         | Opcode::WSBH
         | Opcode::WSBH_MM
@@ -21536,6 +21576,8 @@ pub const fn implicit_reads(op: Opcode) -> &'static [Reg] {
         | Opcode::RDHWR
         | Opcode::RDHWR_MM
         | Opcode::RDHWR_MMR6
+        | Opcode::RDPGPR
+        | Opcode::RDPGPR_MM
         | Opcode::RDPGPR_MMR6
         | Opcode::REPLV_PH
         | Opcode::REPLV_PH_MM
@@ -21959,6 +22001,8 @@ pub const fn implicit_reads(op: Opcode) -> &'static [Reg] {
         | Opcode::WAIT_MMR6
         | Opcode::WRDSP
         | Opcode::WRDSP_MM
+        | Opcode::WRPGPR
+        | Opcode::WRPGPR_MM
         | Opcode::WRPGPR_MMR6
         | Opcode::WSBH
         | Opcode::WSBH_MM
@@ -23539,6 +23583,8 @@ pub const fn implicit_writes(op: Opcode) -> &'static [Reg] {
         | Opcode::RDHWR
         | Opcode::RDHWR_MM
         | Opcode::RDHWR_MMR6
+        | Opcode::RDPGPR
+        | Opcode::RDPGPR_MM
         | Opcode::RDPGPR_MMR6
         | Opcode::RECIP_D32
         | Opcode::RECIP_D32_MM
@@ -23939,6 +23985,8 @@ pub const fn implicit_writes(op: Opcode) -> &'static [Reg] {
         | Opcode::WAIT
         | Opcode::WAIT_MM
         | Opcode::WAIT_MMR6
+        | Opcode::WRPGPR
+        | Opcode::WRPGPR_MM
         | Opcode::WRPGPR_MMR6
         | Opcode::WSBH
         | Opcode::WSBH_MM
@@ -26152,8 +26200,12 @@ pub const fn defs(op: Opcode) -> (u8, u8, u8) {
         | Opcode::MOVEP_MMR6 => (2, 0x00, 0x00),
         Opcode::FORK => (0, 0x00, 0x02),
         Opcode::MFTR
+        | Opcode::RDPGPR
+        | Opcode::RDPGPR_MM
         | Opcode::RDPGPR_MMR6 => (1, 0x00, 0x02),
         Opcode::MTTR
+        | Opcode::WRPGPR
+        | Opcode::WRPGPR_MM
         | Opcode::WRPGPR_MMR6 => (0, 0x00, 0x01),
     }
 }

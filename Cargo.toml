@@ -1,6 +1,6 @@
 [package]
 name = "dismips"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.88"
 description = "MIPS instruction decoder generated from LLVM's MIPS description: MIPS I to V, MIPS32/MIPS64 R1 to R6, microMIPS, and the DSP, MSA, MT, VZ, EVA, CRC, GINV and Octeon extensions"

@@ -149,6 +149,112 @@ fn cop2_operations_decode_in_every_release() {
     }
 }
 
+// --- RDPGPR, WRPGPR ---------------------------------------------------------
+
+/// `COP0 rs rt rd 0` (MIPS64 Vol. II-A rev. 6.06, RDPGPR, WRPGPR): `rs` 01010
+/// reads `rt` of the previous shadow register set into `rd`, 01110 writes
+/// `rt` to `rd` of it.
+fn shadow(rs: u32, rt: u32, rd: u32) -> u32 {
+    0x10 << 26 | rs << 21 | rt << 16 | rd << 11
+}
+
+#[test]
+fn shadow_register_moves_decode_from_release_2() {
+    let moves = [
+        (0x0a, Opcode::RDPGPR, "rdpgpr"),
+        (0x0e, Opcode::WRPGPR, "wrpgpr"),
+    ];
+    for isa in [
+        Isa::Mips32R2,
+        Isa::Mips32R5,
+        Isa::Mips64R2,
+        Isa::Mips32R6,
+        Isa::Mips64R6,
+    ] {
+        let on = decoder(isa, Encoding::Standard, true);
+        let off = decoder(isa, Encoding::Standard, false);
+        for (rs, opcode, mnemonic) in moves {
+            let word = shadow(rs, 5, 3);
+            let insn = decode(&on, word).unwrap_or_else(|| panic!("{isa:?} {mnemonic}"));
+            assert_eq!(insn.opcode(), opcode, "{isa:?}");
+            assert_eq!(text(&on, &insn), format!("{mnemonic} $3, $5"), "{isa:?}");
+            assert!(decode(&off, word).is_none(), "LLVM: {isa:?} {mnemonic}");
+            // The low eleven bits are zero on the page.
+            assert!(
+                decode(&on, word | 1).is_none_or(|i| i.opcode() != opcode),
+                "{isa:?} {mnemonic} with bit 0 set"
+            );
+        }
+    }
+    for isa in [Isa::Mips2, Isa::Mips4, Isa::Mips32, Isa::Mips64] {
+        let on = decoder(isa, Encoding::Standard, true);
+        for (rs, opcode, mnemonic) in moves {
+            assert!(
+                decode(&on, shadow(rs, 5, 3)).is_none_or(|i| i.opcode() != opcode),
+                "{isa:?} has no {mnemonic}"
+            );
+        }
+    }
+}
+
+/// `POOL32A rt rs minor POOL32AXf` (microMIPS32 Vol. II-B rev. 5.04, RDPGPR,
+/// WRPGPR): minor 1110000101 reads `rs` of the previous shadow register set
+/// into `rt`, 1111000101 writes `rs` to `rt` of it. Release 6 keeps the
+/// encoding, which LLVM decodes there and only there.
+fn mm_shadow(minor: u32, rt: u32, rs: u32) -> u32 {
+    rt << 21 | rs << 16 | minor << 6 | 0b11_1100
+}
+
+#[test]
+fn micromips_shadow_register_moves_decode_from_release_2() {
+    let moves = [
+        (0b11_1000_0101, Opcode::RDPGPR_MM, Opcode::RDPGPR_MMR6),
+        (0b11_1100_0101, Opcode::WRPGPR_MM, Opcode::WRPGPR_MMR6),
+    ];
+    // LLVM's Release 6 records are the oracle for the operands and the text.
+    let r6 = decoder(Isa::Mips32R6, Encoding::MicroMips, false);
+    for isa in [Isa::Mips32R2, Isa::Mips32R3, Isa::Mips32R5, Isa::Mips64R5] {
+        let on = decoder(isa, Encoding::MicroMips, true);
+        let off = decoder(isa, Encoding::MicroMips, false);
+        for (minor, ours, llvm) in moves {
+            let word = mm_shadow(minor, 3, 5);
+            let insn = decode(&on, word).unwrap_or_else(|| panic!("{isa:?} {ours:?}"));
+            let theirs = decode(&r6, word).unwrap();
+            assert_eq!(insn.opcode(), ours, "{isa:?}");
+            assert_eq!(theirs.opcode(), llvm);
+            assert_eq!(insn.mc_operands(), theirs.mc_operands(), "{isa:?} {ours:?}");
+            assert_eq!(text(&on, &insn), text(&r6, &theirs), "{isa:?} {ours:?}");
+            assert!(decode(&off, word).is_none(), "LLVM: {isa:?} {ours:?}");
+            // Every bit outside rt and rs is fixed on the page.
+            for bit in (0..16).chain(26..32) {
+                assert!(
+                    decode(&on, word ^ 1 << bit).is_none_or(|i| i.opcode() != ours),
+                    "{isa:?} {ours:?} with bit {bit} flipped"
+                );
+            }
+            // The standard encoding is not the microMIPS one.
+            let std = decoder(isa, Encoding::Standard, true);
+            assert!(decode(&std, word).is_none_or(|i| i.opcode() != ours));
+        }
+    }
+    // Release 6 is LLVM's own, with the supplement on or off.
+    let r6_on = decoder(Isa::Mips32R6, Encoding::MicroMips, true);
+    for (minor, _, llvm) in moves {
+        let word = mm_shadow(minor, 3, 5);
+        assert_eq!(decode(&r6_on, word).map(|i| i.opcode()), Some(llvm));
+    }
+    // Before Release 2 the instructions are reserved.
+    for isa in [Isa::Mips2, Isa::Mips4, Isa::Mips32, Isa::Mips64] {
+        let on = decoder(isa, Encoding::MicroMips, true);
+        for (minor, ours, _) in moves {
+            assert!(
+                decode(&on, mm_shadow(minor, 3, 5)).is_none_or(|i| i.opcode() != ours),
+                "{isa:?} has no {ours:?}"
+            );
+        }
+    }
+}
+
 // --- RDHWR ------------------------------------------------------------------
 
 #[test]

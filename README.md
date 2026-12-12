@@ -21,6 +21,7 @@ page in the MIPS manuals:
 | `c2` (the COP2 operation) | every release, microMIPS | no record |
 | `rdhwr` of hardware registers other than 29 | Release 2 on, microMIPS | refuses them |
 | `llwp`, `llwpe`, `scwp`, `scwpe`, `lldp`, `scdp` | Release 6, microMIPS R6 | refuses the EVA forms; reads the others as `ll`, `sc`, `lld`, `scd` |
+| `rdpgpr`, `wrpgpr` | Release 2 on, microMIPS Release 2 to 5 | no record (decodes only the microMIPS Release 6 forms) |
 
 It is on by default; `Config::with_supplement(false)` gives exactly LLVM's
 decoder.

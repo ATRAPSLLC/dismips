@@ -1403,6 +1403,204 @@
             ]
           },
           "aliases": []
+        },
+        {
+          "source": "MIPS64 Vol. II-A rev. 6.06, RDPGPR",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 16
+            },
+            {
+              "start": 21,
+              "len": 5,
+              "value": 10
+            },
+            {
+              "start": 0,
+              "len": 11,
+              "value": 0
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": true
+            },
+            {
+              "feature": "FeatureMips32r2",
+              "negated": false
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 11,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 16,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "RDPGPR",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 2,
+            "num_defs": 1,
+            "flags": [
+              "UnmodeledSideEffects"
+            ],
+            "ts_flags": 6,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "rd",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rt",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              }
+            ],
+            "asm_string": "rdpgpr\t$rd, $rt",
+            "namespace": "Supplement",
+            "predicates": [
+              "HasStdEnc",
+              "HasMips32r2",
+              "NotInMicroMips"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "source": "MIPS64 Vol. II-A rev. 6.06, WRPGPR",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 16
+            },
+            {
+              "start": 21,
+              "len": 5,
+              "value": 14
+            },
+            {
+              "start": 0,
+              "len": 11,
+              "value": 0
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": true
+            },
+            {
+              "feature": "FeatureMips32r2",
+              "negated": false
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 11,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 16,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "WRPGPR",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 2,
+            "num_defs": 1,
+            "flags": [
+              "UnmodeledSideEffects"
+            ],
+            "ts_flags": 6,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "rd",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rt",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              }
+            ],
+            "asm_string": "wrpgpr\t$rd, $rt",
+            "namespace": "Supplement",
+            "predicates": [
+              "HasStdEnc",
+              "HasMips32r2",
+              "NotInMicroMips"
+            ]
+          },
+          "aliases": []
         }
       ]
     },
@@ -2255,6 +2453,210 @@
               "InMicroMips",
               "HasMips32r6",
               "HasEVA"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "source": "microMIPS32 Vol. II-B rev. 5.04, RDPGPR",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 0
+            },
+            {
+              "start": 6,
+              "len": 10,
+              "value": 901
+            },
+            {
+              "start": 0,
+              "len": 6,
+              "value": 60
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": false
+            },
+            {
+              "feature": "FeatureMips32r2",
+              "negated": false
+            },
+            {
+              "feature": "FeatureMips32r6",
+              "negated": true
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 21,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 16,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "RDPGPR_MM",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 2,
+            "num_defs": 1,
+            "flags": [
+              "UnmodeledSideEffects"
+            ],
+            "ts_flags": 6,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "rt",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rd",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              }
+            ],
+            "asm_string": "rdpgpr\t$rt, $rd",
+            "namespace": "Supplement",
+            "predicates": [
+              "InMicroMips",
+              "HasMips32r2",
+              "NotMips32r6"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "source": "microMIPS32 Vol. II-B rev. 5.04, WRPGPR",
+          "fields": [
+            {
+              "start": 26,
+              "len": 6,
+              "value": 0
+            },
+            {
+              "start": 6,
+              "len": 10,
+              "value": 965
+            },
+            {
+              "start": 0,
+              "len": 6,
+              "value": 60
+            }
+          ],
+          "predicate": [
+            {
+              "feature": "FeatureMicroMips",
+              "negated": false
+            },
+            {
+              "feature": "FeatureMips32r2",
+              "negated": false
+            },
+            {
+              "feature": "FeatureMips32r6",
+              "negated": true
+            }
+          ],
+          "decoder": [
+            {
+              "Field": {
+                "start": 21,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            },
+            {
+              "Field": {
+                "start": 16,
+                "len": 5
+              }
+            },
+            {
+              "Call": {
+                "function": "DecodeGPR32RegisterClass",
+                "whole_insn": false
+              }
+            }
+          ],
+          "instruction": {
+            "name": "WRPGPR_MM",
+            "llvm_opcode": 0,
+            "size": 4,
+            "num_operands": 2,
+            "num_defs": 1,
+            "flags": [],
+            "ts_flags": 6,
+            "implicit_uses": [],
+            "implicit_defs": [],
+            "operands": [
+              {
+                "name": "rt",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              },
+              {
+                "name": "rs",
+                "sub_index": 0,
+                "record": "GPR32Opnd",
+                "parent_record": "GPR32Opnd",
+                "reg_class": "GPR32",
+                "kind": "OPERAND_REGISTER",
+                "tied_to": null,
+                "print_method": "printOperand"
+              }
+            ],
+            "asm_string": "wrpgpr\t$rt, $rs",
+            "namespace": "Supplement",
+            "predicates": [
+              "InMicroMips",
+              "HasMips32r2",
+              "NotMips32r6"
             ]
           },
           "aliases": []

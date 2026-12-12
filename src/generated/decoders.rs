@@ -4030,51 +4030,39 @@ impl McInst {
                 self.decode_ptr_register_class(tmp)
             }
             415 => {
-                let tmp = field::<18, 3>(w);
-                self.add_imm(i64::from(tmp));
-                let tmp = field::<0, 16>(w);
-                self.decode_branch_target_mm(tmp)
+                let tmp = field::<11, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<16, 5>(w);
+                self.decode_gpr32_register_class(tmp)
             }
             416 => {
+                let tmp = field::<11, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<16, 5>(w);
+                self.decode_gpr32_register_class(tmp)
+            }
+            417 => {
                 let tmp = field::<18, 3>(w);
                 self.add_imm(i64::from(tmp));
                 let tmp = field::<0, 16>(w);
                 self.decode_branch_target_mm(tmp)
             }
-            417 => {
+            418 => {
+                let tmp = field::<18, 3>(w);
+                self.add_imm(i64::from(tmp));
+                let tmp = field::<0, 16>(w);
+                self.decode_branch_target_mm(tmp)
+            }
+            419 => {
                 let tmp = field::<3, 23>(w);
                 self.add_imm(i64::from(tmp));
                 true
             }
-            418 => {
-                let tmp = field::<21, 5>(w);
-                if !self.decode_gpr32_register_class(tmp) {
-                    return false;
-                }
-                let tmp = field::<4, 5>(w);
-                if !self.decode_gpr32_register_class(tmp) {
-                    return false;
-                }
-                let tmp = field::<16, 5>(w);
-                self.decode_ptr_register_class(tmp)
-            }
-            419 => {
-                let tmp = field::<21, 5>(w);
-                if !self.decode_gpr32_register_class(tmp) {
-                    return false;
-                }
-                let tmp = field::<4, 5>(w);
-                if !self.decode_gpr32_register_class(tmp) {
-                    return false;
-                }
-                let tmp = field::<16, 5>(w);
-                self.decode_ptr_register_class(tmp)
-            }
             420 => {
-                let tmp = field::<21, 5>(w);
-                if !self.decode_gpr32_register_class(tmp) {
-                    return false;
-                }
                 let tmp = field::<21, 5>(w);
                 if !self.decode_gpr32_register_class(tmp) {
                     return false;
@@ -4091,6 +4079,18 @@ impl McInst {
                 if !self.decode_gpr32_register_class(tmp) {
                     return false;
                 }
+                let tmp = field::<4, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<16, 5>(w);
+                self.decode_ptr_register_class(tmp)
+            }
+            422 => {
+                let tmp = field::<21, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
                 let tmp = field::<21, 5>(w);
                 if !self.decode_gpr32_register_class(tmp) {
                     return false;
@@ -4101,6 +4101,38 @@ impl McInst {
                 }
                 let tmp = field::<16, 5>(w);
                 self.decode_ptr_register_class(tmp)
+            }
+            423 => {
+                let tmp = field::<21, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<21, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<4, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<16, 5>(w);
+                self.decode_ptr_register_class(tmp)
+            }
+            424 => {
+                let tmp = field::<21, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<16, 5>(w);
+                self.decode_gpr32_register_class(tmp)
+            }
+            425 => {
+                let tmp = field::<21, 5>(w);
+                if !self.decode_gpr32_register_class(tmp) {
+                    return false;
+                }
+                let tmp = field::<16, 5>(w);
+                self.decode_gpr32_register_class(tmp)
             }
             _ => false,
         }
