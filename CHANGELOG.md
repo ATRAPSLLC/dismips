@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
+### Added
+
+- `rdpgpr` and `wrpgpr`, which move a register to or from the previous
+  shadow register set, in the supplement wherever LLVM 23 lacks them (it
+  decodes only the microMIPS Release 6 forms): the standard encoding of
+  Release 2 on (`Opcode::RDPGPR`, `Opcode::WRPGPR`) and the microMIPS
+  encoding of Releases 2 to 5 (`Opcode::RDPGPR_MM`, `Opcode::WRPGPR_MM`).
+  As in the Release 6 forms, the register of the previous shadow set is
+  neither read nor written in the running context.
+
+### Changed
+
+- Breaking: `Opcode` has the four variants above, so `Opcode::COUNT` is
+  2008 and `Opcode::ALL` is a `[Opcode; 2008]`. Opcodes are declared in name
+  order, so the discriminant (`opcode as u16`) of every opcode after
+  `RDPGPR` changes, and so does the variant index that non-self-describing
+  `serde` formats store. Opcodes kept by name (`Opcode::name`, looked up
+  again through `Opcode::ALL`, or a self-describing `serde` format such as
+  JSON) read the same across versions.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added
@@ -35,5 +57,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `llwpe`, `scwp`, `scwpe`, `lldp` and `scdp`, which LLVM 23 lacks or reads
   as other instructions.
 
-[Unreleased]: https://github.com/ATRAPSLLC/dismips/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/ATRAPSLLC/dismips/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/ATRAPSLLC/dismips/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/ATRAPSLLC/dismips/releases/tag/v0.1.0

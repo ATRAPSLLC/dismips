@@ -13,10 +13,12 @@
 //! LLVM's MIPS target lacks or reads as another instruction, each from its
 //! page in the MIPS manuals: the COP2 condition branches (`bc2f`, `bc2t`,
 //! `bc2fl`, `bc2tl`), the COP2 operation (`c2`), `rdhwr` of every hardware
-//! register (LLVM decodes only 29), and Release 6's paired `llwp`, `llwpe`,
+//! register (LLVM decodes only 29), Release 6's paired `llwp`, `llwpe`,
 //! `scwp`, `scwpe`, `lldp` and `scdp` (LLVM reads `llwp`, `scwp`, `lldp` and
-//! `scdp` as `ll`, `sc`, `lld` and `scd`). [`Config::with_supplement`]`(false)` turns it off
-//! and leaves LLVM's decoder exactly.
+//! `scdp` as `ll`, `sc`, `lld` and `scd`), and `rdpgpr` and `wrpgpr` in the
+//! standard encoding and in microMIPS before Release 6 (LLVM decodes only
+//! the microMIPS Release 6 forms). [`Config::with_supplement`]`(false)`
+//! turns it off and leaves LLVM's decoder exactly.
 //!
 //! ```
 //! use dismips::{Config, Decoder, Endian, Isa, McOperand, Opcode, Reg};

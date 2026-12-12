@@ -206,7 +206,7 @@ pub const fn implied(features: u64) -> u64 {
     }
 }
 
-/// The 122 decoder predicates of `checkDecoderPredicate`, evaluated for one
+/// The 124 decoder predicates of `checkDecoderPredicate`, evaluated for one
 /// feature set: predicate `n` holds when bit `n` of `lo` (n < 64) or
 /// `hi` (n >= 64) is set.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -706,9 +706,17 @@ pub const fn predicates(f: u64) -> Preds {
     if f & 0x4000000000 == 0x4000000000 && f & 0x10000 == 0 {
         hi |= 1 << 56;
     }
-    // 121: FeatureMicroMips && FeatureMips32r6 && FeatureEVA
-    if f & 0x200010080 == 0x200010080 {
+    // 121: !FeatureMicroMips && FeatureMips32r2
+    if f & 0x40000000 == 0x40000000 && f & 0x10000 == 0 {
         hi |= 1 << 57;
+    }
+    // 122: FeatureMicroMips && FeatureMips32r6 && FeatureEVA
+    if f & 0x200010080 == 0x200010080 {
+        hi |= 1 << 58;
+    }
+    // 123: FeatureMicroMips && FeatureMips32r2 && !FeatureMips32r6
+    if f & 0x40010000 == 0x40010000 && f & 0x200000000 == 0 {
+        hi |= 1 << 59;
     }
     Preds { lo, hi }
 }

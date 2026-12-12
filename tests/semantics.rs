@@ -585,8 +585,10 @@ fn check(
 /// The logical operand of `op` that names a register of another context.
 fn elsewhere_index(op: Opcode) -> Option<usize> {
     match op {
-        Opcode::FORK | Opcode::WRPGPR_MMR6 => Some(0),
-        Opcode::MFTR | Opcode::MTTR | Opcode::RDPGPR_MMR6 => Some(1),
+        Opcode::FORK | Opcode::WRPGPR | Opcode::WRPGPR_MM | Opcode::WRPGPR_MMR6 => Some(0),
+        Opcode::MFTR | Opcode::MTTR | Opcode::RDPGPR | Opcode::RDPGPR_MM | Opcode::RDPGPR_MMR6 => {
+            Some(1)
+        }
         _ => None,
     }
 }
@@ -617,6 +619,18 @@ type ContextCase<'a> = (&'a Decoder, u32, Opcode, &'a [&'a str], &'a [&'a str]);
 fn registers_of_another_context_are_neither_read_nor_written() {
     let mt = decoder("mips", "mips32r2", "+mt");
     let mm6 = decoder("mips", "mips32r6", "+micromips");
+    // The supplement decodes the standard encodings and the microMIPS ones
+    // before Release 6, which LLVM lacks.
+    let supplemented = |mattr: &str| {
+        Decoder::new(
+            llvm_config::config("mips", "mips32r2", mattr)
+                .unwrap()
+                .with_supplement(true),
+        )
+        .unwrap()
+    };
+    let r2 = supplemented("");
+    let mm2 = supplemented("+micromips");
     let names = |set: RegSet| set.iter().map(Reg::name).collect::<Vec<_>>();
     // (decoder, word, opcode, reads, writes)
     let cases: &[ContextCase<'_>] = &[
@@ -630,6 +644,14 @@ fn registers_of_another_context_are_neither_read_nor_written() {
         (&mm6, 0x0065_e17c, Opcode::RDPGPR_MMR6, &[], &["V1"]),
         // wrpgpr $3, $5
         (&mm6, 0x0065_f17c, Opcode::WRPGPR_MMR6, &["A1"], &[]),
+        // rdpgpr $3, $5, the standard encoding the supplement decodes
+        (&r2, 0x4145_1800, Opcode::RDPGPR, &[], &["V1"]),
+        // wrpgpr $3, $5
+        (&r2, 0x41c5_1800, Opcode::WRPGPR, &["A1"], &[]),
+        // rdpgpr $3, $5, the microMIPS encoding before Release 6
+        (&mm2, 0x0065_e17c, Opcode::RDPGPR_MM, &[], &["V1"]),
+        // wrpgpr $3, $5
+        (&mm2, 0x0065_f17c, Opcode::WRPGPR_MM, &["A1"], &[]),
     ];
     for &(d, word, opcode, reads, writes) in cases {
         let insn = at(d, word, false, 0x1000);
